@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const EXCLUDED_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'CODE', 'PRE', 'SCRIPT', 'STYLE']);
+const BLOCKED_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'SCRIPT', 'STYLE']);
 
 function getCaretInfo(x, y) {
   if (document.caretRangeFromPoint) {
@@ -19,12 +19,32 @@ function getCaretInfo(x, y) {
   return null;
 }
 
-function isInsideExcluded(node) {
+function isCodeTextNode(node) {
   let el = node.parentElement;
+  let isCode = false;
+
   while (el) {
-    if (EXCLUDED_TAGS.has(el.tagName) || el.dataset?.noScramble === 'true') return true;
+    if (BLOCKED_TAGS.has(el.tagName) || el.dataset?.noScramble === 'true') {
+      return false;
+    }
+    if (
+      el.tagName === 'CODE' ||
+      el.tagName === 'PRE' ||
+      el.classList?.contains('font-mono')
+    ) {
+      isCode = true;
+    }
     el = el.parentElement;
   }
+
+  if (isCode) return true;
+
+  const parent = node.parentElement;
+  if (parent) {
+    const font = window.getComputedStyle(parent).fontFamily || '';
+    if (/jetbrains mono|monospace/i.test(font)) return true;
+  }
+
   return false;
 }
 
@@ -80,7 +100,7 @@ export default function TextScrambleCursor() {
       if (!caret) return;
 
       const { node, offset } = caret;
-      if (!node || !node.isConnected || isInsideExcluded(node)) return;
+      if (!node || !node.isConnected || !isCodeTextNode(node)) return;
 
       if (!originals.has(node)) {
         originals.set(node, node.nodeValue || '');
