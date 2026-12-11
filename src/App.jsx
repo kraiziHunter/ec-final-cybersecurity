@@ -1,50 +1,30 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import Footer from './components/Footer';
-import Header from './components/Header';
-import AboutPage from './pages/AboutPage';
-import CareerPage from './pages/CareerPage';
-import ContactsPage from './pages/ContactsPage';
-import HomePage from './pages/HomePage';
-import NewsDetailPage from './pages/NewsDetailPage';
-import NewsPage from './pages/NewsPage';
-import NotFoundPage from './pages/NotFoundPage';
-import ProjectsPage from './pages/ProjectsPage';
-import SecurityHubPage from './pages/SecurityHubPage';
-import TeachersPage from './pages/TeachersPage';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
+function HomePlaceholder() {
+  return (
+    <main style={{ maxWidth: 800, margin: '64px auto', padding: '0 20px' }}>
+      <h1>Направление «Кибербезопасность» — Инженерный колледж</h1>
+      <p>Базовый каркас проекта (Vite + React + React Router) готов к разработке.</p>
+    </main>
+  );
+}
+
+function NotFoundPlaceholder() {
+  return (
+    <main style={{ maxWidth: 800, margin: '64px auto', padding: '0 20px' }}>
+      <h1>404 — Страница не найдена</h1>
+      <Link to="/">На главную</Link>
+    </main>
+  );
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <div className="flex min-h-screen flex-col bg-[#F6F7F9] text-[#111827]">
-        <Header />
-
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/teachers" element={<TeachersPage />} />
-            <Route path="/career" element={<CareerPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/security-hub" element={<SecurityHubPage />} />
-            <Route path="/news" element={<NewsPage />} />
-            <Route path="/news/:id" element={<NewsDetailPage />} />
-            <Route path="/contacts" element={<ContactsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </main>
-
-        <Footer />
-      </div>
+      <Routes>
+        <Route path="/" element={<HomePlaceholder />} />
+        <Route path="*" element={<NotFoundPlaceholder />} />
+      </Routes>
     </BrowserRouter>
   );
 }
