@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import MonochromeBgCanvas from './components/MonochromeBgCanvas';
+import TextScrambleCursor from './components/TextScrambleCursor';
 import AboutPage from './pages/AboutPage';
 import AuthPage from './pages/AuthPage';
 import CareerPage from './pages/CareerPage';
@@ -68,6 +69,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <TextScrambleCursor />
       <div className="theme-transition relative flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <MonochromeBgCanvas />
         <Header user={user} />

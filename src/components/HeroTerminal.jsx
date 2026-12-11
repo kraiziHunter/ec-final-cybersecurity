@@ -58,7 +58,10 @@ export default function HeroTerminal() {
         </button>
       </div>
 
-      <div className="min-h-[210px] space-y-2 bg-[var(--bg-primary)] p-4 font-mono text-xs leading-relaxed">
+      <div
+        data-no-scramble="true"
+        className="min-h-[210px] space-y-2 bg-[var(--bg-primary)] p-4 font-mono text-xs leading-relaxed"
+      >
         {SCAN_LINES.slice(0, lineIndex).map((line, idx) => (
           <div
             key={idx}
