@@ -82,20 +82,23 @@ export default function ApplyForm({ onSubmitted }) {
   if (created) {
     return (
       <div className="cyber-card rounded-xl p-6 text-center space-y-4">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
+        <div
+          style={{ backgroundColor: 'var(--status-ok-soft)', color: 'var(--status-ok)' }}
+          className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
+        >
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="font-display text-xl font-bold text-[#F3F4F6]">
+        <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
           Заявка {created.id} принята!
         </h3>
-        <p className="text-sm text-[#9CA3AF]">
+        <p className="text-sm text-[var(--text-secondary)]">
           Команда CyberSec Hub свяжется с вами по номеру{' '}
-          <span className="font-mono text-[#10B981]">{created.phone}</span>.
+          <span className="font-mono font-semibold text-[var(--accent)]">{created.phone}</span>.
         </p>
         <button
           type="button"
           onClick={() => setCreated(null)}
-          className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-2 text-xs font-semibold text-[#F3F4F6] hover:border-[#10B981] cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Отправить новую заявку</span>
@@ -106,16 +109,16 @@ export default function ApplyForm({ onSubmitted }) {
 
   return (
     <div className="cyber-card rounded-xl p-5 sm:p-6">
-      <h2 className="font-display text-xl font-bold text-[#F3F4F6]">
+      <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
         Обратная связь и запись на практикум
       </h2>
-      <p className="mt-1 text-xs text-[#9CA3AF]">
+      <p className="mt-1 text-xs text-[var(--text-secondary)]">
         Оставьте контакты для консультации или участия в открытых воркшопах по кибербезопасности.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
         <div>
-          <label htmlFor="apply-name" className="block text-xs text-[#9CA3AF]">
+          <label htmlFor="apply-name" className="block text-xs font-medium text-[var(--text-secondary)]">
             Ваше имя *
           </label>
           <input
@@ -124,16 +127,17 @@ export default function ApplyForm({ onSubmitted }) {
             value={form.fullName}
             onChange={(e) => updateField('fullName', e.target.value)}
             placeholder="Например: Токтосунов Бекжан"
-            className={`mt-1.5 w-full rounded-lg border bg-[#0B0F17] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:outline-none ${
-              errors.fullName ? 'border-[#EF4444]' : 'border-white/10 focus:border-[#10B981]'
-            }`}
+            style={errors.fullName ? { borderColor: 'var(--status-danger)' } : undefined}
+            className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"
           />
-          {errors.fullName && <p className="mt-1 text-xs text-[#EF4444]">{errors.fullName}</p>}
+          {errors.fullName && (
+            <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.fullName}</p>
+          )}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="apply-phone" className="block text-xs text-[#9CA3AF]">
+            <label htmlFor="apply-phone" className="block text-xs font-medium text-[var(--text-secondary)]">
               Телефон (+996) *
             </label>
             <input
@@ -142,22 +146,23 @@ export default function ApplyForm({ onSubmitted }) {
               value={form.phone}
               onChange={(e) => updateField('phone', formatPhone(e.target.value))}
               placeholder="+996 (700) 12-34-56"
-              className={`mt-1.5 w-full rounded-lg border bg-[#0B0F17] px-3.5 py-2.5 font-mono text-sm text-[#F3F4F6] focus:outline-none ${
-                errors.phone ? 'border-[#EF4444]' : 'border-white/10 focus:border-[#10B981]'
-              }`}
+              style={errors.phone ? { borderColor: 'var(--status-danger)' } : undefined}
+              className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 font-mono text-sm"
             />
-            {errors.phone && <p className="mt-1 text-xs text-[#EF4444]">{errors.phone}</p>}
+            {errors.phone && (
+              <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.phone}</p>
+            )}
           </div>
 
           <div>
-            <label htmlFor="apply-base" className="block text-xs text-[#9CA3AF]">
+            <label htmlFor="apply-base" className="block text-xs font-medium text-[var(--text-secondary)]">
               Текущий уровень *
             </label>
             <select
               id="apply-base"
               value={form.base}
               onChange={(e) => updateField('base', e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0B0F17] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:border-[#10B981] focus:outline-none"
+              className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"
             >
               <option value="Начальный">Начальный (с нуля)</option>
               <option value="Средний">Средний (Linux / сети)</option>
@@ -167,7 +172,7 @@ export default function ApplyForm({ onSubmitted }) {
         </div>
 
         <div>
-          <label htmlFor="apply-msg" className="block text-xs text-[#9CA3AF]">
+          <label htmlFor="apply-msg" className="block text-xs font-medium text-[var(--text-secondary)]">
             Вопрос или комментарий *
           </label>
           <textarea
@@ -176,17 +181,18 @@ export default function ApplyForm({ onSubmitted }) {
             value={form.message}
             onChange={(e) => updateField('message', e.target.value)}
             placeholder="Напишите, какие темы или воркшопы вас интересуют..."
-            className={`mt-1.5 w-full rounded-lg border bg-[#0B0F17] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:outline-none ${
-              errors.message ? 'border-[#EF4444]' : 'border-white/10 focus:border-[#10B981]'
-            }`}
+            style={errors.message ? { borderColor: 'var(--status-danger)' } : undefined}
+            className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"
           />
-          {errors.message && <p className="mt-1 text-xs text-[#EF4444]">{errors.message}</p>}
+          {errors.message && (
+            <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.message}</p>
+          )}
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-5 py-2.5 text-xs font-semibold text-[#0B0F17] hover:bg-[#059669] disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:opacity-60 cursor-pointer transition-colors"
         >
           {submitting ? (
             <>

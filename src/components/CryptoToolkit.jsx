@@ -21,7 +21,7 @@ function decodeBase64UrlJson(segment) {
 const SAMPLE_JWT =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdHVkZW50XzAxIiwicm9sZSI6IkNZQkVSX0xBQiIsImV4cCI6MTkwMDAwMDAwMH0.demo_signature';
 
-export default function CryptoToolkit() {
+export default function CryptoToolkit({ onCryptoUsed }) {
   const [subTab, setSubTab] = useState('hash');
   const [hashInput, setHashInput] = useState('CyberSec Hub // Cyber Security');
   const [sha256, setSha256] = useState('');
@@ -93,18 +93,19 @@ export default function CryptoToolkit() {
   const copyText = async (key, text) => {
     await navigator.clipboard?.writeText(text);
     setCopiedKey(key);
+    if (onCryptoUsed) onCryptoUsed();
     setTimeout(() => setCopiedKey(''), 1400);
   };
 
   return (
     <div className="cyber-card rounded-xl p-5 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs text-[#10B981]">
+          <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)]">
             <Lock className="h-4 w-4" />
             <span>Web Crypto API // Локальная крипто-песочница</span>
           </div>
-          <h3 className="mt-0.5 font-display text-lg font-bold text-[#F3F4F6]">
+          <h3 className="mt-0.5 font-display text-lg font-bold text-[var(--text-primary)]">
             SHA-256 / SHA-512, Base64 и JWT-инспектор
           </h3>
         </div>
@@ -118,12 +119,20 @@ export default function CryptoToolkit() {
             <button
               key={t.id}
               type="button"
-              onClick={() => setSubTab(t.id)}
-              className={`rounded-md border px-3 py-1.5 transition-colors cursor-pointer ${
+              onClick={() => {
+                setSubTab(t.id);
+                if (onCryptoUsed) onCryptoUsed();
+              }}
+              style={
                 subTab === t.id
-                  ? 'border-[#10B981] bg-[#10B981]/15 text-[#10B981]'
-                  : 'border-white/10 bg-[#0B0F17] text-[#9CA3AF] hover:text-[#F3F4F6]'
-              }`}
+                  ? {
+                      borderColor: 'var(--accent)',
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }
+                  : undefined
+              }
+              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-3 py-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               {t.label}
             </button>
@@ -134,47 +143,62 @@ export default function CryptoToolkit() {
       {subTab === 'hash' && (
         <div className="space-y-4">
           <div>
-            <label htmlFor="hash-input" className="block text-xs text-[#9CA3AF]">
+            <label htmlFor="hash-input" className="block text-xs text-[var(--text-secondary)]">
               Исходный текст (изменяйте символы для мгновенного пересчёта)
             </label>
             <input
               id="hash-input"
               type="text"
               value={hashInput}
-              onChange={(e) => setHashInput(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0B0F17] px-3.5 py-2.5 font-mono text-xs text-[#F3F4F6] focus:border-[#10B981] focus:outline-none"
+              onChange={(e) => {
+                setHashInput(e.target.value);
+                if (onCryptoUsed) onCryptoUsed();
+              }}
+              className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 font-mono text-xs"
             />
           </div>
 
           <div className="space-y-3">
-            <div className="rounded-lg border border-white/10 bg-[#0B0F17] p-3">
-              <div className="flex items-center justify-between font-mono text-[11px] text-[#9CA3AF]">
+            <div className="cyber-soft rounded-lg p-3">
+              <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-secondary)]">
                 <span>SHA-256 (256 бит)</span>
                 <button
                   type="button"
                   onClick={() => copyText('256', sha256)}
-                  className="inline-flex items-center gap-1 hover:text-[#10B981] cursor-pointer"
+                  className="inline-flex items-center gap-1 hover:text-[var(--accent)] cursor-pointer"
                 >
-                  {copiedKey === '256' ? <Check className="h-3 w-3 text-[#10B981]" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === '256' ? (
+                    <Check className="h-3 w-3 text-[var(--status-ok)]" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
                   <span>Копия</span>
                 </button>
               </div>
-              <div className="mt-1.5 font-mono text-xs break-all text-[#10B981]">{sha256}</div>
+              <div className="mt-1.5 font-mono text-xs break-all text-[var(--status-ok)]">
+                {sha256}
+              </div>
             </div>
 
-            <div className="rounded-lg border border-white/10 bg-[#0B0F17] p-3">
-              <div className="flex items-center justify-between font-mono text-[11px] text-[#9CA3AF]">
+            <div className="cyber-soft rounded-lg p-3">
+              <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-secondary)]">
                 <span>SHA-512 (512 бит)</span>
                 <button
                   type="button"
                   onClick={() => copyText('512', sha512)}
-                  className="inline-flex items-center gap-1 hover:text-[#06B6D4] cursor-pointer"
+                  className="inline-flex items-center gap-1 hover:text-[var(--accent)] cursor-pointer"
                 >
-                  {copiedKey === '512' ? <Check className="h-3 w-3 text-[#10B981]" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === '512' ? (
+                    <Check className="h-3 w-3 text-[var(--status-ok)]" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
                   <span>Копия</span>
                 </button>
               </div>
-              <div className="mt-1.5 font-mono text-xs break-all text-[#06B6D4]">{sha512}</div>
+              <div className="mt-1.5 font-mono text-xs break-all text-[var(--accent)]">
+                {sha512}
+              </div>
             </div>
           </div>
         </div>
@@ -186,22 +210,32 @@ export default function CryptoToolkit() {
             <button
               type="button"
               onClick={() => setB64Mode('encode')}
-              className={`rounded-md border px-3 py-1.5 cursor-pointer ${
+              style={
                 b64Mode === 'encode'
-                  ? 'border-[#06B6D4] bg-[#06B6D4]/15 text-[#06B6D4]'
-                  : 'border-white/10 bg-[#0B0F17] text-[#9CA3AF]'
-              }`}
+                  ? {
+                      borderColor: 'var(--accent)',
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }
+                  : undefined
+              }
+              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-3 py-1.5 text-[var(--text-secondary)] cursor-pointer"
             >
               Кодировать (UTF-8 → Base64)
             </button>
             <button
               type="button"
               onClick={() => setB64Mode('decode')}
-              className={`rounded-md border px-3 py-1.5 cursor-pointer ${
+              style={
                 b64Mode === 'decode'
-                  ? 'border-[#06B6D4] bg-[#06B6D4]/15 text-[#06B6D4]'
-                  : 'border-white/10 bg-[#0B0F17] text-[#9CA3AF]'
-              }`}
+                  ? {
+                      borderColor: 'var(--accent)',
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }
+                  : undefined
+              }
+              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-3 py-1.5 text-[var(--text-secondary)] cursor-pointer"
             >
               Декодировать (Base64 → UTF-8)
             </button>
@@ -209,17 +243,17 @@ export default function CryptoToolkit() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="block text-xs text-[#9CA3AF]">Входные данные</label>
+              <label className="block text-xs text-[var(--text-secondary)]">Входные данные</label>
               <textarea
                 rows={4}
                 value={b64Input}
                 onChange={(e) => setB64Input(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0B0F17] p-3 font-mono text-xs text-[#F3F4F6] focus:border-[#06B6D4] focus:outline-none"
+                className="cyber-input mt-1.5 w-full rounded-lg p-3 font-mono text-xs"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#9CA3AF]">Результат</label>
-              <div className="mt-1.5 min-h-[106px] rounded-lg border border-white/10 bg-[#0B0F17] p-3 font-mono text-xs break-all text-[#10B981]">
+              <label className="block text-xs text-[var(--text-secondary)]">Результат</label>
+              <div className="cyber-soft mt-1.5 min-h-[106px] rounded-lg p-3 font-mono text-xs break-all text-[var(--status-ok)]">
                 {b64Output}
               </div>
             </div>
@@ -230,7 +264,7 @@ export default function CryptoToolkit() {
       {subTab === 'jwt' && (
         <div className="space-y-4">
           <div>
-            <label htmlFor="jwt-input" className="block text-xs text-[#9CA3AF]">
+            <label htmlFor="jwt-input" className="block text-xs text-[var(--text-secondary)]">
               Вставьте JWT-токен (декодируется локально в браузере)
             </label>
             <textarea
@@ -238,27 +272,36 @@ export default function CryptoToolkit() {
               rows={3}
               value={jwtInput}
               onChange={(e) => setJwtInput(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0B0F17] p-3 font-mono text-xs text-[#F3F4F6] focus:border-[#10B981] focus:outline-none"
+              className="cyber-input mt-1.5 w-full rounded-lg p-3 font-mono text-xs"
             />
           </div>
 
           {jwtParsed.error ? (
-            <div className="rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 p-3 font-mono text-xs text-[#EF4444]">
+            <div
+              style={{
+                borderColor: 'var(--status-danger)',
+                backgroundColor: 'var(--status-danger-soft)',
+                color: 'var(--status-danger)',
+              }}
+              className="rounded-lg border p-3 font-mono text-xs"
+            >
               {jwtParsed.error}
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#0B0F17] px-3 py-2 font-mono text-xs">
-                <KeyRound className="h-4 w-4 text-[#06B6D4]" />
-                <span className="text-[#9CA3AF]">Срок жизни (exp):</span>
+              <div className="cyber-soft flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-xs">
+                <KeyRound className="h-4 w-4 text-[var(--accent)]" />
+                <span className="text-[var(--text-secondary)]">Срок жизни (exp):</span>
                 <span
-                  className={
-                    jwtParsed.expValid === true
-                      ? 'text-[#10B981]'
-                      : jwtParsed.expValid === false
-                        ? 'text-[#EF4444]'
-                        : 'text-[#F59E0B]'
-                  }
+                  style={{
+                    color:
+                      jwtParsed.expValid === true
+                        ? 'var(--status-ok)'
+                        : jwtParsed.expValid === false
+                          ? 'var(--status-danger)'
+                          : 'var(--status-warn)',
+                  }}
+                  className="font-semibold"
                 >
                   {jwtParsed.expStatus}
                 </span>
@@ -266,14 +309,18 @@ export default function CryptoToolkit() {
 
               <div className="grid gap-3 md:grid-cols-2">
                 <div>
-                  <div className="mb-1 font-mono text-[11px] text-[#9CA3AF]">HEADER</div>
-                  <pre className="overflow-x-auto rounded-lg border border-white/10 bg-[#0B0F17] p-3 font-mono text-xs text-[#06B6D4]">
+                  <div className="mb-1 font-mono text-[11px] text-[var(--text-secondary)]">
+                    HEADER
+                  </div>
+                  <pre className="cyber-soft overflow-x-auto rounded-lg p-3 font-mono text-xs text-[var(--accent)]">
                     {JSON.stringify(jwtParsed.header, null, 2)}
                   </pre>
                 </div>
                 <div>
-                  <div className="mb-1 font-mono text-[11px] text-[#9CA3AF]">PAYLOAD</div>
-                  <pre className="overflow-x-auto rounded-lg border border-white/10 bg-[#0B0F17] p-3 font-mono text-xs text-[#10B981]">
+                  <div className="mb-1 font-mono text-[11px] text-[var(--text-secondary)]">
+                    PAYLOAD
+                  </div>
+                  <pre className="cyber-soft overflow-x-auto rounded-lg p-3 font-mono text-xs text-[var(--status-ok)]">
                     {JSON.stringify(jwtParsed.payload, null, 2)}
                   </pre>
                 </div>

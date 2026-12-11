@@ -3,7 +3,7 @@ import { AlertTriangle, Award, CheckCircle2, MailWarning, RotateCcw, XCircle } f
 import { getPhishingCases } from '../services/contentService';
 import { getBestScore, saveQuizScore } from '../services/quizService';
 
-export default function PhishingQuiz() {
+export default function PhishingQuiz({ onQuizCompleted }) {
   const [cases, setCases] = useState([]);
   const [idx, setIdx] = useState(0);
   const [choice, setChoice] = useState(null);
@@ -18,7 +18,7 @@ export default function PhishingQuiz() {
 
   if (cases.length === 0) {
     return (
-      <div className="cyber-card rounded-xl p-5 font-mono text-xs text-[#9CA3AF]">
+      <div className="cyber-card rounded-xl p-5 font-mono text-xs text-[var(--text-secondary)]">
         Загрузка сценариев тренажёра...
       </div>
     );
@@ -40,9 +40,10 @@ export default function PhishingQuiz() {
       setChoice(null);
     } else {
       setFinished(true);
-      await saveQuizScore(score, cases.length);
+      const saved = await saveQuizScore(score, cases.length);
       const updatedBest = await getBestScore();
       setBest(updatedBest);
+      if (onQuizCompleted) onQuizCompleted(saved);
     }
   };
 
@@ -55,25 +56,32 @@ export default function PhishingQuiz() {
 
   return (
     <div className="cyber-card rounded-xl p-5 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs text-[#F59E0B]">
+          <div className="flex items-center gap-2 font-mono text-xs text-[var(--status-warn)]">
             <MailWarning className="h-4 w-4" />
             <span>Тренажёр «Найди фишинговое письмо»</span>
           </div>
-          <h3 className="mt-0.5 font-display text-lg font-bold text-[#F3F4F6]">
+          <h3 className="mt-0.5 font-display text-lg font-bold text-[var(--text-primary)]">
             Анализ писем и сообщений ({cases.length} кейсов)
           </h3>
         </div>
 
         <div className="flex items-center gap-2 font-mono text-xs">
           {best && (
-            <span className="rounded-md border border-white/10 bg-[#0B0F17] px-2.5 py-1 text-[#06B6D4]">
+            <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-2.5 py-1 text-[var(--accent)]">
               Рекорд: {best.score}/{best.total}
             </span>
           )}
           {!finished && (
-            <span className="rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 text-[#10B981]">
+            <span
+              style={{
+                backgroundColor: 'var(--accent-soft)',
+                color: 'var(--accent)',
+                borderColor: 'var(--accent)',
+              }}
+              className="rounded-md border px-2.5 py-1 font-semibold"
+            >
               Кейс {idx + 1}/{cases.length}
             </span>
           )}
@@ -82,13 +90,16 @@ export default function PhishingQuiz() {
 
       {finished ? (
         <div className="py-6 text-center space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
+          <div
+            style={{ backgroundColor: 'var(--status-ok-soft)', color: 'var(--status-ok)' }}
+            className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
+          >
             <Award className="h-6 w-6" />
           </div>
-          <div className="font-display text-2xl font-bold text-[#F3F4F6]">
+          <div className="font-display text-2xl font-bold text-[var(--text-primary)]">
             Итог: {score} из {cases.length} ({Math.round((score / cases.length) * 100)}%)
           </div>
-          <p className="mx-auto max-w-md text-xs text-[#9CA3AF]">
+          <p className="mx-auto max-w-md text-xs text-[var(--text-secondary)]">
             {score >= 5
               ? 'Отличный результат! Вы уверенно выявляете поддельные домены и уловки социальной инженерии.'
               : 'Рекомендуем ещё раз просмотреть красные флаги и попробовать улучшить результат.'}
@@ -96,7 +107,7 @@ export default function PhishingQuiz() {
           <button
             type="button"
             onClick={handleRestart}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#0B0F17] hover:bg-[#059669] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Пройти заново</span>
@@ -104,17 +115,16 @@ export default function PhishingQuiz() {
         </div>
       ) : (
         <div className="space-y-4">
-          {/* Карточка сообщения */}
-          <div className="rounded-lg border border-white/10 bg-[#0B0F17] p-4 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2 font-mono text-xs">
-              <span className="text-[#06B6D4]">{current.source}</span>
-              <span className="text-[#9CA3AF]">От: {current.sender}</span>
+          <div className="cyber-soft rounded-lg p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2 font-mono text-xs">
+              <span className="font-semibold text-[var(--accent)]">{current.source}</span>
+              <span className="text-[var(--text-secondary)]">От: {current.sender}</span>
             </div>
-            <div className="font-display text-base font-semibold text-[#F3F4F6]">
+            <div className="font-display text-base font-semibold text-[var(--text-primary)]">
               {current.subject}
             </div>
-            <p className="text-xs leading-relaxed text-[#9CA3AF]">{current.body}</p>
-            <div className="rounded border border-white/10 bg-[#111827] px-3 py-2 font-mono text-xs text-[#F59E0B] break-all">
+            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{current.body}</p>
+            <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 font-mono text-xs text-[var(--status-warn)] break-all">
               URL: {current.link}
             </div>
           </div>
@@ -124,11 +134,16 @@ export default function PhishingQuiz() {
               type="button"
               disabled={choice !== null}
               onClick={() => handleSelect(false)}
-              className={`rounded-lg border px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+              style={
                 choice === false
-                  ? 'border-[#10B981] bg-[#10B981]/15 text-[#10B981]'
-                  : 'border-white/10 bg-[#0B0F17] text-[#F3F4F6] hover:border-[#10B981]/60'
-              }`}
+                  ? {
+                      borderColor: 'var(--status-ok)',
+                      backgroundColor: 'var(--status-ok-soft)',
+                      color: 'var(--status-ok)',
+                    }
+                  : undefined
+              }
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--status-ok)] transition-colors cursor-pointer"
             >
               Безопасно
             </button>
@@ -136,11 +151,16 @@ export default function PhishingQuiz() {
               type="button"
               disabled={choice !== null}
               onClick={() => handleSelect(true)}
-              className={`rounded-lg border px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+              style={
                 choice === true
-                  ? 'border-[#EF4444] bg-[#EF4444]/15 text-[#EF4444]'
-                  : 'border-white/10 bg-[#0B0F17] text-[#F3F4F6] hover:border-[#EF4444]/60'
-              }`}
+                  ? {
+                      borderColor: 'var(--status-danger)',
+                      backgroundColor: 'var(--status-danger-soft)',
+                      color: 'var(--status-danger)',
+                    }
+                  : undefined
+              }
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--status-danger)] transition-colors cursor-pointer"
             >
               Фишинг
             </button>
@@ -148,30 +168,34 @@ export default function PhishingQuiz() {
 
           {choice !== null && (
             <div
-              className={`rounded-lg border p-4 space-y-2 ${
-                choice === current.isPhishing
-                  ? 'border-[#10B981]/40 bg-[#10B981]/10'
-                  : 'border-[#EF4444]/40 bg-[#EF4444]/10'
-              }`}
+              style={{
+                borderColor:
+                  choice === current.isPhishing ? 'var(--status-ok)' : 'var(--status-danger)',
+                backgroundColor:
+                  choice === current.isPhishing
+                    ? 'var(--status-ok-soft)'
+                    : 'var(--status-danger-soft)',
+              }}
+              className="rounded-lg border p-4 space-y-2"
             >
               <div className="flex items-center gap-2 text-xs font-semibold">
                 {choice === current.isPhishing ? (
                   <>
-                    <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
-                    <span className="text-[#10B981]">Верно!</span>
+                    <CheckCircle2 className="h-4 w-4 text-[var(--status-ok)]" />
+                    <span className="text-[var(--status-ok)]">Верно!</span>
                   </>
                 ) : (
                   <>
-                    <XCircle className="h-4 w-4 text-[#EF4444]" />
-                    <span className="text-[#EF4444]">Ошибка классификации</span>
+                    <XCircle className="h-4 w-4 text-[var(--status-danger)]" />
+                    <span className="text-[var(--status-danger)]">Ошибка классификации</span>
                   </>
                 )}
               </div>
 
-              <ul className="space-y-1 text-xs text-[#F3F4F6]">
+              <ul className="space-y-1 text-xs text-[var(--text-primary)]">
                 {current.redFlags.map((flag, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--status-warn)]" />
                     <span>{flag}</span>
                   </li>
                 ))}
@@ -181,7 +205,7 @@ export default function PhishingQuiz() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="rounded-md bg-[#06B6D4] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0B0F17] hover:bg-[#0891B2] cursor-pointer"
+                  className="rounded-md bg-[var(--accent)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
                 >
                   {idx + 1 < cases.length ? 'Следующий кейс →' : 'Показать результат'}
                 </button>

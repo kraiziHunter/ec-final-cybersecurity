@@ -14,17 +14,17 @@ export default function FaqAccordion({ items = [] }) {
               type="button"
               onClick={() => setOpenId(isOpen ? null : item.id)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-semibold text-[#F3F4F6] hover:bg-white/5 transition-colors cursor-pointer sm:text-base"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-soft)] transition-colors cursor-pointer sm:text-base"
             >
               <span>{item.question}</span>
               <ChevronDown
-                className={`h-4 w-4 shrink-0 text-[#10B981] transition-transform ${
+                className={`h-4 w-4 shrink-0 text-[var(--accent)] transition-transform ${
                   isOpen ? 'rotate-180' : ''
                 }`}
               />
             </button>
             {isOpen && (
-              <div className="border-t border-white/10 bg-[#0B0F17]/60 px-5 py-3.5 text-sm leading-relaxed text-[#9CA3AF]">
+              <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-soft)] px-5 py-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {item.answer}
               </div>
             )}

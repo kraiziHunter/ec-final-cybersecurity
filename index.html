@@ -1,9 +1,20 @@
 <!doctype html>
-<html lang="ru" class="dark">
+<html lang="ru" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CyberSec Hub &amp; Lab — Портал кибербезопасности</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ec-cyber-theme');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,7 +22,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#0B0F17] text-[#F3F4F6] antialiased selection:bg-[#10B981]/30 selection:text-[#F3F4F6]">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

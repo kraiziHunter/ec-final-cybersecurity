@@ -13,7 +13,7 @@ export default function NewsDetailPage() {
 
   if (article === undefined) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 font-mono text-xs text-[#9CA3AF]">
+      <div className="mx-auto max-w-3xl px-4 py-16 font-mono text-xs text-[var(--text-secondary)]">
         Загрузка материала...
       </div>
     );
@@ -21,11 +21,13 @@ export default function NewsDetailPage() {
 
   if (!article) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold text-[#F3F4F6]">Новость не найдена</h1>
+      <div className="mx-auto max-w-3xl space-y-4 px-4 py-16 text-center">
+        <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+          Новость не найдена
+        </h1>
         <Link
           to="/news"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#0B0F17]"
+          className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Вернуться к новостям</span>
@@ -38,15 +40,22 @@ export default function NewsDetailPage() {
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
       <Link
         to="/news"
-        className="inline-flex items-center gap-1.5 font-mono text-xs text-[#06B6D4] hover:underline"
+        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent)] hover:underline"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Назад к новостям</span>
       </Link>
 
-      <article className="cyber-card rounded-xl p-6 sm:p-8 space-y-5">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#9CA3AF]">
-          <span className="rounded border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-0.5 text-[#10B981]">
+      <article className="cyber-card space-y-5 rounded-xl p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-secondary)]">
+          <span
+            style={{
+              backgroundColor: 'var(--accent-soft)',
+              color: 'var(--accent)',
+              borderColor: 'var(--accent)',
+            }}
+            className="rounded border px-2.5 py-0.5 font-semibold"
+          >
             {article.category}
           </span>
           <span className="inline-flex items-center gap-1">
@@ -59,15 +68,15 @@ export default function NewsDetailPage() {
           </span>
         </div>
 
-        <h1 className="font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
+        <h1 className="font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
           {article.title}
         </h1>
 
-        <p className="rounded-lg border border-white/10 bg-[#0B0F17] p-4 text-sm text-[#06B6D4]">
+        <p className="cyber-soft rounded-lg p-4 text-sm font-medium text-[var(--accent-indigo)]">
           {article.summary}
         </p>
 
-        <div className="space-y-4 text-sm leading-relaxed text-[#F3F4F6]">
+        <div className="space-y-4 text-sm leading-relaxed text-[var(--text-primary)]">
           {article.content.map((p, idx) => (
             <p key={idx}>{p}</p>
           ))}

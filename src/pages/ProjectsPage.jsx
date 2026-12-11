@@ -19,17 +19,23 @@ export default function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
-      {/* Проекты студентов */}
       <section className="space-y-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-2.5 py-1 font-mono text-[11px] text-[#06B6D4]">
+          <span
+            style={{
+              backgroundColor: 'var(--accent-soft)',
+              color: 'var(--accent)',
+              borderColor: 'var(--accent)',
+            }}
+            className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold"
+          >
             <Code2 className="h-3.5 w-3.5" />
             ПРОЕКТЫ И CTF-АРЕНА
           </span>
-          <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
+          <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
             Разработки и достижения CTF
           </h1>
-          <p className="mt-1.5 text-sm text-[#9CA3AF]">
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             Инструменты безопасности, созданные участниками лаборатории и на хакатонах.
           </p>
         </div>
@@ -40,11 +46,16 @@ export default function ProjectsPage() {
               key={cat}
               type="button"
               onClick={() => setFilter(cat)}
-              className={`rounded-lg border px-3.5 py-1.5 font-mono text-xs font-medium transition-colors cursor-pointer ${
+              style={
                 filter === cat
-                  ? 'border-[#10B981] bg-[#10B981]/15 text-[#10B981]'
-                  : 'border-white/10 bg-[#111827] text-[#9CA3AF] hover:text-[#F3F4F6]'
-              }`}
+                  ? {
+                      borderColor: 'var(--accent)',
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }
+                  : undefined
+              }
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               {cat}
             </button>
@@ -53,25 +64,27 @@ export default function ProjectsPage() {
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {visibleProjects.map((proj) => (
-            <article key={proj.id} className="cyber-card rounded-xl p-5 flex flex-col justify-between">
+            <article key={proj.id} className="cyber-card flex flex-col justify-between rounded-xl p-5">
               <div>
                 <div className="flex items-center justify-between font-mono text-[11px]">
-                  <span className="text-[#10B981]">{proj.category}</span>
-                  <span className="text-[#9CA3AF]">{proj.year}</span>
+                  <span className="font-semibold text-[var(--accent-teal)]">{proj.category}</span>
+                  <span className="text-[var(--text-secondary)]">{proj.year}</span>
                 </div>
-                <h2 className="mt-2 font-display text-base font-bold text-[#F3F4F6]">
+                <h2 className="mt-2 font-display text-base font-bold text-[var(--text-primary)]">
                   {proj.title}
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">{proj.summary}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {proj.summary}
+                </p>
               </div>
 
-              <div className="mt-4 border-t border-white/10 pt-3">
-                <div className="text-[11px] text-[#9CA3AF]">{proj.author}</div>
+              <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
+                <div className="text-[11px] text-[var(--text-secondary)]">{proj.author}</div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {proj.stack.map((s) => (
                     <span
                       key={s}
-                      className="rounded border border-white/10 bg-[#0B0F17] px-2 py-0.5 font-mono text-[10px] text-[#06B6D4]"
+                      className="cyber-soft rounded px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]"
                     >
                       {s}
                     </span>
@@ -83,42 +96,45 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* CTF-арена и достижения */}
       <section className="cyber-card rounded-xl p-6 space-y-6">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs text-[#F59E0B]">
+          <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--status-warn)]">
             <Flag className="h-4 w-4" />
             <span>CAPTURE THE FLAG (CTF)</span>
           </div>
-          <h2 className="mt-1 font-display text-xl font-bold text-[#F3F4F6]">
+          <h2 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)]">
             Категории CTF и достижения команд
           </h2>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {ctf.categories.map((cat) => (
-            <div key={cat.code} className="rounded-lg border border-white/10 bg-[#0B0F17] p-3.5">
-              <div className="font-mono text-xs font-bold text-[#10B981]">{cat.code}</div>
-              <div className="mt-1 font-display text-sm font-semibold text-[#F3F4F6]">
+            <div key={cat.code} className="cyber-soft rounded-lg p-3.5">
+              <div className="font-mono text-xs font-bold text-[var(--accent)]">{cat.code}</div>
+              <div className="mt-1 font-display text-sm font-semibold text-[var(--text-primary)]">
                 {cat.title}
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-[#9CA3AF]">{cat.desc}</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                {cat.desc}
+              </p>
             </div>
           ))}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3 border-t border-white/10 pt-5">
+        <div className="grid gap-4 border-t border-[var(--border-subtle)] pt-5 md:grid-cols-3">
           {ctf.achievements.map((ach) => (
-            <div key={ach.id} className="rounded-lg border border-white/10 bg-[#0B0F17] p-4">
+            <div key={ach.id} className="cyber-soft rounded-lg p-4">
               <div className="flex items-center justify-between font-mono text-[11px]">
-                <span className="inline-flex items-center gap-1 text-[#F59E0B] font-semibold">
+                <span className="inline-flex items-center gap-1 font-semibold text-[var(--status-warn)]">
                   <Trophy className="h-3.5 w-3.5" />
                   {ach.place}
                 </span>
-                <span className="text-[#9CA3AF]">{ach.date}</span>
+                <span className="text-[var(--text-secondary)]">{ach.date}</span>
               </div>
-              <div className="mt-2 font-display text-sm font-bold text-[#F3F4F6]">{ach.event}</div>
-              <div className="mt-1 font-mono text-[11px] text-[#06B6D4]">
+              <div className="mt-2 font-display text-sm font-bold text-[var(--text-primary)]">
+                {ach.event}
+              </div>
+              <div className="mt-1 font-mono text-[11px] text-[var(--accent-indigo)]">
                 {ach.team} · {ach.focus}
               </div>
             </div>

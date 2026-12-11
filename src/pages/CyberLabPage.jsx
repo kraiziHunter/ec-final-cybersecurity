@@ -15,26 +15,38 @@ const LAB_TABS = [
   { id: 'cve', label: '5. Радар CVE', icon: ShieldAlert },
 ];
 
-export default function CyberLabPage() {
+export default function CyberLabPage({
+  studiedIds = [],
+  onToggleStudied,
+  onPasswordChecked,
+  onCryptoUsed,
+  onQuizCompleted,
+}) {
   const [activeTool, setActiveTool] = useState('password');
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
-      <div className="border-b border-white/10 pb-5">
-        <div className="inline-flex items-center gap-2 rounded-md border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-2.5 py-1 font-mono text-[11px] text-[#06B6D4]">
+      <div className="border-b border-[var(--border-subtle)] pb-5">
+        <div
+          style={{
+            backgroundColor: 'var(--accent-soft)',
+            color: 'var(--accent)',
+            borderColor: 'var(--accent)',
+          }}
+          className="inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold"
+        >
           <Terminal className="h-3.5 w-3.5" />
           <span>CYBER SECURITY HUB &amp; LAB // 5 ИНСТРУМЕНТОВ</span>
         </div>
-        <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
+        <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
           Открытая лаборатория безопасности и «Безопасность для всех»
         </h1>
-        <p className="mt-1.5 max-w-3xl text-sm text-[#9CA3AF]">
+        <p className="mt-1.5 max-w-3xl text-sm text-[var(--text-secondary)]">
           Практические инструменты кибергигиены: работают локально в вашем браузере через Web
           Crypto API или обращаются к открытым базам уязвимостей без серверов и ключей.
         </p>
       </div>
 
-      {/* Навигация по 5 инструментам */}
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Инструменты Cyber Lab">
         {LAB_TABS.map((tab) => {
           const Icon = tab.icon;
@@ -46,11 +58,16 @@ export default function CyberLabPage() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTool(tab.id)}
-              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+              style={
                 active
-                  ? 'border-[#10B981] bg-[#10B981]/15 text-[#10B981]'
-                  : 'border-white/10 bg-[#111827] text-[#9CA3AF] hover:border-white/20 hover:text-[#F3F4F6]'
-              }`}
+                  ? {
+                      borderColor: 'var(--accent)',
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }
+                  : undefined
+              }
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <Icon className="h-3.5 w-3.5" />
               <span>{tab.label}</span>
@@ -59,18 +76,16 @@ export default function CyberLabPage() {
         })}
       </div>
 
-      {/* Активный инструмент */}
       <div>
-        {activeTool === 'password' && <PasswordLab />}
-        {activeTool === 'phishing' && <PhishingQuiz />}
+        {activeTool === 'password' && <PasswordLab onPasswordChecked={onPasswordChecked} />}
+        {activeTool === 'phishing' && <PhishingQuiz onQuizCompleted={onQuizCompleted} />}
         {activeTool === 'url' && <UrlInspector />}
-        {activeTool === 'crypto' && <CryptoToolkit />}
+        {activeTool === 'crypto' && <CryptoToolkit onCryptoUsed={onCryptoUsed} />}
         {activeTool === 'cve' && <LiveCveFeed limit={6} />}
       </div>
 
-      {/* Памятка «Базовая кибергигиена» */}
-      <section className="border-t border-white/10 pt-8">
-        <HygieneCards />
+      <section className="border-t border-[var(--border-subtle)] pt-8">
+        <HygieneCards studiedIds={studiedIds} onToggleStudied={onToggleStudied} />
       </section>
     </div>
   );

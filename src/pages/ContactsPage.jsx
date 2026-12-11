@@ -17,48 +17,55 @@ export default function ContactsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
       <div className="max-w-3xl">
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] text-[#10B981]">
+        <span
+          style={{
+            backgroundColor: 'var(--accent-soft)',
+            color: 'var(--accent)',
+            borderColor: 'var(--accent)',
+          }}
+          className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold"
+        >
           <MapPin className="h-3.5 w-3.5" />
           КОНТАКТЫ И ОБРАТНАЯ СВЯЗЬ
         </span>
-        <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
+        <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
           Связаться с командой CyberSec Hub
         </h1>
-        <p className="mt-1.5 text-sm text-[#9CA3AF]">
+        <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
           Оставьте заявку на участие в открытых воркшопах или задайте вопрос по программе.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-5">
-          <div className="cyber-card rounded-xl p-5 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#F3F4F6]">
+          <div className="cyber-card space-y-4 rounded-xl p-5">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
               Контактные данные
             </h2>
-            <div className="space-y-3 text-xs text-[#9CA3AF]">
+            <div className="space-y-3 text-xs text-[var(--text-secondary)]">
               <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
                 <div>
-                  <div className="font-semibold text-[#F3F4F6]">Локация</div>
+                  <div className="font-semibold text-[var(--text-primary)]">Локация</div>
                   <div>г. Бишкек · Онлайн-лаборатория и воркшопы</div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-indigo)]" />
                 <div>
-                  <div className="font-semibold text-[#F3F4F6]">Email</div>
+                  <div className="font-semibold text-[var(--text-primary)]">Email</div>
                   <a
                     href="mailto:security@cyberlab.org"
-                    className="font-mono text-[#06B6D4] hover:underline"
+                    className="font-mono text-[var(--accent)] hover:underline"
                   >
                     security@cyberlab.org
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-warn)]" />
                 <div>
-                  <div className="font-semibold text-[#F3F4F6]">Время ответа</div>
+                  <div className="font-semibold text-[var(--text-primary)]">Время ответа</div>
                   <div>Пн–Пт: 09:00 – 18:00</div>
                 </div>
               </div>
@@ -70,22 +77,21 @@ export default function ContactsPage() {
           <ApplyForm onSubmitted={handleNewApplication} />
 
           {applications.length > 0 && (
-            <div className="cyber-card rounded-xl p-5 space-y-3">
-              <div className="font-mono text-xs font-semibold text-[#06B6D4]">
+            <div className="cyber-card space-y-3 rounded-xl p-5">
+              <div className="font-mono text-xs font-semibold text-[var(--accent)]">
                 ИСТОРИЯ ОТПРАВЛЕННЫХ ОБРАЩЕНИЙ ({applications.length})
               </div>
               <div className="space-y-2">
                 {applications.slice(0, 3).map((app) => (
-                  <div
-                    key={app.id}
-                    className="rounded-lg border border-white/10 bg-[#0B0F17] p-3 font-mono text-xs"
-                  >
-                    <div className="flex items-center justify-between text-[#10B981]">
+                  <div key={app.id} className="cyber-soft rounded-lg p-3 font-mono text-xs">
+                    <div className="flex items-center justify-between text-[var(--status-ok)]">
                       <span>{app.id}</span>
                       <span>{app.base}</span>
                     </div>
-                    <div className="mt-1 text-[#F3F4F6]">{app.fullName}</div>
-                    <div className="mt-0.5 text-[#9CA3AF]">{app.message}</div>
+                    <div className="mt-1 font-semibold text-[var(--text-primary)]">
+                      {app.fullName}
+                    </div>
+                    <div className="mt-0.5 text-[var(--text-secondary)]">{app.message}</div>
                   </div>
                 ))}
               </div>

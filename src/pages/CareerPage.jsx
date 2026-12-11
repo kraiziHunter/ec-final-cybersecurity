@@ -36,14 +36,21 @@ export default function CareerPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
       <div className="max-w-3xl">
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] text-[#10B981]">
+        <span
+          style={{
+            backgroundColor: 'var(--accent-soft)',
+            color: 'var(--accent)',
+            borderColor: 'var(--accent)',
+          }}
+          className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold"
+        >
           <Briefcase className="h-3.5 w-3.5" />
           КАРЬЕРА И СТАЖИРОВКИ
         </span>
-        <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
+        <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
           Кем работают специалисты направления
         </h1>
-        <p className="mt-1.5 text-sm text-[#9CA3AF]">
+        <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
           Четыре базовых карьерных трека и стажировки в командах безопасности.
         </p>
       </div>
@@ -51,13 +58,15 @@ export default function CareerPage() {
       <div className="grid gap-5 md:grid-cols-2">
         {CAREER_TRACKS.map((track) => (
           <div key={track.title} className="cyber-card rounded-xl p-5 space-y-3">
-            <h2 className="font-display text-lg font-bold text-[#F3F4F6]">{track.title}</h2>
-            <p className="text-xs leading-relaxed text-[#9CA3AF]">{track.desc}</p>
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+              {track.title}
+            </h2>
+            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{track.desc}</p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {track.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded border border-white/10 bg-[#0B0F17] px-2.5 py-1 font-mono text-[11px] text-[#06B6D4]"
+                  className="cyber-soft rounded px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--accent)]"
                 >
                   {tech}
                 </span>
@@ -68,18 +77,18 @@ export default function CareerPage() {
       </div>
 
       <section className="cyber-card rounded-xl p-6 space-y-4">
-        <div className="flex items-center gap-2 font-mono text-xs text-[#10B981]">
+        <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent-teal)]">
           <Building2 className="h-4 w-4" />
           <span>СТАЖИРОВКИ И ПАРТНЁРСТВО</span>
         </div>
-        <h2 className="font-display text-xl font-bold text-[#F3F4F6]">
+        <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
           Где проходят практику участники в Бишкеке
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {PARTNER_SECTORS.map((item) => (
             <div
               key={item}
-              className="rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-3 text-xs text-[#F3F4F6]"
+              className="cyber-soft rounded-lg px-4 py-3 text-xs text-[var(--text-primary)]"
             >
               {item}
             </div>
@@ -88,7 +97,7 @@ export default function CareerPage() {
         <div className="pt-2">
           <Link
             to="/contacts"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#0B0F17] hover:bg-[#059669]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
           >
             <span>Записаться на консультацию</span>
             <ArrowRight className="h-4 w-4" />
