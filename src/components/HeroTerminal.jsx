@@ -11,15 +11,34 @@ const SCAN_LINES = [
 ];
 
 export default function HeroTerminal() {
-  const [visibleCount, setVisibleCount] = useState(1);
+  const [lineIndex, setLineIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+
+  const isDone = lineIndex >= SCAN_LINES.length;
 
   useEffect(() => {
-    if (visibleCount >= SCAN_LINES.length) return;
+    if (isDone) return;
+
+    const currentLine = SCAN_LINES[lineIndex].text;
+    const isEndOfLine = charIndex >= currentLine.length;
+
+    const delay = isEndOfLine ? 220 : lineIndex === 0 ? 22 : 14;
     const timer = setTimeout(() => {
-      setVisibleCount((prev) => prev + 1);
-    }, 450);
+      if (isEndOfLine) {
+        setLineIndex((prev) => prev + 1);
+        setCharIndex(0);
+      } else {
+        setCharIndex((prev) => prev + 1);
+      }
+    }, delay);
+
     return () => clearTimeout(timer);
-  }, [visibleCount]);
+  }, [lineIndex, charIndex, isDone]);
+
+  const handleRescan = () => {
+    setLineIndex(0);
+    setCharIndex(0);
+  };
 
   return (
     <div className="cyber-card overflow-hidden rounded-xl">
@@ -30,7 +49,7 @@ export default function HeroTerminal() {
         </div>
         <button
           type="button"
-          onClick={() => setVisibleCount(1)}
+          onClick={handleRescan}
           title="Повторить проверку"
           className="btn-secondary inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] cursor-pointer"
         >
@@ -40,7 +59,7 @@ export default function HeroTerminal() {
       </div>
 
       <div className="min-h-[210px] space-y-2 bg-[var(--bg-primary)] p-4 font-mono text-xs leading-relaxed">
-        {SCAN_LINES.slice(0, visibleCount).map((line, idx) => (
+        {SCAN_LINES.slice(0, lineIndex).map((line, idx) => (
           <div
             key={idx}
             className={
@@ -52,10 +71,24 @@ export default function HeroTerminal() {
             {line.text}
           </div>
         ))}
-        <div className="flex items-center gap-1 text-[var(--text-primary)]">
-          <span>$</span>
-          <span className="h-4 w-2 animate-pulse bg-[var(--text-primary)]" />
-        </div>
+
+        {!isDone ? (
+          <div
+            className={
+              SCAN_LINES[lineIndex].strong
+                ? 'font-semibold text-[var(--text-primary)]'
+                : 'text-[var(--text-secondary)]'
+            }
+          >
+            <span>{SCAN_LINES[lineIndex].text.slice(0, charIndex)}</span>
+            <span className="ml-0.5 inline-block h-3.5 w-2 translate-y-0.5 animate-pulse bg-[var(--text-primary)]" />
+          </div>
+        ) : (
+          <div className="flex items-center gap-1 text-[var(--text-primary)]">
+            <span>$</span>
+            <span className="h-4 w-2 animate-pulse bg-[var(--text-primary)]" />
+          </div>
+        )}
       </div>
     </div>
   );
