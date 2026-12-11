@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { to: '/cyber-lab', label: 'Cyber Lab' },
   { to: '/about', label: 'О направлении' },
   { to: '/curriculum', label: 'Программа' },
-  { to: '/teachers', label: 'Менторы' },
   { to: '/career', label: 'Карьера' },
   { to: '/projects', label: 'Проекты и CTF' },
   { to: '/news', label: 'Новости' },

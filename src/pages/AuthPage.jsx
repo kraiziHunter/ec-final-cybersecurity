@@ -49,7 +49,7 @@ export default function AuthPage({ user, onAuthChange }) {
     setError('');
 
     if (mode === 'register' && form.fullName.trim().length < 2) {
-      setError('Введите ФИО (минимум 2 символа).');
+      setError('Введите никнейм (минимум 2 символа).');
       return;
     }
     if (!EMAIL_REGEX.test(form.email.trim())) {
@@ -145,14 +145,14 @@ export default function AuthPage({ user, onAuthChange }) {
             <>
               <div>
                 <label htmlFor="auth-name" className="block text-xs font-medium text-[var(--text-secondary)]">
-                  ФИО *
+                  Никнейм / Позывной *
                 </label>
                 <input
                   id="auth-name"
                   type="text"
                   value={form.fullName}
                   onChange={(e) => updateField('fullName', e.target.value)}
-                  placeholder="Асанов Тимур"
+                  placeholder="CyberUser_01"
                   className="cyber-input mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm"
                 />
               </div>
@@ -265,7 +265,7 @@ export default function AuthPage({ user, onAuthChange }) {
             className="btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold cursor-pointer"
           >
             <Sparkles className="h-4 w-4" />
-            <span>Быстрый демо-вход (Тестовый абитуриент)</span>
+            <span>Быстрый демо-вход (Тестовый профиль)</span>
           </button>
         </div>
       </div>

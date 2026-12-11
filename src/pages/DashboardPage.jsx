@@ -365,7 +365,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
               <form onSubmit={handleSaveProfile} className="max-w-md space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-[var(--text-secondary)]">
-                    ФИО
+                    Никнейм / Имя профиля
                   </label>
                   <input
                     type="text"

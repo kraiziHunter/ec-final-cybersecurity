@@ -116,14 +116,14 @@ export default function ApplyForm({ onSubmitted }) {
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
         <div>
           <label htmlFor="apply-name" className="block text-xs font-medium text-[var(--text-secondary)]">
-            Ваше имя *
+            Позывной / Имя *
           </label>
           <input
             id="apply-name"
             type="text"
             value={form.fullName}
             onChange={(e) => updateField('fullName', e.target.value)}
-            placeholder="Например: Токтосунов Бекжан"
+            placeholder="Например: CyberUser_01"
             style={errors.fullName ? { borderColor: 'var(--border-hover)' } : undefined}
             className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"
           />

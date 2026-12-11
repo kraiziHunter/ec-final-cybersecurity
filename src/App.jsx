@@ -14,7 +14,6 @@ import NewsDetailPage from './pages/NewsDetailPage';
 import NewsPage from './pages/NewsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProjectsPage from './pages/ProjectsPage';
-import TeachersPage from './pages/TeachersPage';
 import { getCurrentUser, updateUserProgress } from './services/authService';
 
 function ScrollToTop() {
@@ -87,16 +86,7 @@ export default function App() {
               }
             />
             <Route path="/about" element={<AboutPage />} />
-            <Route
-              path="/curriculum"
-              element={
-                <CurriculumPage
-                  bookmarks={bookmarks}
-                  onToggleBookmark={user ? handleToggleBookmark : undefined}
-                />
-              }
-            />
-            <Route path="/teachers" element={<TeachersPage />} />
+            <Route path="/curriculum" element={<CurriculumPage bookmarks={bookmarks} onToggleBookmark={user ? handleToggleBookmark : undefined} />} />
             <Route path="/career" element={<CareerPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route

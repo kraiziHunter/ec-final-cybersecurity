@@ -101,7 +101,7 @@ export async function demoLogin() {
   if (!demoUser) {
     demoUser = {
       id: 'USR-DEMO-01',
-      fullName: 'Асанов Тимур (Демо-профиль)',
+      fullName: 'Демо-профиль #01',
       email: demoEmail,
       password: 'DemoPassword123!',
       phone: '+996 (700) 55-44-33',

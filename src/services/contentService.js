@@ -4,7 +4,6 @@ import { FAQ_DATA } from '../data/faq';
 import { NEWS_DATA } from '../data/news';
 import { CTF_ACHIEVEMENTS, CTF_CATEGORIES, PROJECTS_DATA } from '../data/projects';
 import { HYGIENE_TIPS, PHISHING_CASES } from '../data/securityLab';
-import { TEACHERS_DATA } from '../data/teachers';
 import { USE_REMOTE_DB } from './config';
 
 export async function getNews() {
@@ -31,10 +30,6 @@ export async function getCtfData() {
     categories: CTF_CATEGORIES,
     achievements: CTF_ACHIEVEMENTS,
   };
-}
-
-export async function getTeachers() {
-  return TEACHERS_DATA;
 }
 
 export async function getCurriculum() {

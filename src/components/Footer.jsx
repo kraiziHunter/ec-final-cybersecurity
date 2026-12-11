@@ -32,11 +32,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/teachers" className="hover:text-[var(--text-primary)] transition-colors">
-                  Менторы и эксперты
-                </Link>
-              </li>
-              <li>
                 <Link to="/career" className="hover:text-[var(--text-primary)] transition-colors">
                   Карьера и стажировки
                 </Link>
