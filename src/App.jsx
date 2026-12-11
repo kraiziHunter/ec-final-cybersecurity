@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import MonochromeBgCanvas from './components/MonochromeBgCanvas';
 import AboutPage from './pages/AboutPage';
 import AuthPage from './pages/AuthPage';
 import CareerPage from './pages/CareerPage';
@@ -67,10 +68,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="theme-transition flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <div className="theme-transition relative flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <MonochromeBgCanvas />
         <Header user={user} />
 
-        <main className="flex-1">
+        <main className="relative z-10 flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route
