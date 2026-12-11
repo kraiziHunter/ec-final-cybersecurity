@@ -1,4 +1,3 @@
-import { getApplications } from './applicationsService';
 import { USE_REMOTE_DB } from './config';
 import { getBestScore } from './quizService';
 
@@ -11,10 +10,10 @@ const DEFAULT_PROGRESS = {
   cryptoUsed: false,
   studiedHygieneIds: [],
   checklist: {
-    doc_edu: false,
-    doc_id: false,
-    doc_med: false,
-    doc_photo: false,
+    mod_linux: false,
+    mod_network: false,
+    mod_appsec: false,
+    mod_crypto: false,
   },
   bookmarks: [],
   notes: '1. Повторить модель OSI и анализ трафика в Wireshark.\n2. Пройти все 6 кейсов фишинг-квиза в Cyber Lab.',
@@ -46,7 +45,6 @@ function sanitizeUser(user) {
 
 export async function login(email, password) {
   if (USE_REMOTE_DB) {
-    // Точка интеграции с Firebase Auth signInWithEmailAndPassword / Supabase signInWithPassword
     throw new Error('Remote DB auth is not configured yet.');
   }
 
@@ -65,7 +63,6 @@ export async function login(email, password) {
 
 export async function register({ fullName, email, password, role, grade }) {
   if (USE_REMOTE_DB) {
-    // Точка интеграции с Firebase Auth createUserWithEmailAndPassword / Supabase signUp
     throw new Error('Remote DB auth is not configured yet.');
   }
 
@@ -80,10 +77,8 @@ export async function register({ fullName, email, password, role, grade }) {
     fullName: fullName.trim(),
     email: email.trim().toLowerCase(),
     password,
-    phone: '+996 (700) 00-00-00',
-    role: role || 'Абитуриент (9 / 11 класс)',
-    grade: grade || '11 класс',
-    applicationStatus: 'Заявка принята → Ожидает собеседования',
+    role: role || 'Участник',
+    grade: grade || 'Уровень 1–3',
     createdAt: new Date().toISOString(),
     progress: { ...DEFAULT_PROGRESS },
   };
@@ -94,7 +89,7 @@ export async function register({ fullName, email, password, role, grade }) {
 }
 
 export async function demoLogin() {
-  const demoEmail = 'demo.applicant@cyberlab.org';
+  const demoEmail = 'demo@cyberlab.org';
   const users = readJson(USERS_KEY, []);
   let demoUser = users.find((u) => u.email === demoEmail);
 
@@ -104,10 +99,8 @@ export async function demoLogin() {
       fullName: 'Демо-профиль #01',
       email: demoEmail,
       password: 'DemoPassword123!',
-      phone: '+996 (700) 55-44-33',
-      role: 'Абитуриент (9 / 11 класс)',
-      grade: '11 класс',
-      applicationStatus: 'Заявка принята → Ожидает собеседования',
+      role: 'Исследователь Cyber Lab',
+      grade: 'Уровень 1–3',
       createdAt: new Date().toISOString(),
       progress: {
         ...DEFAULT_PROGRESS,
@@ -116,10 +109,10 @@ export async function demoLogin() {
         cryptoUsed: true,
         studiedHygieneIds: ['hyg-1', 'hyg-2'],
         checklist: {
-          doc_edu: true,
-          doc_id: true,
-          doc_med: false,
-          doc_photo: false,
+          mod_linux: true,
+          mod_network: true,
+          mod_appsec: false,
+          mod_crypto: false,
         },
         bookmarks: [
           {
@@ -139,9 +132,6 @@ export async function demoLogin() {
 }
 
 export async function logout() {
-  if (USE_REMOTE_DB) {
-    // signOut()
-  }
   try {
     localStorage.removeItem(SESSION_KEY);
   } catch {
@@ -161,10 +151,9 @@ export async function getUserDashboardData() {
   const user = getCurrentUser();
   if (!user) return null;
 
-  const [applications, bestQuiz] = await Promise.all([getApplications(), getBestScore()]);
+  const bestQuiz = await getBestScore();
   return {
     user,
-    applications,
     bestQuiz,
   };
 }
@@ -201,7 +190,6 @@ export async function updateProfile(patch) {
     return {
       ...u,
       fullName: patch.fullName ?? u.fullName,
-      phone: patch.phone ?? u.phone,
     };
   });
 

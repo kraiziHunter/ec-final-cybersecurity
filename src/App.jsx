@@ -5,7 +5,6 @@ import Header from './components/Header';
 import AboutPage from './pages/AboutPage';
 import AuthPage from './pages/AuthPage';
 import CareerPage from './pages/CareerPage';
-import ContactsPage from './pages/ContactsPage';
 import CurriculumPage from './pages/CurriculumPage';
 import CyberLabPage from './pages/CyberLabPage';
 import DashboardPage from './pages/DashboardPage';
@@ -99,7 +98,6 @@ export default function App() {
               }
             />
             <Route path="/news/:id" element={<NewsDetailPage />} />
-            <Route path="/contacts" element={<ContactsPage />} />
             <Route path="/auth" element={<AuthPage user={user} onAuthChange={setUser} />} />
             <Route
               path="/dashboard"

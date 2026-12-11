@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
     <footer className="theme-transition mt-auto border-t border-[var(--border-color)] bg-[var(--bg-primary)]">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <div>
             <div className="flex items-center gap-2 text-[var(--text-primary)]">
               <ShieldCheck className="h-4 w-4" />
@@ -66,32 +66,11 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-
-          <div>
-            <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Обратная связь
-            </h4>
-            <div className="cyber-soft mt-2.5 space-y-2 rounded-lg p-3 text-xs text-[var(--text-secondary)]">
-              <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]" />
-                <span>г. Бишкек · Онлайн-лаборатория</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]" />
-                <a
-                  href="mailto:security@cyberlab.org"
-                  className="font-mono text-[11px] text-[var(--text-primary)] hover:underline"
-                >
-                  security@cyberlab.org
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-[var(--border-color)] pt-4 font-mono text-[11px] text-[var(--text-muted)] sm:flex-row sm:items-center">
           <span>© 2026 CyberSec Hub &amp; Lab · Направление «Кибербезопасность»</span>
-          <span>BISHKEK // MONOCHROME EDITION</span>
+          <span>MONOCHROME EDITION</span>
         </div>
       </div>
     </footer>

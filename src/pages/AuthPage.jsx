@@ -29,8 +29,8 @@ export default function AuthPage({ user, onAuthChange }) {
     fullName: '',
     email: '',
     password: '',
-    role: 'Абитуриент (9 / 11 класс)',
-    grade: '11 класс',
+    role: 'Участник',
+    grade: 'Уровень 1',
   });
 
   const pwStrength = useMemo(() => getPasswordStrength(form.password), [form.password]);
@@ -97,7 +97,7 @@ export default function AuthPage({ user, onAuthChange }) {
             Личный кабинет
           </h1>
           <p className="text-xs text-[var(--text-secondary)]">
-            Статус заявки, чек-лист документов, прогресс в Cyber Lab и закладки
+            Чек-лист трека, прогресс в Cyber Lab, закладки и личные заметки
           </p>
         </div>
 
@@ -168,14 +168,14 @@ export default function AuthPage({ user, onAuthChange }) {
                     onChange={(e) => updateField('role', e.target.value)}
                     className="cyber-input mt-1 w-full rounded-lg px-3 py-2.5 text-xs"
                   >
-                    <option value="Абитуриент (9 / 11 класс)">Абитуриент (9 / 11 класс)</option>
-                    <option value="Студент направления">Студент направления</option>
+                    <option value="Участник">Участник</option>
+                    <option value="Исследователь">Исследователь</option>
                   </select>
                 </div>
 
                 <div>
                   <label htmlFor="auth-grade" className="block text-xs font-medium text-[var(--text-secondary)]">
-                    Уровень / база
+                    Уровень
                   </label>
                   <select
                     id="auth-grade"
@@ -183,9 +183,9 @@ export default function AuthPage({ user, onAuthChange }) {
                     onChange={(e) => updateField('grade', e.target.value)}
                     className="cyber-input mt-1 w-full rounded-lg px-3 py-2.5 text-xs"
                   >
-                    <option value="9 класс">После 9 класса</option>
-                    <option value="11 класс">После 11 класса</option>
-                    <option value="Уровень 1–3">Трек CyberSec</option>
+                    <option value="Уровень 1">Уровень 1 (База)</option>
+                    <option value="Уровень 2">Уровень 2 (AppSec)</option>
+                    <option value="Уровень 3">Уровень 3 (SOC/CTF)</option>
                   </select>
                 </div>
               </div>

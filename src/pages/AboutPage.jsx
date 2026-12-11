@@ -66,8 +66,8 @@ export default function AboutPage() {
             <Link to="/curriculum" className="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">
               Смотреть программу
             </Link>
-            <Link to="/contacts" className="btn-secondary rounded-lg px-4 py-2 text-xs font-semibold">
-              Задать вопрос команде
+            <Link to="/cyber-lab" className="btn-secondary rounded-lg px-4 py-2 text-xs font-semibold">
+              Открыть Cyber Lab
             </Link>
           </div>
         </div>

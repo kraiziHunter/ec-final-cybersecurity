@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { to: '/career', label: 'Карьера' },
   { to: '/projects', label: 'Проекты и CTF' },
   { to: '/news', label: 'Новости' },
-  { to: '/contacts', label: 'Контакты' },
 ];
 
 export default function Header({ user }) {

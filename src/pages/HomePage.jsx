@@ -21,7 +21,7 @@ export default function HomePage() {
           <div className="space-y-5 lg:col-span-6">
             <span className="cyber-soft inline-flex items-center gap-2 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Cyber Security Hub · Бишкек
+              Cyber Security Hub &amp; Lab
             </span>
 
             <h1 className="font-display text-3xl font-extrabold leading-tight text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
@@ -36,18 +36,18 @@ export default function HomePage() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/contacts"
-                className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold sm:text-sm"
-              >
-                <span>Связаться с нами</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
                 to="/cyber-lab"
-                className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-xs font-semibold sm:text-sm"
+                className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-xs font-semibold sm:text-sm"
               >
                 <Terminal className="h-4 w-4" />
                 <span>Открыть Cyber Lab</span>
+              </Link>
+              <Link
+                to="/curriculum"
+                className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold sm:text-sm"
+              >
+                <span>Программа обучения</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

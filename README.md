@@ -16,7 +16,7 @@
 - **`/career` — Карьера и стажировки:** треки (`SOC Analyst L1`, `Network Security Engineer`, `Junior Pentester / AppSec`, `Linux Systems Administrator`).
 - **`/projects` — Проекты и CTF-арена:** фильтр разработок + категории и достижения CTF.
 - **`/news` и `/news/:id` — Новости и события:** фильтрация по категориям и динамическая страница статьи.
-- **`/contacts` — Контакты и запись:** форма обратной связи и записи на практикум.
+- **`/auth` и `/dashboard` — Личный кабинет:** вход, регистрация, быстрый демо-вход и отслеживание прогресса.
 - **`*` — Страница 404 (`Access Denied / 404`).**
 
 ## Технологии
@@ -34,7 +34,7 @@ npm run build
 ```
 
 ## Как подключить облачную базу данных (Firebase / Supabase) через `src/services/config.js` и `.env`
-Вся работа с данными изолирована в папке `src/services/` (`applicationsService.js`, `contentService.js`, `quizService.js`). По умолчанию сайт работает автономно (`localStorage` + `src/data/*.js`).
+Вся работа с данными изолирована в папке `src/services/` (`authService.js`, `contentService.js`, `quizService.js`). По умолчанию сайт работает автономно (`localStorage` + `src/data/*.js`).
 
 1. Скопируйте `.env.example` в `.env` (файл `.env` уже добавлен в `.gitignore` и не попадёт в GitHub).
 2. Заполните переменные окружения (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID` или `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`).

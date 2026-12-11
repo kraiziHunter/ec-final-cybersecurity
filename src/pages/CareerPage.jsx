@@ -75,7 +75,7 @@ export default function CareerPage() {
           <span>СТАЖИРОВКИ И ПАРТНЁРСТВО</span>
         </div>
         <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-          Где проходят практику участники в Бишкеке
+          Направления практики в индустрии
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {PARTNER_SECTORS.map((item) => (
@@ -89,10 +89,10 @@ export default function CareerPage() {
         </div>
         <div className="pt-2">
           <Link
-            to="/contacts"
+            to="/projects"
             className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
           >
-            <span>Записаться на консультацию</span>
+            <span>Смотреть проекты и CTF</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

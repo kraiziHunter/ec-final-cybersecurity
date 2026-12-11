@@ -20,15 +20,15 @@ import {
   updateUserProgress,
 } from '../services/authService';
 
-const CHECKLIST_DOCS = [
-  { id: 'doc_edu', label: 'Аттестат или свидетельство об образовании' },
-  { id: 'doc_id', label: 'Копия паспорта или свидетельства о рождении' },
-  { id: 'doc_med', label: 'Медицинская справка (форма 086-У)' },
-  { id: 'doc_photo', label: 'Фотографии 3×4 (6 шт.)' },
+const CHECKLIST_MODULES = [
+  { id: 'mod_linux', label: 'Модуль 1: Администрирование Linux и Bash' },
+  { id: 'mod_network', label: 'Модуль 2: Компьютерные сети и Wireshark' },
+  { id: 'mod_appsec', label: 'Модуль 3: Безопасность веб-приложений (OWASP)' },
+  { id: 'mod_crypto', label: 'Модуль 4: Прикладная криптография и JWT' },
 ];
 
 const DASHBOARD_TABS = [
-  { id: 'overview', label: 'Профиль и заявка', icon: User },
+  { id: 'overview', label: 'Профиль и трек', icon: User },
   { id: 'progress', label: 'Cyber Lab & CTF', icon: Trophy },
   { id: 'saved', label: 'Закладки и заметки', icon: Bookmark },
   { id: 'settings', label: 'Настройки', icon: Settings },
@@ -37,21 +37,18 @@ const DASHBOARD_TABS = [
 export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('overview');
-  const [dashData, setDashData] = useState({ applications: [], bestQuiz: null });
+  const [bestQuiz, setBestQuiz] = useState(null);
   const [notes, setNotes] = useState(user?.progress?.notes || '');
   const [notesSaved, setNotesSaved] = useState(false);
 
-  const [profileForm, setProfileForm] = useState({
-    fullName: user?.fullName || '',
-    phone: user?.phone || '',
-  });
+  const [fullName, setFullName] = useState(user?.fullName || '');
   const [profileSaved, setProfileSaved] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     getUserDashboardData().then((res) => {
       if (res) {
-        setDashData({ applications: res.applications, bestQuiz: res.bestQuiz });
+        setBestQuiz(res.bestQuiz);
       }
     });
   }, [user]);
@@ -65,8 +62,8 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
   const bookmarks = progress.bookmarks || [];
   const studiedCount = (progress.studiedHygieneIds || []).length;
 
-  const handleChecklistToggle = async (docId) => {
-    const nextChecklist = { ...checklist, [docId]: !checklist[docId] };
+  const handleChecklistToggle = async (modId) => {
+    const nextChecklist = { ...checklist, [modId]: !checklist[modId] };
     const updated = await updateUserProgress({ checklist: nextChecklist });
     if (updated) onAuthChange(updated);
   };
@@ -82,7 +79,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();
-    const updated = await updateProfile(profileForm);
+    const updated = await updateProfile({ fullName: fullName.trim() || user.fullName });
     if (updated) {
       onAuthChange(updated);
       setProfileSaved(true);
@@ -101,7 +98,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
       id: 'phish-hunter',
       title: 'Охотник на фишинг',
       desc: 'Результат фишинг-квиза от 80% и выше',
-      unlocked: (dashData.bestQuiz?.percentage || 0) >= 80,
+      unlocked: (bestQuiz?.percentage || 0) >= 80,
     },
     {
       id: 'crypto-enthusiast',
@@ -157,54 +154,44 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
         <div className="space-y-6 lg:col-span-9">
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div className="cyber-card space-y-4 rounded-xl p-6">
+              <div className="cyber-card space-y-3 rounded-xl p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h1 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                      Обзор профиля и статус заявки
+                      Обзор профиля
                     </h1>
                     <p className="text-xs text-[var(--text-secondary)]">
-                      Уровень / база: {user.grade} · ID: {user.id}
+                      Уровень: {user.grade} · ID: {user.id}
                     </p>
                   </div>
                   <span
                     style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }}
                     className="rounded-md px-3 py-1 font-mono text-xs font-semibold"
                   >
-                    {user.applicationStatus}
+                    [ ACTIVE ]
                   </span>
                 </div>
-
-                {dashData.applications.length > 0 && (
-                  <div className="cyber-soft rounded-lg p-3.5 text-xs">
-                    <div className="font-semibold text-[var(--text-primary)]">
-                      Последняя поданная заявка: {dashData.applications[0].id}
-                    </div>
-                    <div className="mt-1 text-[var(--text-secondary)]">
-                      {dashData.applications[0].message}
-                    </div>
-                  </div>
-                )}
               </div>
 
               <div className="cyber-card space-y-4 rounded-xl p-6">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                    Чек-лист документов
+                    Чек-лист модулей обучения
                   </h2>
                   <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-                    {CHECKLIST_DOCS.filter((d) => checklist[d.id]).length} / {CHECKLIST_DOCS.length}
+                    {CHECKLIST_MODULES.filter((d) => checklist[d.id]).length} /{' '}
+                    {CHECKLIST_MODULES.length}
                   </span>
                 </div>
 
                 <div className="space-y-2">
-                  {CHECKLIST_DOCS.map((doc) => {
-                    const checked = Boolean(checklist[doc.id]);
+                  {CHECKLIST_MODULES.map((mod) => {
+                    const checked = Boolean(checklist[mod.id]);
                     return (
                       <button
-                        key={doc.id}
+                        key={mod.id}
                         type="button"
-                        onClick={() => handleChecklistToggle(doc.id)}
+                        onClick={() => handleChecklistToggle(mod.id)}
                         className="cyber-card-interactive flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm cursor-pointer"
                       >
                         {checked ? (
@@ -219,7 +206,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                               : 'text-[var(--text-primary)]'
                           }
                         >
-                          {doc.label}
+                          {mod.label}
                         </span>
                       </button>
                     );
@@ -235,8 +222,8 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                 <div className="cyber-card rounded-xl p-5">
                   <div className="text-xs text-[var(--text-muted)]">Лучший балл в квизе</div>
                   <div className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]">
-                    {dashData.bestQuiz
-                      ? `${dashData.bestQuiz.score}/${dashData.bestQuiz.total} (${dashData.bestQuiz.percentage}%)`
+                    {bestQuiz
+                      ? `${bestQuiz.score}/${bestQuiz.total} (${bestQuiz.percentage}%)`
                       : 'Не пройден'}
                   </div>
                 </div>
@@ -262,9 +249,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                   {badges.map((badge) => (
                     <div
                       key={badge.id}
-                      style={
-                        badge.unlocked ? { borderColor: 'var(--border-hover)' } : undefined
-                      }
+                      style={badge.unlocked ? { borderColor: 'var(--border-hover)' } : undefined}
                       className="cyber-soft rounded-xl p-4"
                     >
                       <div className="flex items-center justify-between">
@@ -369,22 +354,9 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                   </label>
                   <input
                     type="text"
-                    value={profileForm.fullName}
-                    onChange={(e) =>
-                      setProfileForm((p) => ({ ...p, fullName: e.target.value }))
-                    }
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
                     className="cyber-input mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
-                    Телефон (+996...)
-                  </label>
-                  <input
-                    type="tel"
-                    value={profileForm.phone}
-                    onChange={(e) => setProfileForm((p) => ({ ...p, phone: e.target.value }))}
-                    className="cyber-input mt-1 w-full rounded-lg px-3.5 py-2.5 font-mono text-sm"
                   />
                 </div>
 
