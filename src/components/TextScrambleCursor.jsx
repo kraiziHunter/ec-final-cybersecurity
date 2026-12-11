@@ -21,30 +21,15 @@ function getCaretInfo(x, y) {
 
 function isCodeTextNode(node) {
   let el = node.parentElement;
-  let isCode = false;
-
   while (el) {
-    if (BLOCKED_TAGS.has(el.tagName) || el.dataset?.noScramble === 'true') {
+    if (BLOCKED_TAGS.has(el.tagName)) {
       return false;
     }
-    if (
-      el.tagName === 'CODE' ||
-      el.tagName === 'PRE' ||
-      el.classList?.contains('font-mono')
-    ) {
-      isCode = true;
+    if (el.dataset?.scrambleZone === 'true') {
+      return true;
     }
     el = el.parentElement;
   }
-
-  if (isCode) return true;
-
-  const parent = node.parentElement;
-  if (parent) {
-    const font = window.getComputedStyle(parent).fontFamily || '';
-    if (/jetbrains mono|monospace/i.test(font)) return true;
-  }
-
   return false;
 }
 
