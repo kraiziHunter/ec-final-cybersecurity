@@ -23,7 +23,7 @@ const SAMPLE_JWT =
 
 export default function CryptoToolkit() {
   const [subTab, setSubTab] = useState('hash');
-  const [hashInput, setHashInput] = useState('Engineering College // Cyber Security');
+  const [hashInput, setHashInput] = useState('CyberSec Hub // Cyber Security');
   const [sha256, setSha256] = useState('');
   const [sha512, setSha512] = useState('');
   const [copiedKey, setCopiedKey] = useState('');
