@@ -22,7 +22,7 @@ export default function HomePage() {
           <div className="space-y-5 lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] text-[#10B981]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              E|C Engineering College · Бишкек
+              Инженерный колледж · Бишкек
             </span>
 
             <h1 className="font-display text-3xl font-extrabold leading-tight text-[#F3F4F6] sm:text-4xl lg:text-[42px]">

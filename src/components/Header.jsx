@@ -30,7 +30,7 @@ export default function Header() {
           </span>
           <div className="leading-tight">
             <div className="font-display text-sm font-bold tracking-tight">
-              E|C <span className="text-[#10B981]">Cyber Security</span>
+              <span className="text-[#10B981]">Cyber Security</span>
             </div>
             <div className="font-mono text-[10px] text-[#9CA3AF]">Engineering College</div>
           </div>

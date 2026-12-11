@@ -25,7 +25,7 @@ export default function ContactsPage() {
           Приёмная комиссия и онлайн-заявка
         </h1>
         <p className="mt-1.5 text-sm text-[#9CA3AF]">
-          Приходите в кампус E|C Engineering College или оставьте заявку через форму.
+          Приходите в кампус Инженерного колледжа или оставьте заявку через форму.
         </p>
       </div>
 
@@ -69,7 +69,7 @@ export default function ContactsPage() {
           <div className="cyber-card rounded-xl p-5 space-y-3">
             <div className="font-mono text-xs text-[#06B6D4]">КАРТА ПРОЕЗДА</div>
             <div className="text-sm font-semibold text-[#F3F4F6]">
-              E|C Engineering College · ул. Сухэ-Батора, 23
+              Инженерный колледж · ул. Сухэ-Батора, 23
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
               <a

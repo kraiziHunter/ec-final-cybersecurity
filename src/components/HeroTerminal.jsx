@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { RefreshCw, Terminal } from 'lucide-react';
 
 const SCAN_LINES = [
-  { text: '$ ec-probe --perimeter college.edu.kg --tls --ports', tone: 'cmd' },
+  { text: '$ net-probe --perimeter college.edu.kg --tls --ports', tone: 'cmd' },
   { text: '[+] Resolving edge node 10.24.0.1 (Bishkek Campus)... OK', tone: 'ok' },
   { text: '[+] TLS 1.3 handshake verified · cipher TLS_AES_256_GCM_SHA384', tone: 'info' },
   { text: '[+] Firewall policy: 443/tcp OPEN, 22/tcp BASTION-ONLY', tone: 'ok' },
@@ -26,7 +26,7 @@ export default function HeroTerminal() {
       <div className="flex items-center justify-between border-b border-white/10 bg-[#0B0F17] px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono text-xs text-[#9CA3AF]">
           <Terminal className="h-3.5 w-3.5 text-[#10B981]" />
-          <span>ec-soc@bishkek-campus:~</span>
+          <span>soc@bishkek-campus:~</span>
         </div>
         <button
           type="button"

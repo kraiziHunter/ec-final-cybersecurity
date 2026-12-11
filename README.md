@@ -1,4 +1,4 @@
-# Кибербезопасность (Cyber Security) — E|C Engineering College
+# Кибербезопасность (Cyber Security) — Инженерный колледж
 
 Тема: Направление «Кибербезопасность» (Cyber Security)  
 Сайт: `TODO: добавить ссылку после деплоя на Vercel / Netlify`

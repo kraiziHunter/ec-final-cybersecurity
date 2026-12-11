@@ -17,7 +17,7 @@ export async function submitApplication(data) {
   await delay(300);
 
   const record = {
-    id: `EC-SEC-${Math.floor(1000 + Math.random() * 9000)}`,
+    id: `SEC-${Math.floor(1000 + Math.random() * 9000)}`,
     fullName: data.fullName,
     phone: data.phone,
     base: data.base,

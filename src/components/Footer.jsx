@@ -10,11 +10,11 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-[#10B981]" />
               <span className="font-display text-sm font-bold text-[#F3F4F6]">
-                E|C Cyber Security
+                Cyber Security
               </span>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-[#9CA3AF]">
-              Официальный портал направления «Кибербезопасность» E|C Engineering College и
+              Официальный портал направления «Кибербезопасность» Инженерного колледжа и
               открытая учебная лаборатория Cyber Lab.
             </p>
           </div>
@@ -98,7 +98,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-4 font-mono text-[11px] text-[#9CA3AF] sm:flex-row sm:items-center">
-          <span>© 2026 E|C Engineering College · Направление «Кибербезопасность»</span>
+          <span>© 2026 Инженерный колледж · Направление «Кибербезопасность»</span>
           <span>BISHKEK // TACTICAL CYBER PORTAL</span>
         </div>
       </div>

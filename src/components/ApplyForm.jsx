@@ -89,7 +89,7 @@ export default function ApplyForm({ onSubmitted }) {
           Заявка {created.id} принята!
         </h3>
         <p className="text-sm text-[#9CA3AF]">
-          Приёмная комиссия E|C Engineering College свяжется с вами по номеру{' '}
+          Приёмная комиссия Инженерного колледжа свяжется с вами по номеру{' '}
           <span className="font-mono text-[#10B981]">{created.phone}</span>.
         </p>
         <button
