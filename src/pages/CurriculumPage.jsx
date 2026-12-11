@@ -17,13 +17,13 @@ export default function CurriculumPage() {
       <div className="max-w-3xl">
         <span className="inline-flex items-center gap-1.5 rounded-md border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-2.5 py-1 font-mono text-[11px] text-[#06B6D4]">
           <BookOpen className="h-3.5 w-3.5" />
-          УЧЕБНЫЙ ПЛАН
+          ПРОГРАММА ОБУЧЕНИЯ
         </span>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
-          Интерактивный учебный план по курсам
+          Интерактивная программа по уровням
         </h1>
         <p className="mt-1.5 text-sm text-[#9CA3AF]">
-          Переключайте курсы, чтобы изучить дисциплины, семестры и используемые инструменты.
+          Переключайте уровни, чтобы изучить модули, темы и используемые инструменты.
         </p>
       </div>
 

@@ -60,13 +60,13 @@ function inspectUrl(rawUrl) {
       verdictTone,
     };
   } catch {
-    return { error: 'Некорректный формат URL. Пример: https://college.edu.kg/news?utm_source=tg' };
+    return { error: 'Некорректный формат URL. Пример: https://cyberlab.org/news?utm_source=tg' };
   }
 }
 
 export default function UrlInspector() {
   const [urlInput, setUrlInput] = useState(
-    'http://xn--e1afmkfd.college-portal.xyz:8080/login?utm_source=sms&token=123'
+    'http://xn--e1afmkfd.cyberl0b-portal.xyz:8080/login?utm_source=sms&token=123'
   );
 
   const report = useMemo(() => inspectUrl(urlInput), [urlInput]);

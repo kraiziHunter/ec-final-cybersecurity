@@ -6,8 +6,8 @@ const NAV_LINKS = [
   { to: '/', label: 'Главная' },
   { to: '/cyber-lab', label: 'Cyber Lab' },
   { to: '/about', label: 'О направлении' },
-  { to: '/curriculum', label: 'Учебный план' },
-  { to: '/teachers', label: 'Преподаватели' },
+  { to: '/curriculum', label: 'Программа' },
+  { to: '/teachers', label: 'Менторы' },
   { to: '/career', label: 'Карьера' },
   { to: '/projects', label: 'Проекты и CTF' },
   { to: '/news', label: 'Новости' },
@@ -32,7 +32,7 @@ export default function Header() {
             <div className="font-display text-sm font-bold tracking-tight">
               <span className="text-[#10B981]">Cyber Security</span>
             </div>
-            <div className="font-mono text-[10px] text-[#9CA3AF]">Engineering College</div>
+            <div className="font-mono text-[10px] text-[#9CA3AF]">Hub &amp; Defense Lab</div>
           </div>
         </Link>
 
@@ -69,7 +69,7 @@ export default function Header() {
             to="/contacts"
             className="hidden rounded-md bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#0B0F17] hover:bg-[#059669] transition-colors sm:inline-flex"
           >
-            Поступить
+            Связаться
           </Link>
 
           <button
@@ -119,7 +119,7 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
               className="flex-1 rounded-md bg-[#10B981] py-2 text-center text-xs font-semibold text-[#0B0F17]"
             >
-              Поступить
+              Связаться
             </Link>
           </div>
         </div>

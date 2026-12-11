@@ -10,12 +10,12 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-[#10B981]" />
               <span className="font-display text-sm font-bold text-[#F3F4F6]">
-                Cyber Security
+                Cyber Security Hub
               </span>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-[#9CA3AF]">
-              Официальный портал направления «Кибербезопасность» Инженерного колледжа и
-              открытая учебная лаборатория Cyber Lab.
+              Независимый портал по кибербезопасности и открытая браузерная лаборатория{' '}
+              Cyber Lab.
             </p>
           </div>
 
@@ -31,12 +31,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/curriculum" className="hover:text-[#10B981] transition-colors">
-                  Учебный план (1–3 курс)
+                  Программа (Уровни 1–3)
                 </Link>
               </li>
               <li>
                 <Link to="/teachers" className="hover:text-[#10B981] transition-colors">
-                  Преподаватели
+                  Менторы и эксперты
                 </Link>
               </li>
               <li>
@@ -59,7 +59,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/projects" className="hover:text-[#10B981] transition-colors">
-                  Проекты студентов и CTF
+                  Проекты и CTF-арена
                 </Link>
               </li>
               <li>
@@ -69,7 +69,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/contacts" className="hover:text-[#10B981] transition-colors">
-                  Поступить / Контакты
+                  Контакты и обратная связь
                 </Link>
               </li>
             </ul>
@@ -77,20 +77,20 @@ export default function Footer() {
 
           <div>
             <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
-              Приёмная комиссия
+              Обратная связь
             </h4>
             <div className="mt-2.5 space-y-2 rounded-lg border border-white/10 bg-[#111827] p-3 text-xs text-[#9CA3AF]">
               <div className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
-                <span>г. Бишкек, ул. Сухэ-Батора, 23</span>
+                <span>г. Бишкек · Онлайн-лаборатория</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 shrink-0 text-[#06B6D4]" />
                 <a
-                  href="mailto:ITDepartment@college.edu.kg"
+                  href="mailto:security@cyberlab.org"
                   className="font-mono text-[11px] text-[#F3F4F6] hover:text-[#10B981]"
                 >
-                  ITDepartment@college.edu.kg
+                  security@cyberlab.org
                 </a>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-4 font-mono text-[11px] text-[#9CA3AF] sm:flex-row sm:items-center">
-          <span>© 2026 Инженерный колледж · Направление «Кибербезопасность»</span>
+          <span>© 2026 CyberSec Hub &amp; Lab · Направление «Кибербезопасность»</span>
           <span>BISHKEK // TACTICAL CYBER PORTAL</span>
         </div>
       </div>

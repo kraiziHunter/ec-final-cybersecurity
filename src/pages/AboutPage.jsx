@@ -28,11 +28,11 @@ export default function AboutPage() {
           О НАПРАВЛЕНИИ
         </span>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
-          Как устроено обучение на направлении «Кибербезопасность»
+          Как устроен трек обучения «Кибербезопасность»
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
-          Программа Инженерного колледжа сочетает фундаментальную инженерную базу, практику в
-          лабораториях и участие в студенческих соревнованиях CTF.
+          Программа Cyber Security Hub сочетает фундаментальную инженерную базу, практику в
+          лабораториях и участие в соревнованиях CTF.
         </p>
       </div>
 
@@ -57,9 +57,9 @@ export default function AboutPage() {
               Формат и траектория обучения
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
-              На 1 курсе студенты осваивают операционные системы, сети и Python с нуля. На 2 курсе
-              переходят к криптографии, защите серверов и веб-приложений. На 3 курсе практикуются в
-              задачах SOC, тестировании на проникновение и проходят стажировку в компаниях Бишкека.
+              На 1 уровне участники осваивают операционные системы, сети и Python с нуля. На 2
+              уровне переходят к криптографии, защите серверов и веб-приложений. На 3 уровне
+              практикуются в задачах SOC, тестировании на проникновение и командных проектах.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 pt-2">
@@ -67,13 +67,13 @@ export default function AboutPage() {
               to="/curriculum"
               className="rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#0B0F17] hover:bg-[#059669]"
             >
-              Смотреть учебный план
+              Смотреть программу
             </Link>
             <Link
               to="/contacts"
               className="rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-2 text-xs font-semibold text-[#F3F4F6] hover:border-[#06B6D4]"
             >
-              Задать вопрос приёмной комиссии
+              Задать вопрос команде
             </Link>
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function AboutPage() {
 
       <section className="space-y-4">
         <h2 className="font-display text-xl font-bold text-[#F3F4F6]">
-          Частые вопросы абитуриентов и родителей (FAQ)
+          Частые вопросы (FAQ)
         </h2>
         <FaqAccordion items={faqItems} />
       </section>

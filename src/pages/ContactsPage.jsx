@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Clock, ExternalLink, Mail, MapPin } from 'lucide-react';
+import { Clock, Mail, MapPin } from 'lucide-react';
 import ApplyForm from '../components/ApplyForm';
 import { getApplications } from '../services/applicationsService';
 
@@ -19,13 +19,13 @@ export default function ContactsPage() {
       <div className="max-w-3xl">
         <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] text-[#10B981]">
           <MapPin className="h-3.5 w-3.5" />
-          КОНТАКТЫ И ПОСТУПЛЕНИЕ
+          КОНТАКТЫ И ОБРАТНАЯ СВЯЗЬ
         </span>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
-          Приёмная комиссия и онлайн-заявка
+          Связаться с командой CyberSec Hub
         </h1>
         <p className="mt-1.5 text-sm text-[#9CA3AF]">
-          Приходите в кампус Инженерного колледжа или оставьте заявку через форму.
+          Оставьте заявку на участие в открытых воркшопах или задайте вопрос по программе.
         </p>
       </div>
 
@@ -39,8 +39,8 @@ export default function ContactsPage() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                 <div>
-                  <div className="font-semibold text-[#F3F4F6]">Адрес</div>
-                  <div>г. Бишкек, ул. Сухэ-Батора, 23</div>
+                  <div className="font-semibold text-[#F3F4F6]">Локация</div>
+                  <div>г. Бишкек · Онлайн-лаборатория и воркшопы</div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
@@ -48,48 +48,20 @@ export default function ContactsPage() {
                 <div>
                   <div className="font-semibold text-[#F3F4F6]">Email</div>
                   <a
-                    href="mailto:ITDepartment@college.edu.kg"
+                    href="mailto:security@cyberlab.org"
                     className="font-mono text-[#06B6D4] hover:underline"
                   >
-                    ITDepartment@college.edu.kg
+                    security@cyberlab.org
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
                 <div>
-                  <div className="font-semibold text-[#F3F4F6]">Часы работы приёмной комиссии</div>
-                  <div>Пн–Пт: 09:00 – 18:00 · Сб: 10:00 – 15:00</div>
+                  <div className="font-semibold text-[#F3F4F6]">Время ответа</div>
+                  <div>Пн–Пт: 09:00 – 18:00</div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Виджет карты */}
-          <div className="cyber-card rounded-xl p-5 space-y-3">
-            <div className="font-mono text-xs text-[#06B6D4]">КАРТА ПРОЕЗДА</div>
-            <div className="text-sm font-semibold text-[#F3F4F6]">
-              Инженерный колледж · ул. Сухэ-Батора, 23
-            </div>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <a
-                href="https://2gis.kg/bishkek/search/%D0%A1%D1%83%D1%85%D1%8D-%D0%91%D0%B0%D1%82%D0%BE%D1%80%D0%B0%2023"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-2 font-mono text-xs font-semibold text-[#0B0F17] hover:bg-[#059669]"
-              >
-                <span>Открыть в 2GIS</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="https://maps.google.com/?q=Bishkek+Sukhe-Batora+23"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#0B0F17] px-3.5 py-2 font-mono text-xs font-semibold text-[#F3F4F6] hover:border-[#06B6D4]"
-              >
-                <span>Google Maps</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
             </div>
           </div>
         </div>
@@ -100,7 +72,7 @@ export default function ContactsPage() {
           {applications.length > 0 && (
             <div className="cyber-card rounded-xl p-5 space-y-3">
               <div className="font-mono text-xs font-semibold text-[#06B6D4]">
-                ИСТОРИЯ ОТПРАВЛЕННЫХ ЗАЯВОК ({applications.length})
+                ИСТОРИЯ ОТПРАВЛЕННЫХ ОБРАЩЕНИЙ ({applications.length})
               </div>
               <div className="space-y-2">
                 {applications.slice(0, 3).map((app) => (

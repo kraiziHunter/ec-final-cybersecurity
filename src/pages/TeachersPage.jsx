@@ -14,13 +14,13 @@ export default function TeachersPage() {
       <div className="max-w-3xl">
         <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] text-[#10B981]">
           <Users className="h-3.5 w-3.5" />
-          ПРЕПОДАВАТЕЛИ И МЕНТОРЫ
+          МЕНТОРЫ И ЭКСПЕРТЫ
         </span>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
-          Преподавательский состав направления
+          Менторы и эксперты направления
         </h1>
         <p className="mt-1.5 text-sm text-[#9CA3AF]">
-          Практикующие специалисты, кураторы лабораторий и наставники CTF-команд колледжа.
+          Практикующие специалисты, кураторы лабораторий и наставники CTF-команд.
         </p>
       </div>
 

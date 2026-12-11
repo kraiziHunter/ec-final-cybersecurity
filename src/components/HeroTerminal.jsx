@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { RefreshCw, Terminal } from 'lucide-react';
 
 const SCAN_LINES = [
-  { text: '$ net-probe --perimeter college.edu.kg --tls --ports', tone: 'cmd' },
+  { text: '$ net-probe --perimeter cyberlab.org --tls --ports', tone: 'cmd' },
   { text: '[+] Resolving edge node 10.24.0.1 (Bishkek Campus)... OK', tone: 'ok' },
   { text: '[+] TLS 1.3 handshake verified · cipher TLS_AES_256_GCM_SHA384', tone: 'info' },
   { text: '[+] Firewall policy: 443/tcp OPEN, 22/tcp BASTION-ONLY', tone: 'ok' },

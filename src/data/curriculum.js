@@ -1,14 +1,13 @@
-// TODO: заменить на реальные данные колледжа
 export const CURRICULUM_DATA = [
   {
     year: 1,
-    tabTitle: '1 курс — База и сети',
+    tabTitle: 'Уровень 1 — База и сети',
     subtitle: 'Операционные системы, программирование на Python и архитектура сетей TCP/IP',
     courses: [
       {
         code: 'CS-101',
         title: 'Администрирование Linux и Bash-скриптинг',
-        semester: '1 семестр',
+        semester: 'Модуль 1',
         hours: 108,
         description: 'Устройство файловой системы, управление процессами, права доступа и автоматизация задач.',
         tools: ['Ubuntu', 'Bash', 'Systemd'],
@@ -16,7 +15,7 @@ export const CURRICULUM_DATA = [
       {
         code: 'CS-102',
         title: 'Алгоритмы и Python для задач безопасности',
-        semester: '1–2 семестр',
+        semester: 'Модуль 2',
         hours: 120,
         description: 'Основы программирования, работа с сокетами, парсинг логов и автоматизация проверок.',
         tools: ['Python', 'Git', 'REST API'],
@@ -24,7 +23,7 @@ export const CURRICULUM_DATA = [
       {
         code: 'CS-103',
         title: 'Компьютерные сети и анализ трафика',
-        semester: '2 семестр',
+        semester: 'Модуль 3',
         hours: 120,
         description: 'Модель OSI/TCP-IP, маршрутизация, VLAN, DNS/DHCP и перехват пакетов.',
         tools: ['Wireshark', 'Nmap', 'TCP/IP'],
@@ -32,7 +31,7 @@ export const CURRICULUM_DATA = [
       {
         code: 'CS-104',
         title: 'Цифровая гигиена и основы ИБ',
-        semester: '1 семестр',
+        semester: 'Модуль 1',
         hours: 72,
         description: 'Модели угроз, защита учётных записей, 2FA и основы криптографических хэшей.',
         tools: ['2FA / TOTP', 'KeePassXC', 'SHA-256'],
@@ -41,13 +40,13 @@ export const CURRICULUM_DATA = [
   },
   {
     year: 2,
-    tabTitle: '2 курс — Системная и веб-безопасность',
+    tabTitle: 'Уровень 2 — Системная и веб-безопасность',
     subtitle: 'Сетевая оборона, криптография и защита веб-приложений по стандарту OWASP',
     courses: [
       {
         code: 'SEC-201',
         title: 'Прикладная криптография и PKI',
-        semester: '3 семестр',
+        semester: 'Модуль 4',
         hours: 108,
         description: 'Симметричное и асимметричное шифрование, ЭЦП, TLS-сертификаты и протоколы аутентификации.',
         tools: ['Cryptography', 'OpenSSL', 'TLS 1.3'],
@@ -55,7 +54,7 @@ export const CURRICULUM_DATA = [
       {
         code: 'SEC-202',
         title: 'Безопасность веб-приложений (AppSec)',
-        semester: '3–4 семестр',
+        semester: 'Модуль 5',
         hours: 120,
         description: 'Поиск и устранение XSS, SQL-инъекций, CSRF, IDOR и ошибок конфигурации JWT.',
         tools: ['OWASP Top 10', 'Burp Suite', 'SQL'],
@@ -63,15 +62,15 @@ export const CURRICULUM_DATA = [
       {
         code: 'SEC-203',
         title: 'Защита серверов, Firewall и VPN',
-        semester: '4 семестр',
+        semester: 'Модуль 5',
         hours: 108,
         description: 'Настройка межсетевых экранов, систем обнаружения вторжений и изолированных контейнеров.',
         tools: ['Ubuntu', 'nftables', 'WireGuard'],
       },
       {
         code: 'SEC-204',
-        title: 'Учебная практика на киберполигоне',
-        semester: '4 семестр',
+        title: 'Практика на изолированном киберполигоне',
+        semester: 'Модуль 6',
         hours: 144,
         description: 'Командные тренировки по защите инфраструктуры и разбору инцидентов.',
         tools: ['Kali Linux', 'Docker', 'Wireshark'],
@@ -80,13 +79,13 @@ export const CURRICULUM_DATA = [
   },
   {
     year: 3,
-    tabTitle: '3 курс — Пентест, SOC и диплом',
-    subtitle: 'Мониторинг угроз, тестирование на проникновение и выпускной проект',
+    tabTitle: 'Уровень 3 — Пентест, SOC и проекты',
+    subtitle: 'Мониторинг угроз, тестирование на проникновение и финальный проект',
     courses: [
       {
         code: 'ADV-301',
         title: 'Тестирование на проникновение (Ethical Hacking)',
-        semester: '5 семестр',
+        semester: 'Модуль 7',
         hours: 120,
         description: 'Разведка инфраструктуры, оценка уязвимостей, эксплуатация в песочнице и отчётность.',
         tools: ['Kali Linux', 'Nmap', 'Burp Suite'],
@@ -94,23 +93,23 @@ export const CURRICULUM_DATA = [
       {
         code: 'ADV-302',
         title: 'Мониторинг инцидентов (SOC и SIEM)',
-        semester: '5 семестр',
+        semester: 'Модуль 8',
         hours: 120,
         description: 'Сбор телеметрии, написание правил корреляции, триаж алертов и реагирование.',
         tools: ['SIEM', 'Sysmon', 'Python'],
       },
       {
         code: 'ADV-303',
-        title: 'Производственная стажировка',
-        semester: '6 семестр',
+        title: 'Практика в командах безопасности',
+        semester: 'Модуль 9',
         hours: 180,
-        description: 'Практика в IT-компаниях, банках и командах информационной безопасности Бишкека.',
+        description: 'Стажировка и решение реальных задач в IT-компаниях и центрах мониторинга SOC.',
         tools: ['SOC L1', 'AppSec', 'Linux'],
       },
       {
         code: 'ADV-304',
-        title: 'Выпускной квалификационный проект',
-        semester: '6 семестр',
+        title: 'Выпускной проект по кибербезопасности',
+        semester: 'Модуль 10',
         hours: 108,
         description: 'Разработка и защита собственного программного или инфраструктурного решения по ИБ.',
         tools: ['React / Python', 'Cryptography', 'Docker'],

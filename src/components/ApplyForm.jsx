@@ -22,7 +22,7 @@ export default function ApplyForm({ onSubmitted }) {
   const [form, setForm] = useState({
     fullName: '',
     phone: '',
-    base: '9 класс',
+    base: 'Начальный',
     message: '',
   });
   const [errors, setErrors] = useState({});
@@ -32,7 +32,7 @@ export default function ApplyForm({ onSubmitted }) {
   const validate = (values) => {
     const errs = {};
     if (!values.fullName.trim() || values.fullName.trim().length < 2) {
-      errs.fullName = 'Введите ФИО абитуриента (минимум 2 символа).';
+      errs.fullName = 'Введите ваше имя (минимум 2 символа).';
     }
     if (!PHONE_REGEX.test(values.phone.trim())) {
       errs.phone = 'Введите телефон в формате +996 (XXX) XX-XX-XX.';
@@ -71,7 +71,7 @@ export default function ApplyForm({ onSubmitted }) {
         message: form.message.trim(),
       });
       setCreated(record);
-      setForm({ fullName: '', phone: '', base: '9 класс', message: '' });
+      setForm({ fullName: '', phone: '', base: 'Начальный', message: '' });
       setErrors({});
       if (onSubmitted) onSubmitted(record);
     } finally {
@@ -89,7 +89,7 @@ export default function ApplyForm({ onSubmitted }) {
           Заявка {created.id} принята!
         </h3>
         <p className="text-sm text-[#9CA3AF]">
-          Приёмная комиссия Инженерного колледжа свяжется с вами по номеру{' '}
+          Команда CyberSec Hub свяжется с вами по номеру{' '}
           <span className="font-mono text-[#10B981]">{created.phone}</span>.
         </p>
         <button
@@ -107,16 +107,16 @@ export default function ApplyForm({ onSubmitted }) {
   return (
     <div className="cyber-card rounded-xl p-5 sm:p-6">
       <h2 className="font-display text-xl font-bold text-[#F3F4F6]">
-        Онлайн-заявка на направление «Кибербезопасность»
+        Обратная связь и запись на практикум
       </h2>
       <p className="mt-1 text-xs text-[#9CA3AF]">
-        Оставьте контакты для консультации или записи на день открытых дверей.
+        Оставьте контакты для консультации или участия в открытых воркшопах по кибербезопасности.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
         <div>
           <label htmlFor="apply-name" className="block text-xs text-[#9CA3AF]">
-            ФИО абитуриента *
+            Ваше имя *
           </label>
           <input
             id="apply-name"
@@ -151,7 +151,7 @@ export default function ApplyForm({ onSubmitted }) {
 
           <div>
             <label htmlFor="apply-base" className="block text-xs text-[#9CA3AF]">
-              База поступления *
+              Текущий уровень *
             </label>
             <select
               id="apply-base"
@@ -159,8 +159,9 @@ export default function ApplyForm({ onSubmitted }) {
               onChange={(e) => updateField('base', e.target.value)}
               className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0B0F17] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:border-[#10B981] focus:outline-none"
             >
-              <option value="9 класс">После 9 класса (2 г. 10 мес.)</option>
-              <option value="11 класс">После 11 класса (1 г. 10 мес.)</option>
+              <option value="Начальный">Начальный (с нуля)</option>
+              <option value="Средний">Средний (Linux / сети)</option>
+              <option value="Продвинутый">Продвинутый (CTF / AppSec)</option>
             </select>
           </div>
         </div>
@@ -174,7 +175,7 @@ export default function ApplyForm({ onSubmitted }) {
             rows={3}
             value={form.message}
             onChange={(e) => updateField('message', e.target.value)}
-            placeholder="Напишите, что хотите узнать о поступлении, обучении или стажировках..."
+            placeholder="Напишите, какие темы или воркшопы вас интересуют..."
             className={`mt-1.5 w-full rounded-lg border bg-[#0B0F17] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:outline-none ${
               errors.message ? 'border-[#EF4444]' : 'border-white/10 focus:border-[#10B981]'
             }`}
@@ -195,7 +196,7 @@ export default function ApplyForm({ onSubmitted }) {
           ) : (
             <>
               <Send className="h-4 w-4" />
-              <span>Отправить заявку</span>
+              <span>Отправить сообщение</span>
             </>
           )}
         </button>

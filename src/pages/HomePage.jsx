@@ -22,7 +22,7 @@ export default function HomePage() {
           <div className="space-y-5 lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] text-[#10B981]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Инженерный колледж · Бишкек
+              Cyber Security Hub · Бишкек
             </span>
 
             <h1 className="font-display text-3xl font-extrabold leading-tight text-[#F3F4F6] sm:text-4xl lg:text-[42px]">
@@ -30,7 +30,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-sm leading-relaxed text-[#9CA3AF] sm:text-base">
-              Официальный портал направления «Кибербезопасность» и открытая учебная лаборатория{' '}
+              Независимый портал направления «Кибербезопасность» и открытая учебная лаборатория{' '}
               <span className="text-[#06B6D4] font-medium">Cyber Lab</span>. Учим искать
               уязвимости, защищать серверы Linux и реагировать на инциденты.
             </p>
@@ -40,7 +40,7 @@ export default function HomePage() {
                 to="/contacts"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2.5 text-xs font-semibold text-[#0B0F17] hover:bg-[#059669] transition-colors sm:text-sm"
               >
-                <span>Поступить на направление</span>
+                <span>Связаться с нами</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
@@ -63,12 +63,12 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
         <div className="grid gap-4 md:grid-cols-12">
           <div className="cyber-card rounded-xl p-5 md:col-span-4">
-            <div className="font-mono text-[11px] uppercase text-[#10B981]">Срок обучения</div>
+            <div className="font-mono text-[11px] uppercase text-[#10B981]">Программа</div>
             <div className="mt-2 font-display text-2xl font-bold text-[#F3F4F6]">
-              2 г. 10 мес. / 1 г. 10 мес.
+              3 уровня · 80% практики
             </div>
             <p className="mt-1.5 text-xs text-[#9CA3AF]">
-              Очная форма на базе 9 или 11 класса. Без обязательного ОРТ — внутренний отбор.
+              Пошаговый трек от основ Linux и сетей до анализа веб-уязвимостей и SOC.
             </p>
           </div>
 

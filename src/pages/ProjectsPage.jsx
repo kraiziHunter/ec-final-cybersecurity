@@ -24,13 +24,13 @@ export default function ProjectsPage() {
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-md border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-2.5 py-1 font-mono text-[11px] text-[#06B6D4]">
             <Code2 className="h-3.5 w-3.5" />
-            ПРОЕКТЫ СТУДЕНТОВ И CTF-АРЕНА
+            ПРОЕКТЫ И CTF-АРЕНА
           </span>
           <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
-            Разработки студентов и достижения CTF
+            Разработки и достижения CTF
           </h1>
           <p className="mt-1.5 text-sm text-[#9CA3AF]">
-            Инструменты безопасности, созданные студентами на лабораторных и хакатонах.
+            Инструменты безопасности, созданные участниками лаборатории и на хакатонах.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export default function ProjectsPage() {
             <span>CAPTURE THE FLAG (CTF)</span>
           </div>
           <h2 className="mt-1 font-display text-xl font-bold text-[#F3F4F6]">
-            Категории CTF и достижения студентов колледжа
+            Категории CTF и достижения команд
           </h2>
         </div>
 

@@ -41,10 +41,10 @@ export default function CareerPage() {
           КАРЬЕРА И СТАЖИРОВКИ
         </span>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-[#F3F4F6] sm:text-3xl">
-          Кем работают выпускники направления
+          Кем работают специалисты направления
         </h1>
         <p className="mt-1.5 text-sm text-[#9CA3AF]">
-          Четыре базовых карьерных трека и программа стажировок с 3 курса.
+          Четыре базовых карьерных трека и стажировки в командах безопасности.
         </p>
       </div>
 
@@ -73,7 +73,7 @@ export default function CareerPage() {
           <span>СТАЖИРОВКИ И ПАРТНЁРСТВО</span>
         </div>
         <h2 className="font-display text-xl font-bold text-[#F3F4F6]">
-          Где проходят практику студенты в Бишкеке
+          Где проходят практику участники в Бишкеке
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {PARTNER_SECTORS.map((item) => (
@@ -90,7 +90,7 @@ export default function CareerPage() {
             to="/contacts"
             className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#0B0F17] hover:bg-[#059669]"
           >
-            <span>Узнать условия поступления</span>
+            <span>Записаться на консультацию</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
