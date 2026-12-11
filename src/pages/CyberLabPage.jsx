@@ -26,15 +26,8 @@ export default function CyberLabPage({
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
-      <div className="border-b border-[var(--border-subtle)] pb-5">
-        <div
-          style={{
-            backgroundColor: 'var(--accent-soft)',
-            color: 'var(--accent)',
-            borderColor: 'var(--accent)',
-          }}
-          className="inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold"
-        >
+      <div className="border-b border-[var(--border-color)] pb-5">
+        <div className="cyber-soft inline-flex items-center gap-2 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
           <Terminal className="h-3.5 w-3.5" />
           <span>CYBER SECURITY HUB &amp; LAB // 5 ИНСТРУМЕНТОВ</span>
         </div>
@@ -58,16 +51,9 @@ export default function CyberLabPage({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTool(tab.id)}
-              style={
-                active
-                  ? {
-                      borderColor: 'var(--accent)',
-                      backgroundColor: 'var(--accent-soft)',
-                      color: 'var(--accent)',
-                    }
-                  : undefined
-              }
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer ${
+                active ? 'btn-primary' : 'btn-secondary'
+              }`}
             >
               <Icon className="h-3.5 w-3.5" />
               <span>{tab.label}</span>
@@ -84,7 +70,7 @@ export default function CyberLabPage({
         {activeTool === 'cve' && <LiveCveFeed limit={6} />}
       </div>
 
-      <section className="border-t border-[var(--border-subtle)] pt-8">
+      <section className="border-t border-[var(--border-color)] pt-8">
         <HygieneCards studiedIds={studiedIds} onToggleStudied={onToggleStudied} />
       </section>
     </div>

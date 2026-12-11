@@ -5,10 +5,9 @@ import { COMMON_WEAK_PASSWORDS } from '../data/securityLab';
 function evaluatePassword(pw) {
   if (!pw) {
     return {
-      label: 'Не введён',
+      label: '[ НЕ ВВЕДЁН ]',
       pct: 0,
-      color: 'var(--text-secondary)',
-      barColor: 'var(--border-subtle)',
+      fillColor: 'var(--border-color)',
       entropy: 0,
       crackTime: '—',
       checks: { len: false, caseMix: false, digits: false, symbols: false, notDict: true },
@@ -53,24 +52,21 @@ function evaluatePassword(pw) {
 
   const passedCount = Object.values(checks).filter(Boolean).length;
 
-  let label = 'Слабый';
+  let label = '[ СЛАБЫЙ ]';
   let pct = 28;
-  let color = 'var(--status-danger)';
-  let barColor = 'var(--status-danger)';
+  let fillColor = 'var(--mono-weak)';
 
   if (passedCount === 5 && entropy >= 70) {
-    label = 'Надёжный';
+    label = '[ НАДЁЖНЫЙ ]';
     pct = 100;
-    color = 'var(--status-ok)';
-    barColor = 'var(--status-ok)';
+    fillColor = 'var(--mono-strong)';
   } else if (passedCount >= 3 && entropy >= 48) {
-    label = 'Средний';
+    label = '[ СРЕДНИЙ ]';
     pct = 64;
-    color = 'var(--status-warn)';
-    barColor = 'var(--status-warn)';
+    fillColor = 'var(--mono-mid)';
   }
 
-  return { label, pct, color, barColor, entropy, crackTime, checks };
+  return { label, pct, fillColor, entropy, crackTime, checks };
 }
 
 function generateCryptoPassword(length) {
@@ -96,7 +92,7 @@ export default function PasswordLab({ onPasswordChecked }) {
   const handlePasswordChange = (val) => {
     setPassword(val);
     if (val.length >= 4 && onPasswordChecked) {
-      onPasswordChecked(evaluatePassword(val).label === 'Надёжный');
+      onPasswordChecked(evaluatePassword(val).label === '[ НАДЁЖНЫЙ ]');
     }
   };
 
@@ -106,7 +102,7 @@ export default function PasswordLab({ onPasswordChecked }) {
     setShowPw(true);
     setCopied(false);
     if (onPasswordChecked) {
-      onPasswordChecked(evaluatePassword(pw).label === 'Надёжный');
+      onPasswordChecked(evaluatePassword(pw).label === '[ НАДЁЖНЫЙ ]');
     }
   };
 
@@ -127,7 +123,7 @@ export default function PasswordLab({ onPasswordChecked }) {
 
   return (
     <div className="cyber-card rounded-xl p-5 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
         <div>
           <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Анализатор и генератор паролей
@@ -137,14 +133,7 @@ export default function PasswordLab({ onPasswordChecked }) {
           </p>
         </div>
 
-        <span
-          style={{
-            backgroundColor: 'var(--status-ok-soft)',
-            color: 'var(--status-ok)',
-            borderColor: 'var(--status-ok)',
-          }}
-          className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1 font-mono text-[11px] font-medium"
-        >
+        <span className="cyber-soft inline-flex items-center gap-1.5 rounded-md px-3 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]">
           <ShieldCheck className="h-3.5 w-3.5" />
           Локальная проверка в браузере. Пароль никуда не отправляется
         </span>
@@ -180,13 +169,9 @@ export default function PasswordLab({ onPasswordChecked }) {
             type="button"
             onClick={handleCopy}
             disabled={!password}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--accent)] disabled:opacity-40 cursor-pointer"
+            className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs disabled:opacity-40 cursor-pointer"
           >
-            {copied ? (
-              <Check className="h-4 w-4 text-[var(--status-ok)]" />
-            ) : (
-              <Copy className="h-4 w-4" />
-            )}
+            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span className="hidden sm:inline">{copied ? 'Скопировано' : 'Копия'}</span>
           </button>
         </div>
@@ -194,24 +179,24 @@ export default function PasswordLab({ onPasswordChecked }) {
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="cyber-soft rounded-lg p-3.5 md:col-span-2">
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex items-center justify-between font-mono text-xs">
             <span className="text-[var(--text-secondary)]">
-              Надёжность: <strong style={{ color: analysis.color }}>{analysis.label}</strong>
+              Статус: <strong className="text-[var(--text-primary)]">{analysis.label}</strong>
             </span>
-            <span className="font-mono font-medium text-[var(--accent)]">
+            <span className="font-semibold text-[var(--text-primary)]">
               {analysis.entropy} бит энтропии
             </span>
           </div>
-          <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--border-subtle)]">
+          <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--border-color)]">
             <div
               className="h-full transition-all duration-300"
-              style={{ width: `${analysis.pct}%`, backgroundColor: analysis.barColor }}
+              style={{ width: `${analysis.pct}%`, backgroundColor: analysis.fillColor }}
             />
           </div>
         </div>
 
         <div className="cyber-soft rounded-lg p-3.5">
-          <div className="text-[11px] text-[var(--text-secondary)]">Время подбора (GPU 10B/с)</div>
+          <div className="text-[11px] text-[var(--text-muted)]">Время подбора (GPU 10B/с)</div>
           <div className="mt-1 font-mono text-base font-bold text-[var(--text-primary)]">
             {analysis.crackTime}
           </div>
@@ -220,7 +205,7 @@ export default function PasswordLab({ onPasswordChecked }) {
 
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2">
-          <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+          <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
             Живой чек-лист критериев
           </div>
           {criteriaList.map((item) => (
@@ -229,13 +214,15 @@ export default function PasswordLab({ onPasswordChecked }) {
               className="cyber-soft flex items-center gap-2 rounded-md px-3 py-2 text-xs"
             >
               {item.ok ? (
-                <Check className="h-3.5 w-3.5 shrink-0 text-[var(--status-ok)]" />
+                <Check className="h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]" />
               ) : (
-                <X className="h-3.5 w-3.5 shrink-0 text-[var(--status-danger)]" />
+                <X className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
               )}
               <span
                 className={
-                  item.ok ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'
+                  item.ok
+                    ? 'font-medium text-[var(--text-primary)]'
+                    : 'text-[var(--text-muted)]'
                 }
               >
                 {item.text}
@@ -246,7 +233,7 @@ export default function PasswordLab({ onPasswordChecked }) {
 
         <div className="cyber-soft flex flex-col justify-between rounded-lg p-4">
           <div>
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent)]">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
               <KeyRound className="h-4 w-4" />
               <span>Криптогенератор паролей</span>
             </div>
@@ -260,7 +247,7 @@ export default function PasswordLab({ onPasswordChecked }) {
             <div className="mt-4">
               <div className="flex items-center justify-between font-mono text-xs text-[var(--text-primary)]">
                 <span>Длина пароля</span>
-                <span className="font-semibold text-[var(--accent)]">{genLength} символов</span>
+                <span className="font-semibold">{genLength} символов</span>
               </div>
               <input
                 type="range"
@@ -268,7 +255,8 @@ export default function PasswordLab({ onPasswordChecked }) {
                 max={32}
                 value={genLength}
                 onChange={(e) => setGenLength(Number(e.target.value))}
-                className="mt-2 w-full accent-[var(--accent)] cursor-pointer"
+                style={{ accentColor: 'var(--text-primary)' }}
+                className="mt-2 w-full cursor-pointer"
               />
             </div>
           </div>
@@ -276,7 +264,7 @@ export default function PasswordLab({ onPasswordChecked }) {
           <button
             type="button"
             onClick={handleGenerate}
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+            className="btn-primary mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Сгенерировать пароль</span>

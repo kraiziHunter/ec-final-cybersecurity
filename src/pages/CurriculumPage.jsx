@@ -16,14 +16,7 @@ export default function CurriculumPage({ bookmarks = [], onToggleBookmark }) {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
       <div className="max-w-3xl">
-        <span
-          style={{
-            backgroundColor: 'var(--accent-soft)',
-            color: 'var(--accent)',
-            borderColor: 'var(--accent)',
-          }}
-          className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold"
-        >
+        <span className="cyber-soft inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
           <BookOpen className="h-3.5 w-3.5" />
           ПРОГРАММА ОБУЧЕНИЯ
         </span>
@@ -41,16 +34,9 @@ export default function CurriculumPage({ bookmarks = [], onToggleBookmark }) {
             key={y.year}
             type="button"
             onClick={() => setSelectedYear(y.year)}
-            style={
-              selectedYear === y.year
-                ? {
-                    borderColor: 'var(--accent)',
-                    backgroundColor: 'var(--accent-soft)',
-                    color: 'var(--accent)',
-                  }
-                : undefined
-            }
-            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2 font-mono text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className={`rounded-lg px-4 py-2 font-mono text-xs font-semibold cursor-pointer ${
+              selectedYear === y.year ? 'btn-primary' : 'btn-secondary'
+            }`}
           >
             {y.tabTitle}
           </button>
@@ -78,15 +64,15 @@ export default function CurriculumPage({ bookmarks = [], onToggleBookmark }) {
                     <div className="flex items-center justify-between font-mono text-xs">
                       <span
                         style={{
-                          backgroundColor: 'var(--accent-soft)',
-                          color: 'var(--accent)',
+                          backgroundColor: 'var(--accent-bg)',
+                          color: 'var(--accent-text)',
                         }}
                         className="rounded px-2 py-0.5 font-semibold"
                       >
                         {course.code}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="text-[var(--text-secondary)]">
+                        <span className="text-[var(--text-muted)]">
                           {course.semester} · {course.hours} ч.
                         </span>
                         {onToggleBookmark && (
@@ -101,12 +87,9 @@ export default function CurriculumPage({ bookmarks = [], onToggleBookmark }) {
                               })
                             }
                             aria-label={`Сохранить ${course.code}`}
-                            style={
-                              saved
-                                ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
-                                : undefined
-                            }
-                            className="rounded border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-1 text-[var(--text-secondary)] hover:text-[var(--accent)] cursor-pointer"
+                            className={`rounded p-1 cursor-pointer ${
+                              saved ? 'btn-primary' : 'btn-secondary'
+                            }`}
                           >
                             <Bookmark className="h-3.5 w-3.5" />
                           </button>
@@ -121,11 +104,11 @@ export default function CurriculumPage({ bookmarks = [], onToggleBookmark }) {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-3">
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border-color)] pt-3">
                     {course.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="cyber-soft rounded px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent-indigo)]"
+                        className="cyber-soft rounded px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--text-primary)]"
                       >
                         {tool}
                       </span>

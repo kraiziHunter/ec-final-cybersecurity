@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { RefreshCw, Terminal } from 'lucide-react';
 
 const SCAN_LINES = [
-  { text: '$ net-probe --perimeter cyberlab.org --tls --ports', tone: 'cmd' },
-  { text: '[+] Resolving edge node 10.24.0.1 (Bishkek Node)... OK', tone: 'ok' },
-  { text: '[+] TLS 1.3 handshake verified · cipher TLS_AES_256_GCM_SHA384', tone: 'info' },
-  { text: '[+] Firewall policy: 443/tcp OPEN, 22/tcp BASTION-ONLY', tone: 'ok' },
-  { text: '[!] Blocked 14 SSH brute-force probes from 185.220.101.44', tone: 'warn' },
-  { text: '[+] Cyber Lab Sandbox: 5/5 browser modules ready (0 leaks)', tone: 'ok' },
+  { text: '$ net-probe --perimeter cyberlab.org --tls --ports', strong: true },
+  { text: '[OK] Resolving edge node 10.24.0.1 (Bishkek Node)', strong: false },
+  { text: '[OK] TLS 1.3 handshake verified · TLS_AES_256_GCM_SHA384', strong: false },
+  { text: '[OK] Firewall policy: 443/tcp OPEN, 22/tcp BASTION-ONLY', strong: false },
+  { text: '[WARN] Blocked 14 SSH brute-force probes from 185.220.101.44', strong: true },
+  { text: '[OK] Cyber Lab Sandbox: 5/5 browser modules ready (0 leaks)', strong: false },
 ];
 
 export default function HeroTerminal() {
@@ -23,44 +23,38 @@ export default function HeroTerminal() {
 
   return (
     <div className="cyber-card overflow-hidden rounded-xl">
-      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)]">
-          <Terminal className="h-3.5 w-3.5 text-[var(--accent)]" />
+          <Terminal className="h-3.5 w-3.5 text-[var(--text-primary)]" />
           <span>soc@bishkek-campus:~</span>
         </div>
         <button
           type="button"
           onClick={() => setVisibleCount(1)}
           title="Повторить проверку"
-          className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+          className="btn-secondary inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] cursor-pointer"
         >
           <RefreshCw className="h-3 w-3" />
           <span>re-scan</span>
         </button>
       </div>
 
-      <div className="min-h-[210px] space-y-2 bg-[var(--bg-card)] p-4 font-mono text-xs leading-relaxed">
+      <div className="min-h-[210px] space-y-2 bg-[var(--bg-primary)] p-4 font-mono text-xs leading-relaxed">
         {SCAN_LINES.slice(0, visibleCount).map((line, idx) => (
           <div
             key={idx}
-            style={{
-              color:
-                line.tone === 'cmd'
-                  ? 'var(--text-primary)'
-                  : line.tone === 'warn'
-                    ? 'var(--status-warn)'
-                    : line.tone === 'info'
-                      ? 'var(--accent)'
-                      : 'var(--status-ok)',
-            }}
-            className={line.tone === 'cmd' ? 'font-semibold' : ''}
+            className={
+              line.strong
+                ? 'font-semibold text-[var(--text-primary)]'
+                : 'text-[var(--text-secondary)]'
+            }
           >
             {line.text}
           </div>
         ))}
-        <div className="flex items-center gap-1 text-[var(--accent)]">
+        <div className="flex items-center gap-1 text-[var(--text-primary)]">
           <span>$</span>
-          <span className="h-4 w-2 animate-pulse bg-[var(--accent)]" />
+          <span className="h-4 w-2 animate-pulse bg-[var(--text-primary)]" />
         </div>
       </div>
     </div>

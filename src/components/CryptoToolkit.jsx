@@ -81,7 +81,7 @@ export default function CryptoToolkit({ onCryptoUsed }) {
         const nowSec = Math.floor(Date.now() / 1000);
         const expDate = new Date(payload.exp * 1000).toLocaleString('ru-RU');
         expValid = payload.exp > nowSec;
-        expStatus = expValid ? `Активен до ${expDate}` : `Истёк (${expDate})`;
+        expStatus = expValid ? `[ АКТИВЕН ] до ${expDate}` : `[ ИСТЁК ] ${expDate}`;
       }
 
       return { header, payload, expStatus, expValid };
@@ -99,10 +99,10 @@ export default function CryptoToolkit({ onCryptoUsed }) {
 
   return (
     <div className="cyber-card rounded-xl p-5 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)]">
-            <Lock className="h-4 w-4" />
+          <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)]">
+            <Lock className="h-4 w-4 text-[var(--text-primary)]" />
             <span>Web Crypto API // Локальная крипто-песочница</span>
           </div>
           <h3 className="mt-0.5 font-display text-lg font-bold text-[var(--text-primary)]">
@@ -123,16 +123,9 @@ export default function CryptoToolkit({ onCryptoUsed }) {
                 setSubTab(t.id);
                 if (onCryptoUsed) onCryptoUsed();
               }}
-              style={
-                subTab === t.id
-                  ? {
-                      borderColor: 'var(--accent)',
-                      backgroundColor: 'var(--accent-soft)',
-                      color: 'var(--accent)',
-                    }
-                  : undefined
-              }
-              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-3 py-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className={`rounded-md px-3 py-1.5 font-semibold cursor-pointer ${
+                subTab === t.id ? 'btn-primary' : 'btn-secondary'
+              }`}
             >
               {t.label}
             </button>
@@ -160,43 +153,35 @@ export default function CryptoToolkit({ onCryptoUsed }) {
 
           <div className="space-y-3">
             <div className="cyber-soft rounded-lg p-3">
-              <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-secondary)]">
+              <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
                 <span>SHA-256 (256 бит)</span>
                 <button
                   type="button"
                   onClick={() => copyText('256', sha256)}
-                  className="inline-flex items-center gap-1 hover:text-[var(--accent)] cursor-pointer"
+                  className="inline-flex items-center gap-1 hover:text-[var(--text-primary)] cursor-pointer"
                 >
-                  {copiedKey === '256' ? (
-                    <Check className="h-3 w-3 text-[var(--status-ok)]" />
-                  ) : (
-                    <Copy className="h-3 w-3" />
-                  )}
+                  {copiedKey === '256' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                   <span>Копия</span>
                 </button>
               </div>
-              <div className="mt-1.5 font-mono text-xs break-all text-[var(--status-ok)]">
+              <div className="mt-1.5 font-mono text-xs break-all text-[var(--text-primary)]">
                 {sha256}
               </div>
             </div>
 
             <div className="cyber-soft rounded-lg p-3">
-              <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-secondary)]">
+              <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
                 <span>SHA-512 (512 бит)</span>
                 <button
                   type="button"
                   onClick={() => copyText('512', sha512)}
-                  className="inline-flex items-center gap-1 hover:text-[var(--accent)] cursor-pointer"
+                  className="inline-flex items-center gap-1 hover:text-[var(--text-primary)] cursor-pointer"
                 >
-                  {copiedKey === '512' ? (
-                    <Check className="h-3 w-3 text-[var(--status-ok)]" />
-                  ) : (
-                    <Copy className="h-3 w-3" />
-                  )}
+                  {copiedKey === '512' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                   <span>Копия</span>
                 </button>
               </div>
-              <div className="mt-1.5 font-mono text-xs break-all text-[var(--accent)]">
+              <div className="mt-1.5 font-mono text-xs break-all text-[var(--text-secondary)]">
                 {sha512}
               </div>
             </div>
@@ -210,32 +195,18 @@ export default function CryptoToolkit({ onCryptoUsed }) {
             <button
               type="button"
               onClick={() => setB64Mode('encode')}
-              style={
-                b64Mode === 'encode'
-                  ? {
-                      borderColor: 'var(--accent)',
-                      backgroundColor: 'var(--accent-soft)',
-                      color: 'var(--accent)',
-                    }
-                  : undefined
-              }
-              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-3 py-1.5 text-[var(--text-secondary)] cursor-pointer"
+              className={`rounded-md px-3 py-1.5 cursor-pointer ${
+                b64Mode === 'encode' ? 'btn-primary' : 'btn-secondary'
+              }`}
             >
               Кодировать (UTF-8 → Base64)
             </button>
             <button
               type="button"
               onClick={() => setB64Mode('decode')}
-              style={
-                b64Mode === 'decode'
-                  ? {
-                      borderColor: 'var(--accent)',
-                      backgroundColor: 'var(--accent-soft)',
-                      color: 'var(--accent)',
-                    }
-                  : undefined
-              }
-              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-3 py-1.5 text-[var(--text-secondary)] cursor-pointer"
+              className={`rounded-md px-3 py-1.5 cursor-pointer ${
+                b64Mode === 'decode' ? 'btn-primary' : 'btn-secondary'
+              }`}
             >
               Декодировать (Base64 → UTF-8)
             </button>
@@ -253,7 +224,7 @@ export default function CryptoToolkit({ onCryptoUsed }) {
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)]">Результат</label>
-              <div className="cyber-soft mt-1.5 min-h-[106px] rounded-lg p-3 font-mono text-xs break-all text-[var(--status-ok)]">
+              <div className="cyber-soft mt-1.5 min-h-[106px] rounded-lg p-3 font-mono text-xs break-all text-[var(--text-primary)]">
                 {b64Output}
               </div>
             </div>
@@ -277,50 +248,29 @@ export default function CryptoToolkit({ onCryptoUsed }) {
           </div>
 
           {jwtParsed.error ? (
-            <div
-              style={{
-                borderColor: 'var(--status-danger)',
-                backgroundColor: 'var(--status-danger-soft)',
-                color: 'var(--status-danger)',
-              }}
-              className="rounded-lg border p-3 font-mono text-xs"
-            >
+            <div className="cyber-soft rounded-lg p-3 font-mono text-xs text-[var(--text-primary)]">
               {jwtParsed.error}
             </div>
           ) : (
             <div className="space-y-3">
               <div className="cyber-soft flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-xs">
-                <KeyRound className="h-4 w-4 text-[var(--accent)]" />
+                <KeyRound className="h-4 w-4 text-[var(--text-primary)]" />
                 <span className="text-[var(--text-secondary)]">Срок жизни (exp):</span>
-                <span
-                  style={{
-                    color:
-                      jwtParsed.expValid === true
-                        ? 'var(--status-ok)'
-                        : jwtParsed.expValid === false
-                          ? 'var(--status-danger)'
-                          : 'var(--status-warn)',
-                  }}
-                  className="font-semibold"
-                >
+                <span className="font-semibold text-[var(--text-primary)]">
                   {jwtParsed.expStatus}
                 </span>
               </div>
 
               <div className="grid gap-3 md:grid-cols-2">
                 <div>
-                  <div className="mb-1 font-mono text-[11px] text-[var(--text-secondary)]">
-                    HEADER
-                  </div>
-                  <pre className="cyber-soft overflow-x-auto rounded-lg p-3 font-mono text-xs text-[var(--accent)]">
+                  <div className="mb-1 font-mono text-[11px] text-[var(--text-muted)]">HEADER</div>
+                  <pre className="cyber-soft overflow-x-auto rounded-lg p-3 font-mono text-xs text-[var(--text-primary)]">
                     {JSON.stringify(jwtParsed.header, null, 2)}
                   </pre>
                 </div>
                 <div>
-                  <div className="mb-1 font-mono text-[11px] text-[var(--text-secondary)]">
-                    PAYLOAD
-                  </div>
-                  <pre className="cyber-soft overflow-x-auto rounded-lg p-3 font-mono text-xs text-[var(--status-ok)]">
+                  <div className="mb-1 font-mono text-[11px] text-[var(--text-muted)]">PAYLOAD</div>
+                  <pre className="cyber-soft overflow-x-auto rounded-lg p-3 font-mono text-xs text-[var(--text-secondary)]">
                     {JSON.stringify(jwtParsed.payload, null, 2)}
                   </pre>
                 </div>

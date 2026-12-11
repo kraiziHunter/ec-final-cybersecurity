@@ -56,9 +56,9 @@ export default function PhishingQuiz({ onQuizCompleted }) {
 
   return (
     <div className="cyber-card rounded-xl p-5 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs text-[var(--status-warn)]">
+          <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
             <MailWarning className="h-4 w-4" />
             <span>Тренажёр «Найди фишинговое письмо»</span>
           </div>
@@ -69,18 +69,14 @@ export default function PhishingQuiz({ onQuizCompleted }) {
 
         <div className="flex items-center gap-2 font-mono text-xs">
           {best && (
-            <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-2.5 py-1 text-[var(--accent)]">
+            <span className="cyber-soft rounded-md px-2.5 py-1 text-[var(--text-primary)]">
               Рекорд: {best.score}/{best.total}
             </span>
           )}
           {!finished && (
             <span
-              style={{
-                backgroundColor: 'var(--accent-soft)',
-                color: 'var(--accent)',
-                borderColor: 'var(--accent)',
-              }}
-              className="rounded-md border px-2.5 py-1 font-semibold"
+              style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }}
+              className="rounded-md px-2.5 py-1 font-semibold"
             >
               Кейс {idx + 1}/{cases.length}
             </span>
@@ -90,10 +86,7 @@ export default function PhishingQuiz({ onQuizCompleted }) {
 
       {finished ? (
         <div className="py-6 text-center space-y-4">
-          <div
-            style={{ backgroundColor: 'var(--status-ok-soft)', color: 'var(--status-ok)' }}
-            className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
-          >
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
             <Award className="h-6 w-6" />
           </div>
           <div className="font-display text-2xl font-bold text-[var(--text-primary)]">
@@ -107,7 +100,7 @@ export default function PhishingQuiz({ onQuizCompleted }) {
           <button
             type="button"
             onClick={handleRestart}
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
+            className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Пройти заново</span>
@@ -116,15 +109,15 @@ export default function PhishingQuiz({ onQuizCompleted }) {
       ) : (
         <div className="space-y-4">
           <div className="cyber-soft rounded-lg p-4 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2 font-mono text-xs">
-              <span className="font-semibold text-[var(--accent)]">{current.source}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] pb-2 font-mono text-xs">
+              <span className="font-semibold text-[var(--text-primary)]">{current.source}</span>
               <span className="text-[var(--text-secondary)]">От: {current.sender}</span>
             </div>
             <div className="font-display text-base font-semibold text-[var(--text-primary)]">
               {current.subject}
             </div>
             <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{current.body}</p>
-            <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 font-mono text-xs text-[var(--status-warn)] break-all">
+            <div className="rounded border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] break-all">
               URL: {current.link}
             </div>
           </div>
@@ -134,68 +127,44 @@ export default function PhishingQuiz({ onQuizCompleted }) {
               type="button"
               disabled={choice !== null}
               onClick={() => handleSelect(false)}
-              style={
-                choice === false
-                  ? {
-                      borderColor: 'var(--status-ok)',
-                      backgroundColor: 'var(--status-ok-soft)',
-                      color: 'var(--status-ok)',
-                    }
-                  : undefined
-              }
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--status-ok)] transition-colors cursor-pointer"
+              className={`rounded-lg px-4 py-2.5 font-mono text-xs font-semibold cursor-pointer ${
+                choice === false ? 'btn-primary' : 'btn-secondary'
+              }`}
             >
-              Безопасно
+              [ БЕЗОПАСНО ]
             </button>
             <button
               type="button"
               disabled={choice !== null}
               onClick={() => handleSelect(true)}
-              style={
-                choice === true
-                  ? {
-                      borderColor: 'var(--status-danger)',
-                      backgroundColor: 'var(--status-danger-soft)',
-                      color: 'var(--status-danger)',
-                    }
-                  : undefined
-              }
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--status-danger)] transition-colors cursor-pointer"
+              className={`rounded-lg px-4 py-2.5 font-mono text-xs font-semibold cursor-pointer ${
+                choice === true ? 'btn-primary' : 'btn-secondary'
+              }`}
             >
-              Фишинг
+              [ ФИШИНГ ]
             </button>
           </div>
 
           {choice !== null && (
-            <div
-              style={{
-                borderColor:
-                  choice === current.isPhishing ? 'var(--status-ok)' : 'var(--status-danger)',
-                backgroundColor:
-                  choice === current.isPhishing
-                    ? 'var(--status-ok-soft)'
-                    : 'var(--status-danger-soft)',
-              }}
-              className="rounded-lg border p-4 space-y-2"
-            >
-              <div className="flex items-center gap-2 text-xs font-semibold">
+            <div className="cyber-soft rounded-lg border-[var(--border-hover)] p-4 space-y-2.5">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold text-[var(--text-primary)]">
                 {choice === current.isPhishing ? (
                   <>
-                    <CheckCircle2 className="h-4 w-4 text-[var(--status-ok)]" />
-                    <span className="text-[var(--status-ok)]">Верно!</span>
+                    <CheckCircle2 className="h-4 w-4" />
+                    <span>[ ВЕРНО ]</span>
                   </>
                 ) : (
                   <>
-                    <XCircle className="h-4 w-4 text-[var(--status-danger)]" />
-                    <span className="text-[var(--status-danger)]">Ошибка классификации</span>
+                    <XCircle className="h-4 w-4" />
+                    <span>[ ОШИБКА КЛАССИФИКАЦИИ ]</span>
                   </>
                 )}
               </div>
 
-              <ul className="space-y-1 text-xs text-[var(--text-primary)]">
+              <ul className="space-y-1 text-xs text-[var(--text-secondary)]">
                 {current.redFlags.map((flag, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--status-warn)]" />
+                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]" />
                     <span>{flag}</span>
                   </li>
                 ))}
@@ -205,7 +174,7 @@ export default function PhishingQuiz({ onQuizCompleted }) {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="rounded-md bg-[var(--accent)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
+                  className="btn-primary rounded-md px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer"
                 >
                   {idx + 1 < cases.length ? 'Следующий кейс →' : 'Показать результат'}
                 </button>

@@ -69,7 +69,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="theme-transition flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
+      <div className="theme-transition flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Header user={user} />
 
         <main className="flex-1">

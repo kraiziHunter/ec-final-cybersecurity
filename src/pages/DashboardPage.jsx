@@ -120,17 +120,16 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Боковая навигация (табы на мобильных) */}
         <aside className="lg:col-span-3">
-          <div className="cyber-card rounded-xl p-4 space-y-4">
-            <div className="border-b border-[var(--border-subtle)] pb-3">
-              <div className="font-mono text-[11px] font-semibold uppercase text-[var(--accent)]">
+          <div className="cyber-card space-y-4 rounded-xl p-4">
+            <div className="border-b border-[var(--border-color)] pb-3">
+              <div className="font-mono text-[11px] font-semibold uppercase text-[var(--text-muted)]">
                 {user.role}
               </div>
-              <div className="mt-1 font-display text-base font-bold text-[var(--text-primary)] truncate">
+              <div className="mt-1 truncate font-display text-base font-bold text-[var(--text-primary)]">
                 {user.fullName}
               </div>
-              <div className="text-xs text-[var(--text-secondary)] truncate">{user.email}</div>
+              <div className="truncate text-xs text-[var(--text-secondary)]">{user.email}</div>
             </div>
 
             <nav className="flex flex-wrap gap-1.5 lg:flex-col" aria-label="Разделы кабинета">
@@ -142,16 +141,9 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    style={
-                      active
-                        ? {
-                            backgroundColor: 'var(--accent-soft)',
-                            color: 'var(--accent)',
-                            borderColor: 'var(--accent)',
-                          }
-                        : undefined
-                    }
-                    className="flex items-center gap-2.5 rounded-lg border border-transparent px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-soft)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold cursor-pointer ${
+                      active ? 'btn-primary' : 'btn-secondary border-transparent'
+                    }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
                     <span>{tab.label}</span>
@@ -162,11 +154,10 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
           </div>
         </aside>
 
-        {/* Основная область */}
         <div className="space-y-6 lg:col-span-9">
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div className="cyber-card rounded-xl p-6 space-y-4">
+              <div className="cyber-card space-y-4 rounded-xl p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h1 className="font-display text-xl font-bold text-[var(--text-primary)]">
@@ -177,12 +168,8 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                     </p>
                   </div>
                   <span
-                    style={{
-                      backgroundColor: 'var(--status-ok-soft)',
-                      color: 'var(--status-ok)',
-                      borderColor: 'var(--status-ok)',
-                    }}
-                    className="rounded-md border px-3 py-1 font-mono text-xs font-semibold"
+                    style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }}
+                    className="rounded-md px-3 py-1 font-mono text-xs font-semibold"
                   >
                     {user.applicationStatus}
                   </span>
@@ -200,13 +187,12 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                 )}
               </div>
 
-              {/* Чек-лист документов */}
-              <div className="cyber-card rounded-xl p-6 space-y-4">
+              <div className="cyber-card space-y-4 rounded-xl p-6">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
                     Чек-лист документов
                   </h2>
-                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                  <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
                     {CHECKLIST_DOCS.filter((d) => checklist[d.id]).length} / {CHECKLIST_DOCS.length}
                   </span>
                 </div>
@@ -219,25 +205,17 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                         key={doc.id}
                         type="button"
                         onClick={() => handleChecklistToggle(doc.id)}
-                        style={
-                          checked
-                            ? {
-                                borderColor: 'var(--status-ok)',
-                                backgroundColor: 'var(--status-ok-soft)',
-                              }
-                            : undefined
-                        }
-                        className="cyber-soft flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm transition-colors cursor-pointer"
+                        className="cyber-card-interactive flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm cursor-pointer"
                       >
                         {checked ? (
-                          <CheckSquare className="h-4 w-4 shrink-0 text-[var(--status-ok)]" />
+                          <CheckSquare className="h-4 w-4 shrink-0 text-[var(--text-primary)]" />
                         ) : (
-                          <Square className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
+                          <Square className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                         )}
                         <span
                           className={
                             checked
-                              ? 'font-medium text-[var(--status-ok)] line-through'
+                              ? 'font-medium text-[var(--text-muted)] line-through'
                               : 'text-[var(--text-primary)]'
                           }
                         >
@@ -255,28 +233,28 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
             <div className="space-y-6">
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="cyber-card rounded-xl p-5">
-                  <div className="text-xs text-[var(--text-secondary)]">Лучший балл в квизе</div>
-                  <div className="mt-1 font-display text-2xl font-extrabold text-[var(--accent)]">
+                  <div className="text-xs text-[var(--text-muted)]">Лучший балл в квизе</div>
+                  <div className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]">
                     {dashData.bestQuiz
                       ? `${dashData.bestQuiz.score}/${dashData.bestQuiz.total} (${dashData.bestQuiz.percentage}%)`
                       : 'Не пройден'}
                   </div>
                 </div>
                 <div className="cyber-card rounded-xl p-5">
-                  <div className="text-xs text-[var(--text-secondary)]">Проверено паролей</div>
+                  <div className="text-xs text-[var(--text-muted)]">Проверено паролей</div>
                   <div className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]">
                     {progress.passwordsChecked || 0}
                   </div>
                 </div>
                 <div className="cyber-card rounded-xl p-5">
-                  <div className="text-xs text-[var(--text-secondary)]">Модули кибергигиены</div>
-                  <div className="mt-1 font-display text-2xl font-extrabold text-[var(--status-ok)]">
+                  <div className="text-xs text-[var(--text-muted)]">Модули кибергигиены</div>
+                  <div className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]">
                     {studiedCount} / 4
                   </div>
                 </div>
               </div>
 
-              <div className="cyber-card rounded-xl p-6 space-y-4">
+              <div className="cyber-card space-y-4 rounded-xl p-6">
                 <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
                   Достижения и бейджи
                 </h2>
@@ -285,24 +263,20 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                     <div
                       key={badge.id}
                       style={
-                        badge.unlocked
-                          ? {
-                              borderColor: 'var(--accent)',
-                              backgroundColor: 'var(--accent-soft)',
-                            }
-                          : undefined
+                        badge.unlocked ? { borderColor: 'var(--border-hover)' } : undefined
                       }
                       className="cyber-soft rounded-xl p-4"
                     >
                       <div className="flex items-center justify-between">
                         <Award
-                          className="h-5 w-5"
-                          style={{
-                            color: badge.unlocked ? 'var(--accent)' : 'var(--text-secondary)',
-                          }}
+                          className={`h-5 w-5 ${
+                            badge.unlocked
+                              ? 'text-[var(--text-primary)]'
+                              : 'text-[var(--text-muted)]'
+                          }`}
                         />
-                        <span className="font-mono text-[10px] font-semibold uppercase text-[var(--text-secondary)]">
-                          {badge.unlocked ? 'Открыто' : 'Заблокировано'}
+                        <span className="font-mono text-[10px] font-semibold uppercase text-[var(--text-primary)]">
+                          {badge.unlocked ? '[ ОТКРЫТО ]' : '[ ЗАКРЫТО ]'}
                         </span>
                       </div>
                       <div className="mt-2 font-display text-sm font-bold text-[var(--text-primary)]">
@@ -318,7 +292,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
 
           {activeTab === 'saved' && (
             <div className="grid gap-6 lg:grid-cols-2">
-              <div className="cyber-card rounded-xl p-6 space-y-4">
+              <div className="cyber-card space-y-4 rounded-xl p-6">
                 <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
                   Сохранённые материалы ({bookmarks.length})
                 </h2>
@@ -334,8 +308,8 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                         key={item.id}
                         className="cyber-soft flex items-center justify-between gap-3 rounded-lg p-3"
                       >
-                        <Link to={item.url} className="min-w-0 hover:text-[var(--accent)]">
-                          <div className="font-mono text-[10px] font-semibold text-[var(--accent)]">
+                        <Link to={item.url} className="min-w-0 hover:underline">
+                          <div className="font-mono text-[10px] font-semibold text-[var(--text-muted)]">
                             {item.type} · {item.id}
                           </div>
                           <div className="truncate text-xs font-semibold text-[var(--text-primary)]">
@@ -347,7 +321,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                             type="button"
                             onClick={() => onToggleBookmark(item)}
                             aria-label={`Удалить ${item.id}`}
-                            className="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 text-[var(--text-secondary)] hover:text-[var(--status-danger)] cursor-pointer"
+                            className="btn-secondary shrink-0 rounded p-1.5 cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -358,7 +332,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                 )}
               </div>
 
-              <div className="cyber-card rounded-xl p-6 space-y-4">
+              <div className="cyber-card space-y-4 rounded-xl p-6">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
                     Личные заметки
@@ -366,7 +340,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                   <button
                     type="button"
                     onClick={handleSaveNotes}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
+                    className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer"
                   >
                     <Save className="h-3.5 w-3.5" />
                     <span>{notesSaved ? 'Сохранено' : 'Сохранить'}</span>
@@ -383,7 +357,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
           )}
 
           {activeTab === 'settings' && (
-            <div className="cyber-card rounded-xl p-6 space-y-6">
+            <div className="cyber-card space-y-6 rounded-xl p-6">
               <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
                 Настройки аккаунта
               </h2>
@@ -417,7 +391,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
+                    className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     <span>{profileSaved ? 'Изменения сохранены' : 'Сохранить профиль'}</span>
@@ -426,11 +400,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                   <button
                     type="button"
                     onClick={handleLogout}
-                    style={{
-                      borderColor: 'var(--status-danger)',
-                      color: 'var(--status-danger)',
-                    }}
-                    className="inline-flex items-center gap-2 rounded-lg border bg-transparent px-4 py-2 text-xs font-semibold hover:opacity-80 cursor-pointer"
+                    className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Выйти из аккаунта</span>

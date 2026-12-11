@@ -6,16 +6,16 @@ import { demoLogin, login, register } from '../services/authService';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function getPasswordStrength(pw) {
-  if (!pw) return { label: 'Введите пароль', pct: 0, color: 'var(--border-subtle)' };
+  if (!pw) return { label: '[ НЕ ВВЕДЁН ]', pct: 0, fillColor: 'var(--border-color)' };
   let score = 0;
   if (pw.length >= 8) score += 1;
   if (/[A-ZА-Я]/.test(pw) && /[a-zа-я]/.test(pw)) score += 1;
   if (/[0-9]/.test(pw)) score += 1;
   if (/[^a-zA-Zа-яА-Я0-9]/.test(pw)) score += 1;
 
-  if (score >= 4) return { label: 'Надёжный', pct: 100, color: 'var(--status-ok)' };
-  if (score >= 2) return { label: 'Средний', pct: 60, color: 'var(--status-warn)' };
-  return { label: 'Слабый', pct: 28, color: 'var(--status-danger)' };
+  if (score >= 4) return { label: '[ НАДЁЖНЫЙ ]', pct: 100, fillColor: 'var(--mono-strong)' };
+  if (score >= 2) return { label: '[ СРЕДНИЙ ]', pct: 60, fillColor: 'var(--mono-mid)' };
+  return { label: '[ СЛАБЫЙ ]', pct: 28, fillColor: 'var(--mono-weak)' };
 }
 
 export default function AuthPage({ user, onAuthChange }) {
@@ -64,9 +64,7 @@ export default function AuthPage({ user, onAuthChange }) {
     setLoading(true);
     try {
       const authedUser =
-        mode === 'login'
-          ? await login(form.email, form.password)
-          : await register(form);
+        mode === 'login' ? await login(form.email, form.password) : await register(form);
       onAuthChange(authedUser);
       navigate('/dashboard');
     } catch (err) {
@@ -90,12 +88,9 @@ export default function AuthPage({ user, onAuthChange }) {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
-      <div className="cyber-card rounded-2xl p-6 sm:p-8 space-y-6">
-        <div className="text-center space-y-2">
-          <div
-            style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-            className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl"
-          >
+      <div className="cyber-card space-y-6 rounded-2xl p-6 sm:p-8">
+        <div className="space-y-2 text-center">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
             <ShieldCheck className="h-6 w-6" />
           </div>
           <h1 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
@@ -106,7 +101,6 @@ export default function AuthPage({ user, onAuthChange }) {
           </p>
         </div>
 
-        {/* Переключатель Вход / Регистрация */}
         <div className="cyber-soft grid grid-cols-2 rounded-lg p-1 text-xs font-semibold">
           <button
             type="button"
@@ -116,7 +110,7 @@ export default function AuthPage({ user, onAuthChange }) {
             }}
             style={
               mode === 'login'
-                ? { backgroundColor: 'var(--bg-card)', color: 'var(--accent)' }
+                ? { backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }
                 : undefined
             }
             className="rounded-md py-2 text-[var(--text-secondary)] transition-colors cursor-pointer"
@@ -131,7 +125,7 @@ export default function AuthPage({ user, onAuthChange }) {
             }}
             style={
               mode === 'register'
-                ? { backgroundColor: 'var(--bg-card)', color: 'var(--accent)' }
+                ? { backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }
                 : undefined
             }
             className="rounded-md py-2 text-[var(--text-secondary)] transition-colors cursor-pointer"
@@ -141,15 +135,8 @@ export default function AuthPage({ user, onAuthChange }) {
         </div>
 
         {error && (
-          <div
-            style={{
-              borderColor: 'var(--status-danger)',
-              backgroundColor: 'var(--status-danger-soft)',
-              color: 'var(--status-danger)',
-            }}
-            className="rounded-lg border px-3.5 py-2.5 text-xs font-medium"
-          >
-            {error}
+          <div className="cyber-soft rounded-lg border-[var(--border-hover)] px-3.5 py-2.5 font-mono text-xs font-medium text-[var(--text-primary)]">
+            ! {error}
           </div>
         )}
 
@@ -244,16 +231,16 @@ export default function AuthPage({ user, onAuthChange }) {
 
             {mode === 'register' && form.password && (
               <div className="mt-2">
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between font-mono text-[11px]">
                   <span className="text-[var(--text-secondary)]">Надёжность:</span>
-                  <span style={{ color: pwStrength.color }} className="font-semibold">
+                  <span className="font-semibold text-[var(--text-primary)]">
                     {pwStrength.label}
                   </span>
                 </div>
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[var(--border-subtle)]">
+                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[var(--border-color)]">
                   <div
                     className="h-full transition-all"
-                    style={{ width: `${pwStrength.pct}%`, backgroundColor: pwStrength.color }}
+                    style={{ width: `${pwStrength.pct}%`, backgroundColor: pwStrength.fillColor }}
                   />
                 </div>
               </div>
@@ -263,21 +250,21 @@ export default function AuthPage({ user, onAuthChange }) {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:opacity-60 cursor-pointer"
+            className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-60 cursor-pointer"
           >
             {mode === 'login' ? <LogIn className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
             <span>{mode === 'login' ? 'Войти в кабинет' : 'Создать аккаунт'}</span>
           </button>
         </form>
 
-        <div className="border-t border-[var(--border-subtle)] pt-4">
+        <div className="border-t border-[var(--border-color)] pt-4">
           <button
             type="button"
             onClick={handleDemoLogin}
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            className="btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold cursor-pointer"
           >
-            <Sparkles className="h-4 w-4 text-[var(--accent)]" />
+            <Sparkles className="h-4 w-4" />
             <span>Быстрый демо-вход (Тестовый абитуриент)</span>
           </button>
         </div>

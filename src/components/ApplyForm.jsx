@@ -82,23 +82,20 @@ export default function ApplyForm({ onSubmitted }) {
   if (created) {
     return (
       <div className="cyber-card rounded-xl p-6 text-center space-y-4">
-        <div
-          style={{ backgroundColor: 'var(--status-ok-soft)', color: 'var(--status-ok)' }}
-          className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
-        >
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
           <CheckCircle2 className="h-6 w-6" />
         </div>
         <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
-          Заявка {created.id} принята!
+          Заявка {created.id} принята
         </h3>
         <p className="text-sm text-[var(--text-secondary)]">
           Команда CyberSec Hub свяжется с вами по номеру{' '}
-          <span className="font-mono font-semibold text-[var(--accent)]">{created.phone}</span>.
+          <span className="font-mono font-semibold text-[var(--text-primary)]">{created.phone}</span>.
         </p>
         <button
           type="button"
           onClick={() => setCreated(null)}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer"
+          className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Отправить новую заявку</span>
@@ -127,11 +124,11 @@ export default function ApplyForm({ onSubmitted }) {
             value={form.fullName}
             onChange={(e) => updateField('fullName', e.target.value)}
             placeholder="Например: Токтосунов Бекжан"
-            style={errors.fullName ? { borderColor: 'var(--status-danger)' } : undefined}
+            style={errors.fullName ? { borderColor: 'var(--border-hover)' } : undefined}
             className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"
           />
           {errors.fullName && (
-            <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.fullName}</p>
+            <p className="mt-1 font-mono text-xs text-[var(--text-primary)]">! {errors.fullName}</p>
           )}
         </div>
 
@@ -146,11 +143,11 @@ export default function ApplyForm({ onSubmitted }) {
               value={form.phone}
               onChange={(e) => updateField('phone', formatPhone(e.target.value))}
               placeholder="+996 (700) 12-34-56"
-              style={errors.phone ? { borderColor: 'var(--status-danger)' } : undefined}
+              style={errors.phone ? { borderColor: 'var(--border-hover)' } : undefined}
               className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 font-mono text-sm"
             />
             {errors.phone && (
-              <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.phone}</p>
+              <p className="mt-1 font-mono text-xs text-[var(--text-primary)]">! {errors.phone}</p>
             )}
           </div>
 
@@ -181,18 +178,18 @@ export default function ApplyForm({ onSubmitted }) {
             value={form.message}
             onChange={(e) => updateField('message', e.target.value)}
             placeholder="Напишите, какие темы или воркшопы вас интересуют..."
-            style={errors.message ? { borderColor: 'var(--status-danger)' } : undefined}
+            style={errors.message ? { borderColor: 'var(--border-hover)' } : undefined}
             className="cyber-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"
           />
           {errors.message && (
-            <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.message}</p>
+            <p className="mt-1 font-mono text-xs text-[var(--text-primary)]">! {errors.message}</p>
           )}
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:opacity-60 cursor-pointer transition-colors"
+          className="btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-semibold disabled:opacity-60 cursor-pointer"
         >
           {submitting ? (
             <>

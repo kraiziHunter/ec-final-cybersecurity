@@ -27,7 +27,7 @@ export default function NewsDetailPage() {
         </h1>
         <Link
           to="/news"
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)]"
+          className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Вернуться к новостям</span>
@@ -40,21 +40,17 @@ export default function NewsDetailPage() {
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
       <Link
         to="/news"
-        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent)] hover:underline"
+        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Назад к новостям</span>
       </Link>
 
       <article className="cyber-card space-y-5 rounded-xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
           <span
-            style={{
-              backgroundColor: 'var(--accent-soft)',
-              color: 'var(--accent)',
-              borderColor: 'var(--accent)',
-            }}
-            className="rounded border px-2.5 py-0.5 font-semibold"
+            style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }}
+            className="rounded px-2.5 py-0.5 font-semibold"
           >
             {article.category}
           </span>
@@ -72,11 +68,11 @@ export default function NewsDetailPage() {
           {article.title}
         </h1>
 
-        <p className="cyber-soft rounded-lg p-4 text-sm font-medium text-[var(--accent-indigo)]">
+        <p className="cyber-soft rounded-lg p-4 text-sm font-medium text-[var(--text-primary)]">
           {article.summary}
         </p>
 
-        <div className="space-y-4 text-sm leading-relaxed text-[var(--text-primary)]">
+        <div className="space-y-4 text-sm leading-relaxed text-[var(--text-secondary)]">
           {article.content.map((p, idx) => (
             <p key={idx}>{p}</p>
           ))}

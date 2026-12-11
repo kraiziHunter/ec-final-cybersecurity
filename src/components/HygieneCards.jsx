@@ -30,13 +30,7 @@ export default function HygieneCards({ studiedIds = [], onToggleStudied }) {
           return (
             <div key={tip.id} className="cyber-card flex flex-col justify-between rounded-xl p-4">
               <div>
-                <div
-                  style={{
-                    backgroundColor: 'var(--accent-soft)',
-                    color: 'var(--accent)',
-                  }}
-                  className="flex h-9 w-9 items-center justify-center rounded-md"
-                >
+                <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <h4 className="mt-3 font-display text-sm font-bold text-[var(--text-primary)]">
@@ -51,19 +45,12 @@ export default function HygieneCards({ studiedIds = [], onToggleStudied }) {
                 <button
                   type="button"
                   onClick={() => onToggleStudied(tip.id)}
-                  style={
-                    studied
-                      ? {
-                          borderColor: 'var(--status-ok)',
-                          backgroundColor: 'var(--status-ok-soft)',
-                          color: 'var(--status-ok)',
-                        }
-                      : undefined
-                  }
-                  className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] cursor-pointer"
+                  className={`mt-3 inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[11px] font-medium cursor-pointer ${
+                    studied ? 'btn-primary' : 'btn-secondary'
+                  }`}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>{studied ? 'Изучено' : 'Отметить изученным'}</span>
+                  <span>{studied ? '[ ИЗУЧЕНО ]' : 'Отметить изученным'}</span>
                 </button>
               )}
             </div>

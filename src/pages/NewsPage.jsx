@@ -19,14 +19,7 @@ export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
       <div className="max-w-3xl">
-        <span
-          style={{
-            backgroundColor: 'var(--accent-soft)',
-            color: 'var(--accent)',
-            borderColor: 'var(--accent)',
-          }}
-          className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold"
-        >
+        <span className="cyber-soft inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
           <Newspaper className="h-3.5 w-3.5" />
           НОВОСТИ И СОБЫТИЯ
         </span>
@@ -44,16 +37,9 @@ export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
             key={cat}
             type="button"
             onClick={() => setFilter(cat)}
-            style={
-              filter === cat
-                ? {
-                    borderColor: 'var(--accent)',
-                    backgroundColor: 'var(--accent-soft)',
-                    color: 'var(--accent)',
-                  }
-                : undefined
-            }
-            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className={`rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium cursor-pointer ${
+              filter === cat ? 'btn-primary' : 'btn-secondary'
+            }`}
           >
             {cat}
           </button>
@@ -64,15 +50,12 @@ export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
         {visible.map((item) => {
           const saved = isSaved(item.id);
           return (
-            <article
-              key={item.id}
-              className="cyber-card flex flex-col justify-between rounded-xl p-5"
-            >
+            <article key={item.id} className="cyber-card flex flex-col justify-between rounded-xl p-5">
               <div>
                 <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="font-semibold text-[var(--accent-teal)]">{item.category}</span>
+                  <span className="font-semibold text-[var(--text-primary)]">{item.category}</span>
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-[var(--text-secondary)]">
+                    <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
                       <Calendar className="h-3.5 w-3.5" />
                       {item.date}
                     </span>
@@ -88,12 +71,9 @@ export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
                           })
                         }
                         aria-label={`Сохранить новость ${item.id}`}
-                        style={
-                          saved
-                            ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
-                            : undefined
-                        }
-                        className="rounded border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-1 text-[var(--text-secondary)] hover:text-[var(--accent)] cursor-pointer"
+                        className={`rounded p-1 cursor-pointer ${
+                          saved ? 'btn-primary' : 'btn-secondary'
+                        }`}
                       >
                         <Bookmark className="h-3.5 w-3.5" />
                       </button>
@@ -101,10 +81,7 @@ export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
                   </div>
                 </div>
                 <h2 className="mt-2.5 font-display text-lg font-bold text-[var(--text-primary)]">
-                  <Link
-                    to={`/news/${item.id}`}
-                    className="hover:text-[var(--accent)] transition-colors"
-                  >
+                  <Link to={`/news/${item.id}`} className="hover:underline">
                     {item.title}
                   </Link>
                 </h2>
@@ -116,7 +93,7 @@ export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
               <div className="mt-4 pt-2">
                 <Link
                   to={`/news/${item.id}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--text-primary)] hover:underline"
                 >
                   <span>Читать подробнее</span>
                   <ArrowRight className="h-3.5 w-3.5" />

@@ -33,13 +33,13 @@ function inspectUrl(rawUrl) {
     if (hasAtSymbol) warnings.push('Символ "@" в URL может маскировать реальный домен перехода.');
     if (isIpHost) warnings.push('Вместо доменного имени используется прямой IPv4-адрес.');
 
-    let verdict = 'Низкий риск';
+    let verdict = '[ НИЗКИЙ РИСК ]';
     let verdictTone = 'safe';
     if (hasPunycode || hasAtSymbol || isIpHost) {
-      verdict = 'Высокий риск (подозрительный URL)';
+      verdict = '[ ВЫСОКИЙ РИСК ] Подозрительный URL';
       verdictTone = 'danger';
     } else if (!isHttps || isShortener || warnings.length > 0) {
-      verdict = 'Требует проверки';
+      verdict = '[ ТРЕБУЕТ ПРОВЕРКИ ]';
       verdictTone = 'warn';
     }
 
@@ -68,9 +68,9 @@ export default function UrlInspector() {
 
   return (
     <div className="cyber-card rounded-xl p-5 space-y-5">
-      <div className="border-b border-[var(--border-subtle)] pb-4">
-        <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)]">
-          <Globe className="h-4 w-4" />
+      <div className="border-b border-[var(--border-color)] pb-4">
+        <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)]">
+          <Globe className="h-4 w-4 text-[var(--text-primary)]" />
           <span>URL &amp; Link Security Inspector</span>
         </div>
         <h3 className="mt-0.5 font-display text-lg font-bold text-[var(--text-primary)]">
@@ -93,41 +93,12 @@ export default function UrlInspector() {
       </div>
 
       {report.error ? (
-        <div
-          style={{
-            borderColor: 'var(--status-danger)',
-            backgroundColor: 'var(--status-danger-soft)',
-            color: 'var(--status-danger)',
-          }}
-          className="rounded-lg border p-3 font-mono text-xs"
-        >
+        <div className="cyber-soft rounded-lg p-3 font-mono text-xs text-[var(--text-primary)]">
           {report.error}
         </div>
       ) : (
         <div className="space-y-4">
-          <div
-            style={{
-              borderColor:
-                report.verdictTone === 'danger'
-                  ? 'var(--status-danger)'
-                  : report.verdictTone === 'warn'
-                    ? 'var(--status-warn)'
-                    : 'var(--status-ok)',
-              backgroundColor:
-                report.verdictTone === 'danger'
-                  ? 'var(--status-danger-soft)'
-                  : report.verdictTone === 'warn'
-                    ? 'var(--status-warn-soft)'
-                    : 'var(--status-ok-soft)',
-              color:
-                report.verdictTone === 'danger'
-                  ? 'var(--status-danger)'
-                  : report.verdictTone === 'warn'
-                    ? 'var(--status-warn)'
-                    : 'var(--status-ok)',
-            }}
-            className="flex items-center gap-2.5 rounded-lg border p-3 text-xs font-semibold"
-          >
+          <div className="cyber-soft flex items-center gap-2.5 rounded-lg p-3 font-mono text-xs font-semibold text-[var(--text-primary)]">
             {report.verdictTone === 'safe' ? (
               <CheckCircle2 className="h-4 w-4 shrink-0" />
             ) : report.verdictTone === 'warn' ? (
@@ -140,39 +111,29 @@ export default function UrlInspector() {
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
             <div className="cyber-soft rounded-lg p-3">
-              <div className="text-[10px] text-[var(--text-secondary)]">ПРОТОКОЛ</div>
-              <div
-                style={{ color: report.isHttps ? 'var(--status-ok)' : 'var(--status-danger)' }}
-                className="mt-1 font-semibold"
-              >
-                {report.protocol}
+              <div className="text-[10px] text-[var(--text-muted)]">ПРОТОКОЛ</div>
+              <div className="mt-1 font-semibold text-[var(--text-primary)]">
+                {report.protocol} {report.isHttps ? '(TLS)' : '(OPEN)'}
               </div>
             </div>
             <div className="cyber-soft rounded-lg p-3">
-              <div className="text-[10px] text-[var(--text-secondary)]">ДОМЕН (HOST)</div>
+              <div className="text-[10px] text-[var(--text-muted)]">ДОМЕН (HOST)</div>
               <div className="mt-1 truncate text-[var(--text-primary)]">{report.host}</div>
             </div>
             <div className="cyber-soft rounded-lg p-3">
-              <div className="text-[10px] text-[var(--text-secondary)]">СУБДОМЕНЫ</div>
-              <div className="mt-1 truncate text-[var(--accent)]">{report.subdomains}</div>
+              <div className="text-[10px] text-[var(--text-muted)]">СУБДОМЕНЫ</div>
+              <div className="mt-1 truncate text-[var(--text-secondary)]">{report.subdomains}</div>
             </div>
             <div className="cyber-soft rounded-lg p-3">
-              <div className="text-[10px] text-[var(--text-secondary)]">ПОРТ</div>
+              <div className="text-[10px] text-[var(--text-muted)]">ПОРТ</div>
               <div className="mt-1 text-[var(--text-primary)]">{report.port}</div>
             </div>
           </div>
 
           {report.warnings.length > 0 && (
-            <ul className="space-y-1.5 text-xs text-[var(--status-warn)]">
+            <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
               {report.warnings.map((w, i) => (
-                <li
-                  key={i}
-                  style={{
-                    borderColor: 'var(--status-warn)',
-                    backgroundColor: 'var(--status-warn-soft)',
-                  }}
-                  className="rounded border px-3 py-2"
-                >
+                <li key={i} className="cyber-soft rounded px-3 py-2">
                   • {w}
                 </li>
               ))}
@@ -180,7 +141,7 @@ export default function UrlInspector() {
           )}
 
           <div className="cyber-soft rounded-lg p-3 font-mono text-xs">
-            <div className="text-[10px] text-[var(--text-secondary)]">UTM / ТРЕКИНГ-МЕТКИ</div>
+            <div className="text-[10px] text-[var(--text-muted)]">UTM / ТРЕКИНГ-МЕТКИ</div>
             <div className="mt-1 text-[var(--text-primary)]">
               {report.trackingParams.length > 0
                 ? report.trackingParams.join(', ')
