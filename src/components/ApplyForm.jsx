@@ -1,0 +1,205 @@
+import { useState } from 'react';
+import { CheckCircle2, Loader2, RotateCcw, Send } from 'lucide-react';
+import { submitApplication } from '../services/applicationsService';
+
+const PHONE_REGEX = /^\+996 \(\d{3}\) \d{2}-\d{2}-\d{2}$/;
+
+function formatPhone(raw) {
+  let digits = raw.replace(/\D/g, '');
+  if (digits.startsWith('996')) digits = digits.slice(3);
+  else if (digits.startsWith('0')) digits = digits.slice(1);
+  digits = digits.slice(0, 9);
+  if (!digits) return '';
+  let out = '+996 (' + digits.slice(0, 3);
+  if (digits.length >= 3) out += ') ';
+  if (digits.length > 3) out += digits.slice(3, 5);
+  if (digits.length > 5) out += '-' + digits.slice(5, 7);
+  if (digits.length > 7) out += '-' + digits.slice(7, 9);
+  return out;
+}
+
+export default function ApplyForm({ onSubmitted }) {
+  const [form, setForm] = useState({
+    fullName: '',
+    phone: '',
+    base: '9 класс',
+    message: '',
+  });
+  const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [created, setCreated] = useState(null);
+
+  const validate = (values) => {
+    const errs = {};
+    if (!values.fullName.trim() || values.fullName.trim().length < 2) {
+      errs.fullName = 'Введите ФИО абитуриента (минимум 2 символа).';
+    }
+    if (!PHONE_REGEX.test(values.phone.trim())) {
+      errs.phone = 'Введите телефон в формате +996 (XXX) XX-XX-XX.';
+    }
+    if (!values.message.trim() || values.message.trim().length < 10) {
+      errs.message = 'Укажите комментарий или вопрос (минимум 10 символов).';
+    }
+    return errs;
+  };
+
+  const updateField = (field, value) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const errs = validate(form);
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const record = await submitApplication({
+        fullName: form.fullName.trim(),
+        phone: form.phone.trim(),
+        base: form.base,
+        message: form.message.trim(),
+      });
+      setCreated(record);
+      setForm({ fullName: '', phone: '', base: '9 класс', message: '' });
+      setErrors({});
+      if (onSubmitted) onSubmitted(record);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (created) {
+    return (
+      <div className="cyber-card rounded-xl p-6 text-center space-y-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
+          <CheckCircle2 className="h-6 w-6" />
+        </div>
+        <h3 className="font-display text-xl font-bold text-[#F3F4F6]">
+          Заявка {created.id} принята!
+        </h3>
+        <p className="text-sm text-[#9CA3AF]">
+          Приёмная комиссия E|C Engineering College свяжется с вами по номеру{' '}
+          <span className="font-mono text-[#10B981]">{created.phone}</span>.
+        </p>
+        <button
+          type="button"
+          onClick={() => setCreated(null)}
+          className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-2 text-xs font-semibold text-[#F3F4F6] hover:border-[#10B981] cursor-pointer"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          <span>Отправить новую заявку</span>
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="cyber-card rounded-xl p-5 sm:p-6">
+      <h2 className="font-display text-xl font-bold text-[#F3F4F6]">
+        Онлайн-заявка на направление «Кибербезопасность»
+      </h2>
+      <p className="mt-1 text-xs text-[#9CA3AF]">
+        Оставьте контакты для консультации или записи на день открытых дверей.
+      </p>
+
+      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+        <div>
+          <label htmlFor="apply-name" className="block text-xs text-[#9CA3AF]">
+            ФИО абитуриента *
+          </label>
+          <input
+            id="apply-name"
+            type="text"
+            value={form.fullName}
+            onChange={(e) => updateField('fullName', e.target.value)}
+            placeholder="Например: Токтосунов Бекжан"
+            className={`mt-1.5 w-full rounded-lg border bg-[#0B0F17] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:outline-none ${
+              errors.fullName ? 'border-[#EF4444]' : 'border-white/10 focus:border-[#10B981]'
+            }`}
+          />
+          {errors.fullName && <p className="mt-1 text-xs text-[#EF4444]">{errors.fullName}</p>}
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="apply-phone" className="block text-xs text-[#9CA3AF]">
+              Телефон (+996) *
+            </label>
+            <input
+              id="apply-phone"
+              type="tel"
+              value={form.phone}
+              onChange={(e) => updateField('phone', formatPhone(e.target.value))}
+              placeholder="+996 (700) 12-34-56"
+              className={`mt-1.5 w-full rounded-lg border bg-[#0B0F17] px-3.5 py-2.5 font-mono text-sm text-[#F3F4F6] focus:outline-none ${
+                errors.phone ? 'border-[#EF4444]' : 'border-white/10 focus:border-[#10B981]'
+              }`}
+            />
+            {errors.phone && <p className="mt-1 text-xs text-[#EF4444]">{errors.phone}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="apply-base" className="block text-xs text-[#9CA3AF]">
+              База поступления *
+            </label>
+            <select
+              id="apply-base"
+              value={form.base}
+              onChange={(e) => updateField('base', e.target.value)}
+              className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0B0F17] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:border-[#10B981] focus:outline-none"
+            >
+              <option value="9 класс">После 9 класса (2 г. 10 мес.)</option>
+              <option value="11 класс">После 11 класса (1 г. 10 мес.)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="apply-msg" className="block text-xs text-[#9CA3AF]">
+            Вопрос или комментарий *
+          </label>
+          <textarea
+            id="apply-msg"
+            rows={3}
+            value={form.message}
+            onChange={(e) => updateField('message', e.target.value)}
+            placeholder="Напишите, что хотите узнать о поступлении, обучении или стажировках..."
+            className={`mt-1.5 w-full rounded-lg border bg-[#0B0F17] px-3.5 py-2.5 text-sm text-[#F3F4F6] focus:outline-none ${
+              errors.message ? 'border-[#EF4444]' : 'border-white/10 focus:border-[#10B981]'
+            }`}
+          />
+          {errors.message && <p className="mt-1 text-xs text-[#EF4444]">{errors.message}</p>}
+        </div>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-5 py-2.5 text-xs font-semibold text-[#0B0F17] hover:bg-[#059669] disabled:opacity-60 cursor-pointer"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Отправка...</span>
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" />
+              <span>Отправить заявку</span>
+            </>
+          )}
+        </button>
+      </form>
+    </div>
+  );
+}
