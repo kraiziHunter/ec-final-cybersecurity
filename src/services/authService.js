@@ -9,6 +9,7 @@ const DEFAULT_PROGRESS = {
   strongPasswordsFound: 0,
   cryptoUsed: false,
   studiedHygieneIds: [],
+  ctfSolvedIds: [],
   checklist: {
     mod_linux: false,
     mod_network: false,
@@ -108,6 +109,7 @@ export async function demoLogin() {
         strongPasswordsFound: 1,
         cryptoUsed: true,
         studiedHygieneIds: ['hyg-1', 'hyg-2'],
+        ctfSolvedIds: ['ctf-decode-1'],
         checklist: {
           mod_linux: true,
           mod_network: true,

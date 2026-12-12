@@ -15,20 +15,30 @@ import NewsPage from './pages/NewsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProjectsPage from './pages/ProjectsPage';
 import { getCurrentUser, updateUserProgress } from './services/authService';
+import { getGuestSolvedCtfIds, saveGuestSolvedCtfIds } from './services/ctfService';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
 export default function App() {
   const [user, setUser] = useState(() => getCurrentUser());
+  const [guestCtfSolvedIds, setGuestCtfSolvedIds] = useState(() => getGuestSolvedCtfIds());
 
   const bookmarks = user?.progress?.bookmarks || [];
   const studiedIds = user?.progress?.studiedHygieneIds || [];
+  const ctfSolvedIds = user ? user.progress?.ctfSolvedIds || [] : guestCtfSolvedIds;
 
   const handleToggleBookmark = async (item) => {
     if (!user) return;
@@ -65,6 +75,23 @@ export default function App() {
     if (updated) setUser(updated);
   };
 
+  const handleCtfSolved = async (challengeId) => {
+    if (user) {
+      const current = user.progress?.ctfSolvedIds || [];
+      if (current.includes(challengeId)) return;
+      const nextIds = [...current, challengeId];
+      const updated = await updateUserProgress({ ctfSolvedIds: nextIds });
+      if (updated) setUser(updated);
+    } else {
+      setGuestCtfSolvedIds((prev) => {
+        if (prev.includes(challengeId)) return prev;
+        const nextIds = [...prev, challengeId];
+        saveGuestSolvedCtfIds(nextIds);
+        return nextIds;
+      });
+    }
+  };
+
   return (
     <BrowserRouter>
       <ScrollToTop />
@@ -89,7 +116,16 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/curriculum" element={<CurriculumPage bookmarks={bookmarks} onToggleBookmark={user ? handleToggleBookmark : undefined} />} />
             <Route path="/career" element={<CareerPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
+            <Route
+              path="/projects"
+              element={
+                <ProjectsPage
+                  user={user}
+                  ctfSolvedIds={ctfSolvedIds}
+                  onCtfSolved={handleCtfSolved}
+                />
+              }
+            />
             <Route
               path="/news"
               element={

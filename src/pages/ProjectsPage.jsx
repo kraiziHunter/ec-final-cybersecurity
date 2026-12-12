@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Code2, Flag, Trophy } from 'lucide-react';
+import CtfArena from '../components/CtfArena';
 import { getCtfData, getProjects } from '../services/contentService';
 
 const PROJECT_FILTERS = ['Все', 'Сетевая безопасность', 'Web Security', 'Криптография', 'Инструменты'];
 
-export default function ProjectsPage() {
+export default function ProjectsPage({ user, ctfSolvedIds = [], onCtfSolved }) {
+  const { hash } = useLocation();
   const [projects, setProjects] = useState([]);
   const [ctf, setCtf] = useState({ categories: [], achievements: [] });
   const [filter, setFilter] = useState('Все');
@@ -13,6 +16,14 @@ export default function ProjectsPage() {
     getProjects().then(setProjects);
     getCtfData().then(setCtf);
   }, []);
+
+  useEffect(() => {
+    if (hash !== '#ctf-arena' || projects.length === 0) return;
+    const el = document.getElementById('ctf-arena');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [hash, projects.length]);
 
   const visibleProjects =
     filter === 'Все' ? projects : projects.filter((p) => p.category === filter);
@@ -81,6 +92,8 @@ export default function ProjectsPage() {
           ))}
         </div>
       </section>
+
+      <CtfArena user={user} solvedIds={ctfSolvedIds} onSolve={onCtfSolved} />
 
       <section className="cyber-card space-y-6 rounded-xl p-6">
         <div>

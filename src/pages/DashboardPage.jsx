@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
+  ArrowRight,
   Award,
   Bookmark,
   CheckCircle2,
   CheckSquare,
+  Flag,
   LogOut,
   Save,
   Settings,
@@ -13,12 +15,14 @@ import {
   Trophy,
   User,
 } from 'lucide-react';
+import { CTF_CHALLENGES, CTF_TOTAL_POINTS } from '../data/ctfChallenges';
 import {
   getUserDashboardData,
   logout,
   updateProfile,
   updateUserProgress,
 } from '../services/authService';
+import { calculateCtfPoints, getCtfRank } from '../services/ctfService';
 
 const CHECKLIST_MODULES = [
   { id: 'mod_linux', label: 'Модуль 1: Администрирование Linux и Bash' },
@@ -61,6 +65,13 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
   const checklist = progress.checklist || {};
   const bookmarks = progress.bookmarks || [];
   const studiedCount = (progress.studiedHygieneIds || []).length;
+  const ctfSolvedIds = progress.ctfSolvedIds || [];
+  const ctfSolvedSet = new Set(ctfSolvedIds);
+  const ctfSolvedList = CTF_CHALLENGES.filter((ch) => ctfSolvedSet.has(ch.id));
+  const ctfSolvedCount = ctfSolvedList.length;
+  const ctfPoints = calculateCtfPoints(ctfSolvedIds);
+  const ctfRank = getCtfRank(ctfSolvedCount);
+  const ctfProgressPct = Math.round((ctfPoints / CTF_TOTAL_POINTS) * 100);
 
   const handleChecklistToggle = async (modId) => {
     const nextChecklist = { ...checklist, [modId]: !checklist[modId] };
@@ -111,6 +122,24 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
       title: 'Железный пароль',
       desc: 'Создан или проверен надёжный пароль в PasswordLab',
       unlocked: (progress.strongPasswordsFound || 0) > 0,
+    },
+    {
+      id: 'ctf-first-blood',
+      title: 'Первая кровь CTF',
+      desc: 'Решите хотя бы 1 задание на мини-CTF арене',
+      unlocked: ctfSolvedCount >= 1,
+    },
+    {
+      id: 'ctf-flag-hunter',
+      title: 'Охотник за флагами',
+      desc: 'Решите 3 и более заданий на мини-CTF арене',
+      unlocked: ctfSolvedCount >= 3,
+    },
+    {
+      id: 'ctf-master',
+      title: 'Мастер CTF-арены',
+      desc: `Соберите все ${CTF_CHALLENGES.length} флагов (${CTF_TOTAL_POINTS} pts)`,
+      unlocked: ctfSolvedCount >= CTF_CHALLENGES.length,
     },
   ];
 
@@ -218,7 +247,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
 
           {activeTab === 'progress' && (
             <div className="space-y-6">
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="cyber-card rounded-xl p-5">
                   <div className="text-xs text-[var(--text-muted)]">Лучший балл в квизе</div>
                   <div className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]">
@@ -239,6 +268,62 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                     {studiedCount} / 4
                   </div>
                 </div>
+                <div className="cyber-card rounded-xl p-5">
+                  <div className="text-xs text-[var(--text-muted)]">Мини-CTF арена</div>
+                  <div className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]">
+                    {ctfPoints} <span className="font-mono text-xs font-semibold text-[var(--text-muted)]">/ {CTF_TOTAL_POINTS} pts</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="cyber-card space-y-4 rounded-xl p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
+                      <Flag className="h-4 w-4" />
+                      <span>ПРОГРЕСС CTF-АРЕНЫ · РАНГ: {ctfRank.toUpperCase()}</span>
+                    </div>
+                    <h2 className="mt-1 font-display text-lg font-bold text-[var(--text-primary)]">
+                      Решено задач: {ctfSolvedCount} из {CTF_CHALLENGES.length}
+                    </h2>
+                  </div>
+
+                  <Link
+                    to="/projects#ctf-arena"
+                    className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
+                  >
+                    <span>Открыть CTF-арену</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--border-color)]">
+                  <div
+                    className="h-full transition-all duration-300"
+                    style={{ width: `${ctfProgressPct}%`, backgroundColor: 'var(--mono-strong)' }}
+                  />
+                </div>
+
+                {ctfSolvedList.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {ctfSolvedList.map((ch) => (
+                      <span
+                        key={ch.id}
+                        className="cyber-soft inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        <span>
+                          {ch.code}: {ch.title} (+{ch.points})
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Пока ни один флаг не сдан. Перейдите в раздел «Проекты и CTF», чтобы решить
+                    первую задачу и открыть бейдж «Первая кровь CTF».
+                  </p>
+                )}
               </div>
 
               <div className="cyber-card space-y-4 rounded-xl p-6">
