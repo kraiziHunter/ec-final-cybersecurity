@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, LogIn, ShieldCheck, UserPlus } from 'lucide-react';
-import { login, register } from '../services/authService';
+import { login, loginWithGoogle, register } from '../services/authService';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -69,6 +69,20 @@ export default function AuthPage({ user, onAuthChange }) {
       navigate('/dashboard');
     } catch (err) {
       setError(err.message || 'Ошибка авторизации.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setError('');
+    setLoading(true);
+    try {
+      const authedUser = await loginWithGoogle();
+      onAuthChange(authedUser);
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err.message || 'Ошибка входа через Google.');
     } finally {
       setLoading(false);
     }
@@ -244,6 +258,23 @@ export default function AuthPage({ user, onAuthChange }) {
             <span>{mode === 'login' ? 'Войти в кабинет' : 'Создать аккаунт'}</span>
           </button>
         </form>
+
+        <div className="space-y-3 border-t border-[var(--border-color)] pt-4">
+          <button
+            type="button"
+            onClick={handleGoogleLogin}
+            disabled={loading}
+            className="btn-secondary inline-flex w-full items-center justify-center gap-2.5 rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-60 cursor-pointer"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"
+              />
+            </svg>
+            <span>Войти через Google</span>
+          </button>
+        </div>
       </div>
     </div>
   );

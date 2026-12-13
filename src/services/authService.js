@@ -1,7 +1,9 @@
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   updateProfile as firebaseUpdateProfile,
 } from 'firebase/auth';
@@ -86,7 +88,13 @@ function mapFirebaseAuthError(error) {
     return new Error('Слишком много попыток. Попробуйте позже.');
   }
   if (code === 'auth/operation-not-allowed') {
-    return new Error('Вход по Email/Password не включён в Firebase Console.');
+    return new Error('Этот способ входа не включён в Firebase Console.');
+  }
+  if (code === 'auth/popup-closed-by-user') {
+    return new Error('Окно входа через Google было закрыто.');
+  }
+  if (code === 'auth/popup-blocked') {
+    return new Error('Браузер заблокировал всплывающее окно. Разрешите всплывающие окна для сайта.');
   }
   return new Error(error?.message || 'Ошибка авторизации Firebase.');
 }
@@ -116,6 +124,20 @@ async function ensureFirestoreUserDoc(fbUser, overrides = {}) {
 
   await setDoc(userRef, profile);
   return sanitizeUser(profile);
+}
+
+export async function loginWithGoogle() {
+  if (!USE_REMOTE_DB || !auth || !db) {
+    throw new Error('Вход через Google доступен только при подключённом Firebase.');
+  }
+
+  try {
+    const provider = new GoogleAuthProvider();
+    const cred = await signInWithPopup(auth, provider);
+    return await ensureFirestoreUserDoc(cred.user);
+  } catch (error) {
+    throw mapFirebaseAuthError(error);
+  }
 }
 
 export async function login(email, password) {
