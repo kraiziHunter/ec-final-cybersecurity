@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
+  OAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -96,6 +97,9 @@ function mapFirebaseAuthError(error) {
   if (code === 'auth/popup-blocked') {
     return new Error('Браузер заблокировал всплывающее окно. Разрешите всплывающие окна для сайта.');
   }
+  if (code === 'auth/account-exists-with-different-credential') {
+    return new Error('Аккаунт с таким email уже привязан к другому способу входа.');
+  }
   return new Error(error?.message || 'Ошибка авторизации Firebase.');
 }
 
@@ -133,6 +137,22 @@ export async function loginWithGoogle() {
 
   try {
     const provider = new GoogleAuthProvider();
+    const cred = await signInWithPopup(auth, provider);
+    return await ensureFirestoreUserDoc(cred.user);
+  } catch (error) {
+    throw mapFirebaseAuthError(error);
+  }
+}
+
+export async function loginWithApple() {
+  if (!USE_REMOTE_DB || !auth || !db) {
+    throw new Error('Вход через Apple ID доступен только при подключённом Firebase.');
+  }
+
+  try {
+    const provider = new OAuthProvider('apple.com');
+    provider.addScope('email');
+    provider.addScope('name');
     const cred = await signInWithPopup(auth, provider);
     return await ensureFirestoreUserDoc(cred.user);
   } catch (error) {
