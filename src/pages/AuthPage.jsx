@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, LogIn, ShieldCheck, Sparkles, UserPlus } from 'lucide-react';
-import { demoLogin, login, register } from '../services/authService';
+import { Eye, EyeOff, LogIn, ShieldCheck, UserPlus } from 'lucide-react';
+import { login, register } from '../services/authService';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -69,18 +69,6 @@ export default function AuthPage({ user, onAuthChange }) {
       navigate('/dashboard');
     } catch (err) {
       setError(err.message || 'Ошибка авторизации.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDemoLogin = async () => {
-    setError('');
-    setLoading(true);
-    try {
-      const demoUser = await demoLogin();
-      onAuthChange(demoUser);
-      navigate('/dashboard');
     } finally {
       setLoading(false);
     }
@@ -256,18 +244,6 @@ export default function AuthPage({ user, onAuthChange }) {
             <span>{mode === 'login' ? 'Войти в кабинет' : 'Создать аккаунт'}</span>
           </button>
         </form>
-
-        <div className="border-t border-[var(--border-color)] pt-4">
-          <button
-            type="button"
-            onClick={handleDemoLogin}
-            disabled={loading}
-            className="btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold cursor-pointer"
-          >
-            <Sparkles className="h-4 w-4" />
-            <span>Быстрый демо-вход (Тестовый профиль)</span>
-          </button>
-        </div>
       </div>
     </div>
   );

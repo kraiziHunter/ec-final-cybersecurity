@@ -29,29 +29,6 @@ const DEFAULT_PROGRESS = {
   notes: '1. Повторить модель OSI и анализ трафика в Wireshark.\n2. Пройти все 6 кейсов фишинг-квиза в Cyber Lab.',
 };
 
-const DEMO_PROGRESS = {
-  ...DEFAULT_PROGRESS,
-  passwordsChecked: 3,
-  strongPasswordsFound: 1,
-  cryptoUsed: true,
-  studiedHygieneIds: ['hyg-1', 'hyg-2'],
-  ctfSolvedIds: ['ctf-decode-1'],
-  checklist: {
-    mod_linux: true,
-    mod_network: true,
-    mod_appsec: false,
-    mod_crypto: false,
-  },
-  bookmarks: [
-    {
-      id: 'SEC-202',
-      type: 'Модуль',
-      title: 'Безопасность веб-приложений (AppSec)',
-      url: '/curriculum',
-    },
-  ],
-};
-
 function readJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -201,64 +178,6 @@ export async function register({ fullName, email, password, role, grade }) {
   writeJson(USERS_KEY, [newUser, ...users]);
   writeJson(SESSION_KEY, newUser.id);
   return sanitizeUser(newUser);
-}
-
-export async function demoLogin() {
-  const demoEmail = 'demo@cyberlab.org';
-  const demoPassword = 'DemoPassword123!';
-
-  if (USE_REMOTE_DB && auth && db) {
-    try {
-      const cred = await signInWithEmailAndPassword(auth, demoEmail, demoPassword);
-      return await ensureFirestoreUserDoc(cred.user, {
-        fullName: 'Демо-профиль #01',
-        email: demoEmail,
-        role: 'Исследователь Cyber Lab',
-        grade: 'Уровень 1–3',
-        progress: DEMO_PROGRESS,
-      });
-    } catch (error) {
-      if (
-        error?.code === 'auth/user-not-found' ||
-        error?.code === 'auth/invalid-credential'
-      ) {
-        try {
-          const cred = await createUserWithEmailAndPassword(auth, demoEmail, demoPassword);
-          await firebaseUpdateProfile(cred.user, { displayName: 'Демо-профиль #01' });
-          return await ensureFirestoreUserDoc(cred.user, {
-            fullName: 'Демо-профиль #01',
-            email: demoEmail,
-            role: 'Исследователь Cyber Lab',
-            grade: 'Уровень 1–3',
-            progress: DEMO_PROGRESS,
-          });
-        } catch (createError) {
-          throw mapFirebaseAuthError(createError);
-        }
-      }
-      throw mapFirebaseAuthError(error);
-    }
-  }
-
-  const users = readJson(USERS_KEY, []);
-  let demoUser = users.find((u) => u.email === demoEmail);
-
-  if (!demoUser) {
-    demoUser = {
-      id: 'USR-DEMO-01',
-      fullName: 'Демо-профиль #01',
-      email: demoEmail,
-      password: demoPassword,
-      role: 'Исследователь Cyber Lab',
-      grade: 'Уровень 1–3',
-      createdAt: new Date().toISOString(),
-      progress: { ...DEMO_PROGRESS },
-    };
-    writeJson(USERS_KEY, [demoUser, ...users]);
-  }
-
-  writeJson(SESSION_KEY, demoUser.id);
-  return sanitizeUser(demoUser);
 }
 
 export async function logout() {
