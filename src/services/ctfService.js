@@ -12,7 +12,6 @@ export async function sha256Hex(text) {
 }
 
 export function getGuestSolvedCtfIds() {
-  if (USE_REMOTE_DB) return [];
   try {
     const raw = localStorage.getItem(GUEST_CTF_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
@@ -23,7 +22,6 @@ export function getGuestSolvedCtfIds() {
 }
 
 export function saveGuestSolvedCtfIds(ids) {
-  if (USE_REMOTE_DB) return;
   try {
     const unique = Array.from(new Set(ids));
     localStorage.setItem(GUEST_CTF_KEY, JSON.stringify(unique));

@@ -3,7 +3,7 @@
  * false — автономный режим (localStorage + src/data/*.js)
  * true  — облачная БД (Firebase Firestore / Supabase через переменные .env)
  */
-export const USE_REMOTE_DB = false;
+export const USE_REMOTE_DB = Boolean(import.meta.env.VITE_FIREBASE_API_KEY);
 
 export const REMOTE_DB_CONFIG = {
   firebase: {

@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {uid} (matches request.auth.uid)
+    // Fields:
+    //   - id: string (required, matches request.auth.uid)
+    //   - fullName: string (required, 2..100 chars)
+    //   - email: string (required, valid email)
+    //   - role: string (required, 2..60 chars)
+    //   - grade: string (required, 2..40 chars)
+    //   - createdAt: string (required)
+    //   - progress: map (required: passwordsChecked, strongPasswordsFound,
+    //     cryptoUsed, studiedHygieneIds, ctfSolvedIds, checklist, bookmarks, notes)
+    //
+    // Collection: quiz_scores
+    // Document ID: {uid} (matches request.auth.uid)
+    // Fields:
+    //   - uid: string (required, immutable, matches request.auth.uid)
+    //   - score: int (required, 0..10)
+    //   - total: int (required, 1..10)
+    //   - percentage: int (required, 0..100)
+    //   - savedAt: string (required)
+    //
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$');
+    }
+
+    function hasOnlyAllowedFields(allowed) {
+      return request.resource.data.keys().hasOnly(allowed);
+    }
+
+    function isValidUserProfile(data, uid) {
+      return hasOnlyAllowedFields([
+          'id', 'fullName', 'email', 'role', 'grade', 'createdAt', 'progress'
+        ])
+        && data.id is string && data.id == uid
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+        && isValidEmail(data.email)
+        && data.role is string && data.role.size() >= 2 && data.role.size() <= 60
+        && data.grade is string && data.grade.size() >= 2 && data.grade.size() <= 40
+        && data.createdAt is string && data.createdAt.size() >= 10 && data.createdAt.size() <= 40
+        && data.progress is map;
+    }
+
+    function isValidQuizScore(data, uid) {
+      return hasOnlyAllowedFields(['uid', 'score', 'total', 'percentage', 'savedAt'])
+        && data.uid is string && data.uid == uid
+        && data.score is int && data.score >= 0 && data.score <= 10
+        && data.total is int && data.total >= 1 && data.total <= 10 && data.score <= data.total
+        && data.percentage is int && data.percentage >= 0 && data.percentage <= 100
+        && data.savedAt is string && data.savedAt.size() >= 10 && data.savedAt.size() <= 40;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && isValidUserProfile(request.resource.data, uid);
+      allow update: if isOwner(uid)
+        && request.resource.data.id == resource.data.id
+        && isValidUserProfile(request.resource.data, uid);
+      allow delete: if isOwner(uid);
+    }
+
+    match /quiz_scores/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && isValidQuizScore(request.resource.data, uid);
+      allow update: if isOwner(uid)
+        && request.resource.data.uid == resource.data.uid
+        && isValidQuizScore(request.resource.data, uid);
+      allow delete: if isOwner(uid);
+    }
+
+    // Запрет доступа ко всем остальным путям по умолчанию
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

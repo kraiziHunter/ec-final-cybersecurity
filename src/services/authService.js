@@ -1,4 +1,13 @@
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile as firebaseUpdateProfile,
+} from 'firebase/auth';
+import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { USE_REMOTE_DB } from './config';
+import { auth, db } from './firebase';
 import { getBestScore } from './quizService';
 
 const USERS_KEY = 'ec_cyber_users_v1';
@@ -18,6 +27,29 @@ const DEFAULT_PROGRESS = {
   },
   bookmarks: [],
   notes: '1. Повторить модель OSI и анализ трафика в Wireshark.\n2. Пройти все 6 кейсов фишинг-квиза в Cyber Lab.',
+};
+
+const DEMO_PROGRESS = {
+  ...DEFAULT_PROGRESS,
+  passwordsChecked: 3,
+  strongPasswordsFound: 1,
+  cryptoUsed: true,
+  studiedHygieneIds: ['hyg-1', 'hyg-2'],
+  ctfSolvedIds: ['ctf-decode-1'],
+  checklist: {
+    mod_linux: true,
+    mod_network: true,
+    mod_appsec: false,
+    mod_crypto: false,
+  },
+  bookmarks: [
+    {
+      id: 'SEC-202',
+      type: 'Модуль',
+      title: 'Безопасность веб-приложений (AppSec)',
+      url: '/curriculum',
+    },
+  ],
 };
 
 function readJson(key, fallback) {
@@ -44,9 +76,79 @@ function sanitizeUser(user) {
   return copy;
 }
 
+function normalizeProgress(progress) {
+  return {
+    ...DEFAULT_PROGRESS,
+    ...(progress || {}),
+    checklist: {
+      ...DEFAULT_PROGRESS.checklist,
+      ...(progress?.checklist || {}),
+    },
+  };
+}
+
+function mapFirebaseAuthError(error) {
+  const code = error?.code || '';
+  if (
+    code === 'auth/invalid-credential' ||
+    code === 'auth/wrong-password' ||
+    code === 'auth/user-not-found'
+  ) {
+    return new Error('Неверный email или пароль.');
+  }
+  if (code === 'auth/email-already-in-use') {
+    return new Error('Пользователь с таким email уже зарегистрирован.');
+  }
+  if (code === 'auth/weak-password') {
+    return new Error('Пароль должен содержать минимум 6 символов.');
+  }
+  if (code === 'auth/invalid-email') {
+    return new Error('Некорректный формат email.');
+  }
+  if (code === 'auth/too-many-requests') {
+    return new Error('Слишком много попыток. Попробуйте позже.');
+  }
+  if (code === 'auth/operation-not-allowed') {
+    return new Error('Вход по Email/Password не включён в Firebase Console.');
+  }
+  return new Error(error?.message || 'Ошибка авторизации Firebase.');
+}
+
+async function ensureFirestoreUserDoc(fbUser, overrides = {}) {
+  const userRef = doc(db, 'users', fbUser.uid);
+  const snap = await getDoc(userRef);
+
+  if (snap.exists()) {
+    const data = snap.data();
+    return sanitizeUser({
+      id: fbUser.uid,
+      ...data,
+      progress: normalizeProgress(data.progress),
+    });
+  }
+
+  const profile = {
+    id: fbUser.uid,
+    fullName: overrides.fullName || fbUser.displayName || 'Участник Cyber Lab',
+    email: (fbUser.email || overrides.email || '').toLowerCase(),
+    role: overrides.role || 'Участник',
+    grade: overrides.grade || 'Уровень 1–3',
+    createdAt: new Date().toISOString(),
+    progress: normalizeProgress(overrides.progress),
+  };
+
+  await setDoc(userRef, profile);
+  return sanitizeUser(profile);
+}
+
 export async function login(email, password) {
-  if (USE_REMOTE_DB) {
-    throw new Error('Remote DB auth is not configured yet.');
+  if (USE_REMOTE_DB && auth && db) {
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+      return await ensureFirestoreUserDoc(cred.user);
+    } catch (error) {
+      throw mapFirebaseAuthError(error);
+    }
   }
 
   const users = readJson(USERS_KEY, []);
@@ -63,8 +165,20 @@ export async function login(email, password) {
 }
 
 export async function register({ fullName, email, password, role, grade }) {
-  if (USE_REMOTE_DB) {
-    throw new Error('Remote DB auth is not configured yet.');
+  if (USE_REMOTE_DB && auth && db) {
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+      await firebaseUpdateProfile(cred.user, { displayName: fullName.trim() });
+      return await ensureFirestoreUserDoc(cred.user, {
+        fullName: fullName.trim(),
+        email: email.trim().toLowerCase(),
+        role: role || 'Участник',
+        grade: grade || 'Уровень 1–3',
+        progress: DEFAULT_PROGRESS,
+      });
+    } catch (error) {
+      throw mapFirebaseAuthError(error);
+    }
   }
 
   const users = readJson(USERS_KEY, []);
@@ -91,6 +205,41 @@ export async function register({ fullName, email, password, role, grade }) {
 
 export async function demoLogin() {
   const demoEmail = 'demo@cyberlab.org';
+  const demoPassword = 'DemoPassword123!';
+
+  if (USE_REMOTE_DB && auth && db) {
+    try {
+      const cred = await signInWithEmailAndPassword(auth, demoEmail, demoPassword);
+      return await ensureFirestoreUserDoc(cred.user, {
+        fullName: 'Демо-профиль #01',
+        email: demoEmail,
+        role: 'Исследователь Cyber Lab',
+        grade: 'Уровень 1–3',
+        progress: DEMO_PROGRESS,
+      });
+    } catch (error) {
+      if (
+        error?.code === 'auth/user-not-found' ||
+        error?.code === 'auth/invalid-credential'
+      ) {
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, demoEmail, demoPassword);
+          await firebaseUpdateProfile(cred.user, { displayName: 'Демо-профиль #01' });
+          return await ensureFirestoreUserDoc(cred.user, {
+            fullName: 'Демо-профиль #01',
+            email: demoEmail,
+            role: 'Исследователь Cyber Lab',
+            grade: 'Уровень 1–3',
+            progress: DEMO_PROGRESS,
+          });
+        } catch (createError) {
+          throw mapFirebaseAuthError(createError);
+        }
+      }
+      throw mapFirebaseAuthError(error);
+    }
+  }
+
   const users = readJson(USERS_KEY, []);
   let demoUser = users.find((u) => u.email === demoEmail);
 
@@ -99,32 +248,11 @@ export async function demoLogin() {
       id: 'USR-DEMO-01',
       fullName: 'Демо-профиль #01',
       email: demoEmail,
-      password: 'DemoPassword123!',
+      password: demoPassword,
       role: 'Исследователь Cyber Lab',
       grade: 'Уровень 1–3',
       createdAt: new Date().toISOString(),
-      progress: {
-        ...DEFAULT_PROGRESS,
-        passwordsChecked: 3,
-        strongPasswordsFound: 1,
-        cryptoUsed: true,
-        studiedHygieneIds: ['hyg-1', 'hyg-2'],
-        ctfSolvedIds: ['ctf-decode-1'],
-        checklist: {
-          mod_linux: true,
-          mod_network: true,
-          mod_appsec: false,
-          mod_crypto: false,
-        },
-        bookmarks: [
-          {
-            id: 'SEC-202',
-            type: 'Модуль',
-            title: 'Безопасность веб-приложений (AppSec)',
-            url: '/curriculum',
-          },
-        ],
-      },
+      progress: { ...DEMO_PROGRESS },
     };
     writeJson(USERS_KEY, [demoUser, ...users]);
   }
@@ -134,6 +262,15 @@ export async function demoLogin() {
 }
 
 export async function logout() {
+  if (USE_REMOTE_DB && auth) {
+    try {
+      await signOut(auth);
+    } catch {
+      // Ignore
+    }
+    return;
+  }
+
   try {
     localStorage.removeItem(SESSION_KEY);
   } catch {
@@ -142,6 +279,9 @@ export async function logout() {
 }
 
 export function getCurrentUser() {
+  if (USE_REMOTE_DB) {
+    return null;
+  }
   const sessionId = readJson(SESSION_KEY, null);
   if (!sessionId) return null;
   const users = readJson(USERS_KEY, []);
@@ -149,7 +289,35 @@ export function getCurrentUser() {
   return sanitizeUser(found);
 }
 
+export function subscribeToAuth(callback) {
+  if (USE_REMOTE_DB && auth && db) {
+    return onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser) {
+        callback(null);
+        return;
+      }
+      try {
+        const profile = await ensureFirestoreUserDoc(fbUser);
+        callback(profile);
+      } catch {
+        callback(null);
+      }
+    });
+  }
+
+  callback(getCurrentUser());
+  return () => {};
+}
+
 export async function getUserDashboardData() {
+  if (USE_REMOTE_DB && auth && db) {
+    const fbUser = auth.currentUser;
+    if (!fbUser) return null;
+    const user = await ensureFirestoreUserDoc(fbUser);
+    const bestQuiz = await getBestScore();
+    return { user, bestQuiz };
+  }
+
   const user = getCurrentUser();
   if (!user) return null;
 
@@ -161,6 +329,25 @@ export async function getUserDashboardData() {
 }
 
 export async function updateUserProgress(patch) {
+  if (USE_REMOTE_DB && auth && db) {
+    const fbUser = auth.currentUser;
+    if (!fbUser) return null;
+
+    const current = await ensureFirestoreUserDoc(fbUser);
+    const nextProgress = normalizeProgress({
+      ...current.progress,
+      ...patch,
+    });
+
+    const userRef = doc(db, 'users', fbUser.uid);
+    await updateDoc(userRef, { progress: nextProgress });
+
+    return sanitizeUser({
+      ...current,
+      progress: nextProgress,
+    });
+  }
+
   const sessionId = readJson(SESSION_KEY, null);
   if (!sessionId) return null;
 
@@ -183,6 +370,26 @@ export async function updateUserProgress(patch) {
 }
 
 export async function updateProfile(patch) {
+  if (USE_REMOTE_DB && auth && db) {
+    const fbUser = auth.currentUser;
+    if (!fbUser) return null;
+
+    const current = await ensureFirestoreUserDoc(fbUser);
+    const nextFullName = patch.fullName ?? current.fullName;
+
+    if (patch.fullName) {
+      await firebaseUpdateProfile(fbUser, { displayName: nextFullName });
+    }
+
+    const userRef = doc(db, 'users', fbUser.uid);
+    await updateDoc(userRef, { fullName: nextFullName });
+
+    return sanitizeUser({
+      ...current,
+      fullName: nextFullName,
+    });
+  }
+
   const sessionId = readJson(SESSION_KEY, null);
   if (!sessionId) return null;
 

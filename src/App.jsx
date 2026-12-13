@@ -14,7 +14,7 @@ import NewsDetailPage from './pages/NewsDetailPage';
 import NewsPage from './pages/NewsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProjectsPage from './pages/ProjectsPage';
-import { getCurrentUser, updateUserProgress } from './services/authService';
+import { getCurrentUser, subscribeToAuth, updateUserProgress } from './services/authService';
 import { getGuestSolvedCtfIds, saveGuestSolvedCtfIds } from './services/ctfService';
 
 function ScrollToTop() {
@@ -35,6 +35,13 @@ function ScrollToTop() {
 export default function App() {
   const [user, setUser] = useState(() => getCurrentUser());
   const [guestCtfSolvedIds, setGuestCtfSolvedIds] = useState(() => getGuestSolvedCtfIds());
+
+  useEffect(() => {
+    const unsubscribe = subscribeToAuth((nextUser) => {
+      setUser(nextUser);
+    });
+    return () => unsubscribe();
+  }, []);
 
   const bookmarks = user?.progress?.bookmarks || [];
   const studiedIds = user?.progress?.studiedHygieneIds || [];
