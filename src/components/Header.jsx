@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { FastForward, Flame, LogIn, Menu, Moon, ShieldCheck, Snowflake, Sun, UserCheck, X } from 'lucide-react';
-import { isLightTheme, useTheme } from '../context/ThemeContext';
+import { FastForward, Flame, LogIn, Menu, ShieldCheck, Snowflake, UserCheck, X } from 'lucide-react';
 import { isAdminUser } from '../services/config';
 import { getWeekCalendar, simulateNextDay } from '../services/progressService';
 
@@ -19,7 +18,6 @@ const NAV_LINKS = [
 export default function Header({ progress, user }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [streakOpen, setStreakOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const isAdmin = isAdminUser(user);
   const navItems = isAdmin ? [...NAV_LINKS, { to: '/admin', label: 'Админ' }] : NAV_LINKS;
 
@@ -29,10 +27,6 @@ export default function Header({ progress, user }) {
   const completedToday = Boolean(progress?.completedToday);
   const freezeAvailable = progress?.freezeAvailable ?? 1;
   const weekDays = getWeekCalendar(progress || {});
-
-  const isLight = isLightTheme(theme);
-  const themeAriaLabel =
-    isLight ? 'Переключить на тёмную тему' : 'Переключить на светлую тему';
 
   return (
     <header
@@ -90,16 +84,6 @@ export default function Header({ progress, user }) {
             <span>
               {streakDays} дн. · {xp} XP
             </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={themeAriaLabel}
-            title={themeAriaLabel}
-            className="btn-secondary flex h-9 w-9 items-center justify-center rounded-md cursor-pointer"
-          >
-            {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
 
           {user ? (
@@ -238,16 +222,6 @@ export default function Header({ progress, user }) {
           </nav>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-color)] pt-3">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={themeAriaLabel}
-              className="btn-secondary inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium cursor-pointer"
-            >
-              {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-              <span>{isLight ? 'Тёмная тема' : 'Светлая тема'}</span>
-            </button>
-
             <div className="cyber-soft flex-1 rounded-md px-3 py-2 text-center font-mono text-xs font-semibold text-[var(--text-primary)]">
               🔥 {streakDays} дн. · {xp} XP
             </div>

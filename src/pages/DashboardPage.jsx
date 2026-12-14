@@ -15,7 +15,6 @@ import {
   Trophy,
   User,
 } from 'lucide-react';
-import { THEME_OPTIONS, useTheme } from '../context/ThemeContext';
 import { CTF_CHALLENGES, CTF_TOTAL_POINTS } from '../data/ctfChallenges';
 import {
   getUserDashboardData,
@@ -41,7 +40,6 @@ const DASHBOARD_TABS = [
 
 export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) {
   const navigate = useNavigate();
-  const { theme, setTheme } = useTheme();
   const [activeTab, setActiveTab] = useState('overview');
   const [bestQuiz, setBestQuiz] = useState(null);
   const [notes, setNotes] = useState(user?.progress?.notes || '');
@@ -429,156 +427,43 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
           )}
 
           {activeTab === 'settings' && (
-            <div className="space-y-6">
-              <div className="cyber-card space-y-4 p-6">
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-color)] pb-3">
-                  <h2 className="font-display text-base font-bold text-[var(--text-primary)]">
-                    Тема оформления
-                  </h2>
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                    Автосохранение
-                  </span>
+            <div className="cyber-card space-y-6 rounded-xl p-6">
+              <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                Настройки аккаунта
+              </h2>
+
+              <form onSubmit={handleSaveProfile} className="max-w-md space-y-4">
+                <div>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                    Никнейм / Имя профиля
+                  </label>
+                  <input
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="cyber-input mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm"
+                  />
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {THEME_OPTIONS.map((opt) => {
-                    const active = theme === opt.id;
-                    const p = opt.preview;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setTheme(opt.id)}
-                        style={
-                          active
-                            ? {
-                                borderColor: 'var(--accent-bg)',
-                                boxShadow: '0 0 0 1px var(--accent-bg)',
-                              }
-                            : undefined
-                        }
-                        className="cyber-card-interactive flex flex-col gap-3 p-3 text-left cursor-pointer"
-                      >
-                        {/* Мини-превью интерфейса (UI-скелетон) */}
-                        <div
-                          className="w-full overflow-hidden rounded-[3px] border"
-                          style={{
-                            backgroundColor: p.base,
-                            borderColor: p.border,
-                          }}
-                        >
-                          <div
-                            className="flex items-center justify-between border-b px-2 py-1"
-                            style={{
-                              backgroundColor: p.surface,
-                              borderColor: p.border,
-                            }}
-                          >
-                            <div className="flex items-center gap-1">
-                              <span
-                                className="h-1.5 w-1.5 rounded-full"
-                                style={{ backgroundColor: p.muted }}
-                              />
-                              <span
-                                className="h-1.5 w-1.5 rounded-full"
-                                style={{ backgroundColor: p.muted, opacity: 0.6 }}
-                              />
-                            </div>
-                            <span
-                              className="h-1.5 w-6 rounded-[1px]"
-                              style={{ backgroundColor: p.muted, opacity: 0.5 }}
-                            />
-                          </div>
-                          <div
-                            className="space-y-1.5 p-2"
-                            style={{ backgroundColor: p.elevated }}
-                          >
-                            <div
-                              className="h-1.5 w-3/4 rounded-[1px]"
-                              style={{ backgroundColor: p.text, opacity: 0.85 }}
-                            />
-                            <div
-                              className="h-1.5 w-1/2 rounded-[1px]"
-                              style={{ backgroundColor: p.muted, opacity: 0.7 }}
-                            />
-                            <div className="pt-0.5">
-                              <span
-                                className="inline-block h-2.5 w-9 rounded-[2px]"
-                                style={{ backgroundColor: p.accent }}
-                              />
-                            </div>
-                          </div>
-                        </div>
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="submit"
+                    className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
+                  >
+                    <CheckCircle2 className="h-4 w-4" />
+                    <span>{profileSaved ? 'Изменения сохранены' : 'Сохранить профиль'}</span>
+                  </button>
 
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-primary)]">
-                              <span className="truncate">{opt.label}</span>
-                              <span className="shrink-0 font-mono text-[10px] font-normal text-[var(--text-muted)]">
-                                · {opt.subtitle}
-                              </span>
-                            </div>
-                            <div className="mt-0.5 truncate text-[11px] text-[var(--text-secondary)]">
-                              {opt.desc}
-                            </div>
-                          </div>
-
-                          {active && (
-                            <span
-                              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px]"
-                              style={{
-                                backgroundColor: 'var(--accent-bg)',
-                                color: 'var(--accent-text)',
-                              }}
-                            >
-                              <CheckCircle2 className="h-3.5 w-3.5" />
-                            </span>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Выйти из аккаунта</span>
+                  </button>
                 </div>
-              </div>
-
-              <div className="cyber-card space-y-6 rounded-xl p-6">
-                <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                  Настройки аккаунта
-                </h2>
-
-                <form onSubmit={handleSaveProfile} className="max-w-md space-y-4">
-                  <div>
-                    <label className="block text-xs font-medium text-[var(--text-secondary)]">
-                      Никнейм / Имя профиля
-                    </label>
-                    <input
-                      type="text"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="cyber-input mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm"
-                    />
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <button
-                      type="submit"
-                      className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
-                    >
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span>{profileSaved ? 'Изменения сохранены' : 'Сохранить профиль'}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      <span>Выйти из аккаунта</span>
-                    </button>
-                  </div>
-                </form>
-              </div>
+              </form>
             </div>
           )}
         </div>
