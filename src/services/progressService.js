@@ -200,6 +200,13 @@ export function updateAnonymousProgress(patch) {
   return nextState;
 }
 
+export function resetAnonymousProgress() {
+  const fresh = { ...DEFAULT_STATE, today: getLogicalDate(0) };
+  writeRawState(fresh);
+  notifyAll(fresh);
+  return fresh;
+}
+
 export function getWeekCalendar(state) {
   const today = state.today || getLogicalDate(state.simulatedDayOffset || 0);
   const [y, m, d] = today.split('-').map(Number);
