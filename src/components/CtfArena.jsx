@@ -151,7 +151,7 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
               <span>{rank}</span>
             </span>
             <span className="font-bold text-[var(--text-primary)]">
-              {earnedPoints} / {CTF_TOTAL_POINTS} pts
+              {earnedPoints} / {totalPoints} pts
             </span>
           </div>
 
