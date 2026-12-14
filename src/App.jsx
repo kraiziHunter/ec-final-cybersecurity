@@ -268,6 +268,7 @@ export default function App() {
                 path="/admin"
                 element={
                   <AdminPage
+                    user={user}
                     progress={progress}
                     onSolveAllCtf={handleSolveAllCtf}
                     onResetAllCtf={handleResetAllCtf}

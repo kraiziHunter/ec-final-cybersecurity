@@ -4,6 +4,7 @@ import {
   BookmarkPlus,
   CheckCircle2,
   Flag,
+  Lock,
   Plus,
   RotateCcw,
   Shield,
@@ -11,6 +12,7 @@ import {
   Trash2,
   Wand2,
 } from 'lucide-react';
+import { isAdminUser } from '../services/config';
 import { CTF_ARENA_CATEGORIES } from '../data/ctfChallenges';
 import { LEARNING_MODULES } from '../data/learningModules';
 import {
@@ -60,7 +62,7 @@ const EMPTY_DAILY_FORM = {
   xp: 25,
 };
 
-export default function AdminPage({ progress, onSolveAllCtf, onResetAllCtf }) {
+export default function AdminPage({ user, progress, onSolveAllCtf, onResetAllCtf }) {
   const [tab, setTab] = useState('ctf');
   const [snapshot, setSnapshot] = useState(() => getAdminTasksSnapshot());
   const [ctfForm, setCtfForm] = useState(EMPTY_CTF_FORM);
@@ -72,6 +74,46 @@ export default function AdminPage({ progress, onSolveAllCtf, onResetAllCtf }) {
     const unsub = subscribeToAdminTasks((next) => setSnapshot(next));
     return () => unsub();
   }, []);
+
+  if (!isAdminUser(user)) {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
+        <div className="cyber-card space-y-4 rounded-2xl p-6 text-center sm:p-8">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-red-500/40 bg-red-500/10 text-red-500">
+            <Lock className="h-6 w-6" />
+          </div>
+          <div className="font-mono text-xs font-semibold text-red-500">
+            [ 403 // ACCESS DENIED ]
+          </div>
+          <h1 className="font-display text-xl font-extrabold text-[var(--text-primary)]">
+            Доступ только для администратора
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            {user
+              ? 'Ваш текущий аккаунт не обладает правами администратора для управления заданиями.'
+              : 'Чтобы открыть панель управления заданиями, войдите в аккаунт владельца проекта.'}
+          </p>
+          <div className="pt-2">
+            {user ? (
+              <Link
+                to="/"
+                className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
+              >
+                На главную
+              </Link>
+            ) : (
+              <Link
+                to="/auth"
+                className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
+              >
+                Войти как администратор
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const showStatus = (ok, text) => {
     setStatusMsg({ ok, text });

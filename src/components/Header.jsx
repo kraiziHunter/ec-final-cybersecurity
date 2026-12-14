@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FastForward, Flame, LogIn, Menu, Moon, ShieldCheck, Snowflake, Sun, UserCheck, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { isAdminUser } from '../services/config';
 import { getWeekCalendar, simulateNextDay } from '../services/progressService';
 
 const NAV_LINKS = [
@@ -13,13 +14,14 @@ const NAV_LINKS = [
   { to: '/career', label: 'Карьера' },
   { to: '/projects', label: 'Проекты и CTF' },
   { to: '/news', label: 'Новости' },
-  { to: '/admin', label: 'Админ' },
 ];
 
 export default function Header({ progress, user }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [streakOpen, setStreakOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const isAdmin = isAdminUser(user);
+  const navItems = isAdmin ? [...NAV_LINKS, { to: '/admin', label: 'Админ' }] : NAV_LINKS;
 
   const streakDays = progress?.streakDays || 0;
   const bestStreak = progress?.bestStreak || 0;
@@ -57,7 +59,7 @@ export default function Header({ progress, user }) {
 
         {/* Десктопная навигация */}
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Основная навигация">
-          {NAV_LINKS.map((item) => (
+          {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -216,7 +218,7 @@ export default function Header({ progress, user }) {
       {menuOpen && (
         <div className="theme-transition border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 xl:hidden">
           <nav className="grid gap-1 sm:grid-cols-2" aria-label="Мобильное меню">
-            {NAV_LINKS.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}

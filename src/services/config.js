@@ -5,6 +5,13 @@
  */
 export const USE_REMOTE_DB = Boolean(import.meta.env.VITE_FIREBASE_API_KEY);
 
+export const ADMIN_EMAIL = (import.meta.env.VITE_ADMIN_EMAIL || '').trim().toLowerCase();
+
+export function isAdminUser(user) {
+  if (!ADMIN_EMAIL || !user?.email) return false;
+  return user.email.trim().toLowerCase() === ADMIN_EMAIL;
+}
+
 export const REMOTE_DB_CONFIG = {
   firebase: {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
