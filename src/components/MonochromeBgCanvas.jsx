@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useTheme } from '../context/ThemeContext';
+import { isLightTheme, useTheme } from '../context/ThemeContext';
 
 export default function MonochromeBgCanvas() {
   const canvasRef = useRef(null);
@@ -82,7 +82,7 @@ export default function MonochromeBgCanvas() {
       tick += dt;
       ctx.clearRect(0, 0, width, height);
 
-      const isDark = themeRef.current === 'dark';
+      const isDark = !isLightTheme(themeRef.current);
       const rgb = isDark ? '250, 250, 250' : '9, 9, 11';
       const maxDist = width < 640 ? 130 : 175;
       const maxDistSq = maxDist * maxDist;

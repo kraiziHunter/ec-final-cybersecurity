@@ -47,6 +47,86 @@
   --grid-dot: rgba(250, 250, 250, 0.07);
 }
 
+[data-theme="emerald"] {
+  color-scheme: dark;
+  --bg-primary: #0A0E0D;
+  --bg-secondary: #101715;
+  --bg-elevated: #141E1B;
+  --bg-header: rgba(10, 14, 13, 0.98);
+  --border-color: #21322C;
+  --border-hover: #10B981;
+  --text-primary: #ECFDF5;
+  --text-secondary: #A7F3D0;
+  --text-muted: #6EE7B7;
+  --accent-bg: #10B981;
+  --accent-bg-hover: #059669;
+  --accent-text: #052E16;
+  --mono-weak: #71717A;
+  --mono-mid: #34D399;
+  --mono-strong: #10B981;
+  --grid-dot: rgba(16, 185, 129, 0.12);
+}
+
+[data-theme="cobalt"] {
+  color-scheme: dark;
+  --bg-primary: #090D16;
+  --bg-secondary: #111827;
+  --bg-elevated: #172033;
+  --bg-header: rgba(9, 13, 22, 0.98);
+  --border-color: #24324D;
+  --border-hover: #3B82F6;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --accent-bg: #3B82F6;
+  --accent-bg-hover: #2563EB;
+  --accent-text: #FFFFFF;
+  --mono-weak: #64748B;
+  --mono-mid: #60A5FA;
+  --mono-strong: #3B82F6;
+  --grid-dot: rgba(59, 130, 246, 0.12);
+}
+
+[data-theme="amber"] {
+  color-scheme: dark;
+  --bg-primary: #0C0A08;
+  --bg-secondary: #17130F;
+  --bg-elevated: #1F1913;
+  --bg-header: rgba(12, 10, 8, 0.98);
+  --border-color: #33281D;
+  --border-hover: #F59E0B;
+  --text-primary: #FEF3C7;
+  --text-secondary: #D6B98C;
+  --text-muted: #9A7E56;
+  --accent-bg: #F59E0B;
+  --accent-bg-hover: #D97706;
+  --accent-text: #1C1305;
+  --mono-weak: #78716C;
+  --mono-mid: #FBBF24;
+  --mono-strong: #F59E0B;
+  --grid-dot: rgba(245, 158, 11, 0.12);
+}
+
+[data-theme="sand"] {
+  color-scheme: light;
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #F2EFE9;
+  --bg-elevated: #FFFFFF;
+  --bg-header: rgba(250, 248, 245, 0.98);
+  --border-color: #E2DDD3;
+  --border-hover: #1E293B;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-bg: #1E293B;
+  --accent-bg-hover: #334155;
+  --accent-text: #FAF8F5;
+  --mono-weak: #64748B;
+  --mono-mid: #475569;
+  --mono-strong: #1E293B;
+  --grid-dot: rgba(30, 41, 59, 0.08);
+}
+
 @layer base {
   body {
     font-family: var(--font-sans);

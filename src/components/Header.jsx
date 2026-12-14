@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FastForward, Flame, LogIn, Menu, Moon, ShieldCheck, Snowflake, Sun, UserCheck, X } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import { isLightTheme, useTheme } from '../context/ThemeContext';
 import { isAdminUser } from '../services/config';
 import { getWeekCalendar, simulateNextDay } from '../services/progressService';
 
@@ -30,8 +30,9 @@ export default function Header({ progress, user }) {
   const freezeAvailable = progress?.freezeAvailable ?? 1;
   const weekDays = getWeekCalendar(progress || {});
 
+  const isLight = isLightTheme(theme);
   const themeAriaLabel =
-    theme === 'light' ? 'Переключить на тёмную тему' : 'Переключить на светлую тему';
+    isLight ? 'Переключить на тёмную тему' : 'Переключить на светлую тему';
 
   return (
     <header
@@ -98,7 +99,7 @@ export default function Header({ progress, user }) {
             title={themeAriaLabel}
             className="btn-secondary flex h-9 w-9 items-center justify-center rounded-md cursor-pointer"
           >
-            {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
 
           {user ? (
@@ -243,8 +244,8 @@ export default function Header({ progress, user }) {
               aria-label={themeAriaLabel}
               className="btn-secondary inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium cursor-pointer"
             >
-              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-              <span>{theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}</span>
+              {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+              <span>{isLight ? 'Тёмная тема' : 'Светлая тема'}</span>
             </button>
 
             <div className="cyber-soft flex-1 rounded-md px-3 py-2 text-center font-mono text-xs font-semibold text-[var(--text-primary)]">
