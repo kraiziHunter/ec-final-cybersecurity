@@ -1,30 +1,38 @@
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
+const THEME_STORAGE_KEY = 'ec-cyber-theme';
 const ThemeContext = createContext(null);
-const FIXED_THEME = 'paper';
 
-export function isLightTheme() {
-  return true;
+export function isLightTheme(themeId) {
+  return themeId === 'paper' || themeId === 'light';
 }
 
 export function ThemeProvider({ children }) {
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', FIXED_THEME);
+  const [theme, setTheme] = useState(() => {
     try {
-      localStorage.removeItem('ec-cyber-theme');
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'obsidian' || saved === 'dark') return 'obsidian';
+      return 'paper';
     } catch {
-      // Ignore
+      return 'paper';
     }
-  }, []);
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (isLightTheme(prev) ? 'obsidian' : 'paper'));
+  };
 
   return (
-    <ThemeContext.Provider
-      value={{
-        theme: FIXED_THEME,
-        setTheme: () => {},
-        toggleTheme: () => {},
-      }}
-    >
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
