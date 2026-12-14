@@ -16,7 +16,7 @@ export default function BrandMark({ className = 'h-7 w-7' }) {
         strokeWidth="1"
       />
       <path
-        d="M12.5 10H6.5V22H12.5M6.5 16H11.5"
+        d="M19.5 9L24 11.5V20.5L16 25L8 20.5V11.5L12.5 9"
         fill="none"
         stroke="var(--text-primary)"
         strokeWidth="2.5"
@@ -25,21 +25,14 @@ export default function BrandMark({ className = 'h-7 w-7' }) {
       />
       <line
         x1="16"
-        y1="8.5"
+        y1="6.5"
         x2="16"
-        y2="23.5"
-        stroke="var(--text-primary)"
-        strokeWidth="2"
-        strokeLinecap="square"
-      />
-      <path
-        d="M25.5 10H19.5V22H25.5"
-        fill="none"
+        y2="11"
         stroke="var(--text-primary)"
         strokeWidth="2.5"
         strokeLinecap="square"
-        strokeLinejoin="miter"
       />
+      <circle cx="16" cy="16" r="2.75" fill="var(--text-primary)" />
     </svg>
   );
 }
