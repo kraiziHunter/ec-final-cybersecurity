@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, Building2 } from 'lucide-react';
+import { ArrowRight, Briefcase, Building2, Sparkles } from 'lucide-react';
+import CareerQuiz, { getSavedCareerTrack } from '../components/CareerQuiz';
 
 const CAREER_TRACKS = [
   {
@@ -33,6 +35,8 @@ const PARTNER_SECTORS = [
 ];
 
 export default function CareerPage() {
+  const [recommendedTrack, setRecommendedTrack] = useState(() => getSavedCareerTrack());
+
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
       <div className="max-w-3xl">
@@ -44,40 +48,61 @@ export default function CareerPage() {
           Кем работают специалисты направления
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-          Четыре базовых карьерных трека и стажировки в командах безопасности.
+          Четыре базовых карьерных трека, интерактивный тест профориентации и стажировки в командах
+          безопасности.
         </p>
       </div>
 
+      <CareerQuiz onTrackRecommended={setRecommendedTrack} />
+
       <div className="grid gap-5 md:grid-cols-2">
-        {CAREER_TRACKS.map((track) => (
-          <div key={track.title} className="cyber-card space-y-3 rounded-xl p-5">
-            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-              {track.title}
-            </h2>
-            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{track.desc}</p>
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {track.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="cyber-soft rounded px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-            {track.title === 'Network Security Engineer' && (
-              <div className="pt-2">
-                <Link
-                  to="/cyber-lab?tool=network"
-                  className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold"
-                >
-                  <span>Тренажёр CIDR и Firewall в Cyber Lab</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+        {CAREER_TRACKS.map((track) => {
+          const isRecommended = recommendedTrack === track.title;
+          return (
+            <div
+              key={track.title}
+              style={isRecommended ? { borderColor: 'var(--border-hover)' } : undefined}
+              className="cyber-card space-y-3 rounded-xl p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                  {track.title}
+                </h2>
+                {isRecommended && (
+                  <span
+                    style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }}
+                    className="inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] font-bold"
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    ВАШ ТРЕК
+                  </span>
+                )}
               </div>
-            )}
-          </div>
-        ))}
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{track.desc}</p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {track.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="cyber-soft rounded px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              {track.title === 'Network Security Engineer' && (
+                <div className="pt-2">
+                  <Link
+                    to="/cyber-lab?tool=network"
+                    className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold"
+                  >
+                    <span>Тренажёр CIDR и Firewall в Cyber Lab</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <section className="cyber-card space-y-4 rounded-xl p-6">
