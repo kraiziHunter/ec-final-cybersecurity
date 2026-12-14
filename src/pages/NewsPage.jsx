@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark, Calendar, Newspaper } from 'lucide-react';
 import { getNews } from '../services/contentService';
 
-const NEWS_FILTERS = ['Все', 'События', 'Достижения', 'Анонсы'];
+const NEWS_FILTERS = ['Все', 'Разборы', 'События', 'Достижения', 'Анонсы'];
 
 export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
   const [news, setNews] = useState([]);
