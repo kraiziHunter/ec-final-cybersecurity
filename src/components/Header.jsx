@@ -202,6 +202,7 @@ export default function Header({ progress, user }) {
                 <span className="font-bold text-[var(--text-primary)]">{freezeAvailable} / 1</span>
               </div>
 
+              {isAdmin && (
               <button
                 type="button"
                 onClick={() => simulateNextDay()}
@@ -210,6 +211,7 @@ export default function Header({ progress, user }) {
                 <FastForward className="h-3.5 w-3.5" />
                 <span>Симулировать следующий день</span>
               </button>
+              )}
             </div>
           )}
         </div>
