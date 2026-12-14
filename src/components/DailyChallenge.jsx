@@ -4,7 +4,7 @@ import { getDailyChallengeForDate } from '../data/dailyChallenges';
 import { getCustomDailyChallenges, subscribeToAdminTasks } from '../services/adminTasksService';
 import { getLogicalDate, recordXpActivity } from '../services/progressService';
 
-export default function DailyChallenge({ progress, compact = false }) {
+export default function DailyChallenge({ progress }) {
   const today = progress?.today || getLogicalDate(progress?.simulatedDayOffset || 0);
   const [customList, setCustomList] = useState(() => getCustomDailyChallenges());
 
@@ -37,8 +37,9 @@ export default function DailyChallenge({ progress, compact = false }) {
 
   const isCorrect = checked && selected === challenge.correctIndex;
 
-  const card = (
-    <div className={`cyber-card ${compact ? 'p-4 space-y-3' : 'p-5 space-y-4'}`}>
+  return (
+    <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
+      <div className="cyber-card rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-3">
           <div>
             <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)]">
@@ -124,10 +125,7 @@ export default function DailyChallenge({ progress, compact = false }) {
             </div>
           </div>
         )}
-    </div>
+      </div>
+    </section>
   );
-
-  if (compact) return card;
-
-  return <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">{card}</section>;
 }
