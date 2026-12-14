@@ -370,9 +370,9 @@ export default function PasswordLab({ onPasswordChecked }) {
               className="cyber-soft flex items-center gap-2 rounded-md px-3 py-2 text-xs"
             >
               {item.ok ? (
-                <Check className="h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]" />
+                <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
               ) : (
-                <X className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+                <X className="h-3.5 w-3.5 shrink-0 text-red-500" />
               )}
               <span
                 className={

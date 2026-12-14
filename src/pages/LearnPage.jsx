@@ -88,14 +88,11 @@ export default function LearnPage({ progress }) {
                   </div>
                 </div>
                 {done ? (
-                  <span
-                    style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }}
-                    className="shrink-0 rounded px-2 py-0.5 font-mono text-[10px] font-semibold"
-                  >
+                  <span className="shrink-0 rounded border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-500">
                     Пройдено ✓
                   </span>
                 ) : (
-                  <span className="cyber-soft shrink-0 rounded px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                  <span className="shrink-0 rounded border border-red-500/40 bg-red-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-red-500">
                     +{mod.xpReward} XP
                   </span>
                 )}
@@ -116,11 +113,8 @@ export default function LearnPage({ progress }) {
                 </h2>
               </div>
               {isCompleted && (
-                <span
-                  style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }}
-                  className="inline-flex items-center gap-1.5 rounded-md px-3 py-1 font-mono text-xs font-semibold"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-500">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                   <span>Пройдено ✓</span>
                 </span>
               )}
@@ -151,7 +145,7 @@ export default function LearnPage({ progress }) {
                             className="btn-secondary shrink-0 inline-flex items-center gap-1 rounded px-2 py-1 font-mono text-[10px] cursor-pointer"
                           >
                             {copiedCmd === c.cmd ? (
-                              <Check className="h-3 w-3" />
+                              <Check className="h-3 w-3 text-emerald-500" />
                             ) : (
                               <Copy className="h-3 w-3" />
                             )}

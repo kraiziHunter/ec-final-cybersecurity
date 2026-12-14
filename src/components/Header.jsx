@@ -82,7 +82,7 @@ export default function Header({ progress }) {
               completedToday ? 'btn-primary' : 'btn-secondary'
             }`}
           >
-            <Flame className="h-3.5 w-3.5 shrink-0" />
+            <Flame className="h-3.5 w-3.5 shrink-0 text-orange-500 fill-orange-500/25" />
             <span>
               {streakDays} дн. · {xp} XP
             </span>
@@ -145,25 +145,28 @@ export default function Header({ progress }) {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
                   <span>АКТИВНОСТЬ ЗА НЕДЕЛЮ</span>
-                  <span>{completedToday ? 'Сегодня ✓' : 'Ожидает практики'}</span>
+                  <span className={completedToday ? 'font-semibold text-emerald-500' : 'font-semibold text-red-500'}>
+                    {completedToday ? 'Сегодня ✓' : 'Ожидает практики'}
+                  </span>
                 </div>
                 <div className="grid grid-cols-7 gap-1 font-mono text-[10px]">
                   {weekDays.map((day) => (
                     <div
                       key={day.date}
-                      style={
-                        day.completed
-                          ? { backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }
-                          : undefined
-                      }
                       className={`flex flex-col items-center rounded border py-1 ${
-                        day.isToday
-                          ? 'border-[var(--text-primary)] font-bold'
-                          : 'border-[var(--border-color)] text-[var(--text-secondary)]'
+                        day.completed
+                          ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-500 font-bold'
+                          : day.frozen
+                            ? 'border-sky-400/50 bg-sky-400/10 text-sky-400'
+                            : day.isToday
+                              ? 'border-red-500/60 bg-red-500/10 text-red-500 font-bold'
+                              : 'border-[var(--border-color)] text-[var(--text-secondary)]'
                       }`}
                     >
                       <span>{day.label}</span>
-                      <span>{day.completed ? '✓' : day.frozen ? '❄' : '·'}</span>
+                      <span>
+                        {day.completed ? '✓' : day.frozen ? <Snowflake className="mt-0.5 h-3 w-3 text-sky-400" /> : '·'}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -171,7 +174,7 @@ export default function Header({ progress }) {
 
               <div className="cyber-soft flex items-center justify-between rounded-lg px-2.5 py-2 font-mono text-[11px]">
                 <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                  <Snowflake className="h-3.5 w-3.5 text-[var(--text-primary)]" />
+                  <Snowflake className="h-3.5 w-3.5 text-sky-400" />
                   <span>Заморозка стрика:</span>
                 </span>
                 <span className="font-bold text-[var(--text-primary)]">{freezeAvailable} / 1</span>

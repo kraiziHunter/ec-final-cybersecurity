@@ -224,9 +224,9 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                         className="cyber-card-interactive flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm cursor-pointer"
                       >
                         {checked ? (
-                          <CheckSquare className="h-4 w-4 shrink-0 text-[var(--text-primary)]" />
+                          <CheckSquare className="h-4 w-4 shrink-0 text-emerald-500" />
                         ) : (
-                          <Square className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                          <Square className="h-4 w-4 shrink-0 text-red-500" />
                         )}
                         <span
                           className={
@@ -311,7 +311,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                         key={ch.id}
                         className="cyber-soft inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                         <span>
                           {ch.code}: {ch.title} (+{ch.points})
                         </span>

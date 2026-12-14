@@ -44,7 +44,7 @@ export default function AboutPage() {
           <div className="space-y-2.5">
             {HARD_SKILLS.map((skill) => (
               <div key={skill} className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                 <span>{skill}</span>
               </div>
             ))}

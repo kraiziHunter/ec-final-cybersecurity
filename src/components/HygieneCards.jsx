@@ -45,11 +45,13 @@ export default function HygieneCards({ studiedIds = [], onToggleStudied }) {
                 <button
                   type="button"
                   onClick={() => onToggleStudied(tip.id)}
-                  className={`mt-3 inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[11px] font-medium cursor-pointer ${
-                    studied ? 'btn-primary' : 'btn-secondary'
+                  className={`mt-3 inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px] font-medium cursor-pointer ${
+                    studied
+                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500'
+                      : 'border-red-500/40 bg-red-500/10 text-red-500'
                   }`}
                 >
-                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <CheckCircle2 className={`h-3.5 w-3.5 ${studied ? 'text-emerald-500' : 'text-red-500'}`} />
                   <span>{studied ? '[ ИЗУЧЕНО ]' : 'Отметить изученным'}</span>
                 </button>
               )}

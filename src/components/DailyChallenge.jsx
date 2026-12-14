@@ -42,8 +42,14 @@ export default function DailyChallenge({ progress }) {
           </div>
 
           <div className="flex items-center gap-2 font-mono text-xs">
-            <span className="cyber-soft inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-semibold text-[var(--text-primary)]">
-              <Flame className="h-3.5 w-3.5" />
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-semibold ${
+                alreadyDone
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500'
+                  : 'border-red-500/40 bg-red-500/10 text-red-500'
+              }`}
+            >
+              <Flame className="h-3.5 w-3.5 text-orange-500 fill-orange-500/25" />
               <span>{alreadyDone ? 'Выполнено сегодня ✓' : `+${challenge.xp} XP и стрик`}</span>
             </span>
           </div>
@@ -85,8 +91,8 @@ export default function DailyChallenge({ progress }) {
                 }`}
               >
                 <span className="font-mono">{opt}</span>
-                {(highlightDone || highlightRight) && <CheckCircle2 className="h-4 w-4 shrink-0" />}
-                {highlightWrong && <XCircle className="h-4 w-4 shrink-0" />}
+                {(highlightDone || highlightRight) && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />}
+                {highlightWrong && <XCircle className="h-4 w-4 shrink-0 text-red-500" />}
               </button>
             );
           })}
@@ -96,7 +102,11 @@ export default function DailyChallenge({ progress }) {
           <div className="cyber-soft flex items-start gap-2.5 rounded-lg px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
             <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" />
             <div>
-              <strong className="font-mono text-[var(--text-primary)]">
+              <strong
+                className={`font-mono ${
+                  alreadyDone || isCorrect ? 'text-emerald-500' : 'text-red-500'
+                }`}
+              >
                 {alreadyDone || isCorrect ? '[ ВЕРНО ] ' : '[ ПОПРОБУЙТЕ ЕЩЁ РАЗ ] '}
               </strong>
               {alreadyDone || isCorrect

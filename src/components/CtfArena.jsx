@@ -206,14 +206,14 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
                   <span className="font-semibold text-[var(--text-primary)]">
                     {ch.code} · {ch.category}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)]">
+                  <span className="inline-flex items-center gap-1 font-semibold">
                     {solved ? (
                       <>
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        <span>[ РЕШЕНО ]</span>
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                        <span className="text-emerald-500">[ РЕШЕНО ]</span>
                       </>
                     ) : (
-                      <span>+{ch.points} pts</span>
+                      <span className="text-red-500">+{ch.points} pts</span>
                     )}
                   </span>
                 </div>
@@ -224,7 +224,9 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
 
                 <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
                   <span>Сложность: {ch.difficulty}</span>
-                  <span>{solved ? `+${ch.points} pts получено` : 'Ожидает флаг'}</span>
+                  <span className={solved ? 'text-emerald-500 font-semibold' : 'text-red-500 font-semibold'}>
+                    {solved ? `+${ch.points} pts получено` : 'Ожидает флаг'}
+                  </span>
                 </div>
               </button>
             );
@@ -251,12 +253,11 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
               </div>
 
               <span
-                style={
+                className={`rounded-md border px-2.5 py-1 font-mono text-xs font-semibold ${
                   isSolved
-                    ? { backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }
-                    : undefined
-                }
-                className="rounded-md border border-[var(--border-color)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--text-primary)]"
+                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500'
+                    : 'border-red-500/40 bg-red-500/10 text-red-500'
+                }`}
               >
                 {isSolved ? `[ РЕШЕНО · +${activeChallenge.points} ]` : `+${activeChallenge.points} pts`}
               </span>
@@ -277,8 +278,8 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
                 >
                   {copiedId === activeChallenge.id ? (
                     <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Скопировано</span>
+                      <Check className="h-3.5 w-3.5 text-emerald-500" />
+                      <span className="text-emerald-500">Скопировано</span>
                     </>
                   ) : (
                     <>
@@ -371,12 +372,20 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
             </form>
 
             {feedback && (
-              <div className="rounded-lg border border-[var(--border-hover)] bg-[var(--bg-primary)] px-3.5 py-2.5 font-mono text-xs">
-                <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+              <div
+                className={`rounded-lg border bg-[var(--bg-primary)] px-3.5 py-2.5 font-mono text-xs ${
+                  feedback.valid ? 'border-emerald-500/50' : 'border-red-500/50'
+                }`}
+              >
+                <div
+                  className={`flex items-center gap-2 font-semibold ${
+                    feedback.valid ? 'text-emerald-500' : 'text-red-500'
+                  }`}
+                >
                   {feedback.valid ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
                   ) : (
-                    <XCircle className="h-4 w-4 shrink-0" />
+                    <XCircle className="h-4 w-4 shrink-0 text-red-500" />
                   )}
                   <span>{feedback.message}</span>
                 </div>
