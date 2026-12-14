@@ -13,7 +13,7 @@ export default function MonochromeBgCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     const prefersReduced =
@@ -23,16 +23,17 @@ export default function MonochromeBgCanvas() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let animId = 0;
+    let isHidden = document.hidden;
 
     const mouse = { x: -9999, y: -9999, active: false };
     const ripples = [];
 
     const handleResize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
@@ -49,41 +50,43 @@ export default function MonochromeBgCanvas() {
     };
 
     const handleMouseDown = (e) => {
-      if (prefersReduced) return;
-      ripples.push({ x: e.clientX, y: e.clientY, radius: 4, alpha: 0.45 });
+      if (prefersReduced || ripples.length > 5) return;
+      ripples.push({ x: e.clientX, y: e.clientY, radius: 4, alpha: 0.4 });
     };
 
     handleResize();
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('mousedown', handleMouseDown);
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
 
-    const nodeCount = width < 640 ? 40 : 78;
+    const nodeCount = width < 640 ? 20 : 38;
     const nodes = Array.from({ length: nodeCount }, () => {
-      const baseVx = (Math.random() - 0.5) * 1.35;
-      const baseVy = (Math.random() - 0.5) * 1.35;
+      const baseVx = (Math.random() - 0.5) * 1.2;
+      const baseVy = (Math.random() - 0.5) * 1.2;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         vx: Math.abs(baseVx) < 0.25 ? (baseVx < 0 ? -0.35 : 0.35) : baseVx,
         vy: Math.abs(baseVy) < 0.25 ? (baseVy < 0 ? -0.35 : 0.35) : baseVy,
-        radius: 1.5 + Math.random() * 1.7,
+        radius: 1.5 + Math.random() * 1.4,
       };
     });
 
     let tick = 0;
 
     const draw = () => {
+      if (isHidden) return;
       tick += 1;
       ctx.clearRect(0, 0, width, height);
 
       const isDark = themeRef.current === 'dark';
       const rgb = isDark ? '250, 250, 250' : '9, 9, 11';
       const maxDist = width < 640 ? 130 : 175;
-      const cursorRadius = 195;
+      const maxDistSq = maxDist * maxDist;
+      const cursorRadius = 185;
+      const cursorRadiusSq = cursorRadius * cursorRadius;
 
-      // Обновление узлов и активное взаимодействие с курсором
       if (!prefersReduced) {
         for (let i = 0; i < nodes.length; i += 1) {
           const n = nodes[i];
@@ -109,10 +112,10 @@ export default function MonochromeBgCanvas() {
           if (mouse.active) {
             const dx = n.x - mouse.x;
             const dy = n.y - mouse.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 1 && dist < cursorRadius) {
-              // Упругое отталкивание от курсора для живой реакции
-              const force = (1 - dist / cursorRadius) * 2.1;
+            const distSq = dx * dx + dy * dy;
+            if (distSq > 1 && distSq < cursorRadiusSq) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / cursorRadius) * 2.0;
               n.x += (dx / dist) * force;
               n.y += (dy / dist) * force;
             }
@@ -120,51 +123,85 @@ export default function MonochromeBgCanvas() {
         }
       }
 
-      // Связи между узлами + бегущие пакеты данных
-      for (let i = 0; i < nodes.length; i += 1) {
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const a = nodes[i];
-          const b = nodes[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist > maxDist) continue;
+      // Батчинг рёбер в 3 корзины прозрачности (вместо сотен отдельных stroke())
+      const lowEdges = [];
+      const midEdges = [];
+      const highEdges = [];
+      const packets = [];
 
-          const alpha = (1 - dist / maxDist) * (isDark ? 0.2 : 0.16);
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+      for (let i = 0; i < nodes.length; i += 1) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > maxDistSq) continue;
+
+          const ratio = 1 - Math.sqrt(distSq) / maxDist;
+          if (ratio > 0.66) {
+            highEdges.push(a.x, a.y, b.x, b.y);
+          } else if (ratio > 0.33) {
+            midEdges.push(a.x, a.y, b.x, b.y);
+          } else {
+            lowEdges.push(a.x, a.y, b.x, b.y);
+          }
 
           if (!prefersReduced && (i + j) % 4 === 0) {
             const t = (tick * 0.015 + i * 0.13) % 1;
-            const px = a.x + (b.x - a.x) * t;
-            const py = a.y + (b.y - a.y) * t;
-            ctx.beginPath();
-            ctx.arc(px, py, 1.6, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${rgb}, ${Math.min(alpha * 2.8, 0.65).toFixed(3)})`;
-            ctx.fill();
+            packets.push(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
           }
         }
       }
 
-      // Паутина связей прямо от курсора к ближайшим узлам
+      const drawEdgeBucket = (bucket, alpha) => {
+        if (bucket.length === 0) return;
+        ctx.beginPath();
+        for (let k = 0; k < bucket.length; k += 4) {
+          ctx.moveTo(bucket[k], bucket[k + 1]);
+          ctx.lineTo(bucket[k + 2], bucket[k + 3]);
+        }
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      };
+
+      drawEdgeBucket(lowEdges, isDark ? 0.06 : 0.05);
+      drawEdgeBucket(midEdges, isDark ? 0.13 : 0.1);
+      drawEdgeBucket(highEdges, isDark ? 0.2 : 0.16);
+
+      if (packets.length > 0) {
+        ctx.beginPath();
+        for (let k = 0; k < packets.length; k += 2) {
+          const px = packets[k];
+          const py = packets[k + 1];
+          ctx.moveTo(px + 1.5, py);
+          ctx.arc(px, py, 1.5, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = `rgba(${rgb}, ${isDark ? 0.45 : 0.38})`;
+        ctx.fill();
+      }
+
+      // Связи от курсора к ближайшим узлам (одним stroke())
       if (mouse.active) {
+        ctx.beginPath();
+        let hasCursorLines = false;
         for (let i = 0; i < nodes.length; i += 1) {
           const n = nodes[i];
-          const dist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-          if (dist < cursorRadius) {
-            const cAlpha = (1 - dist / cursorRadius) * (isDark ? 0.42 : 0.34);
-            ctx.beginPath();
+          const dx = n.x - mouse.x;
+          const dy = n.y - mouse.y;
+          if (dx * dx + dy * dy < cursorRadiusSq) {
             ctx.moveTo(mouse.x, mouse.y);
             ctx.lineTo(n.x, n.y);
-            ctx.strokeStyle = `rgba(${rgb}, ${cAlpha.toFixed(3)})`;
-            ctx.lineWidth = 1.15;
-            ctx.stroke();
+            hasCursorLines = true;
           }
         }
+        if (hasCursorLines) {
+          ctx.strokeStyle = `rgba(${rgb}, ${isDark ? 0.28 : 0.22})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
 
-        // Тонкий прицел вокруг курсора
         ctx.beginPath();
         ctx.arc(mouse.x, mouse.y, 16, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(${rgb}, ${isDark ? 0.22 : 0.18})`;
@@ -183,19 +220,39 @@ export default function MonochromeBgCanvas() {
         }
         ctx.beginPath();
         ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${rgb}, ${rip.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = `rgba(${rgb}, ${rip.alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       }
 
-      // Узлы
+      // Батчинг всех узлов в 2 вызова fill()
+      const nearNodes = [];
+      ctx.beginPath();
       for (let i = 0; i < nodes.length; i += 1) {
         const n = nodes[i];
-        const nearMouse = mouse.active && Math.hypot(mouse.x - n.x, mouse.y - n.y) < cursorRadius;
-        const nodeAlpha = nearMouse ? (isDark ? 0.65 : 0.55) : (isDark ? 0.28 : 0.22);
+        if (mouse.active) {
+          const dx = mouse.x - n.x;
+          const dy = mouse.y - n.y;
+          if (dx * dx + dy * dy < cursorRadiusSq) {
+            nearNodes.push(n);
+            continue;
+          }
+        }
+        ctx.moveTo(n.x + n.radius, n.y);
+        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+      }
+      ctx.fillStyle = `rgba(${rgb}, ${isDark ? 0.28 : 0.22})`;
+      ctx.fill();
+
+      if (nearNodes.length > 0) {
         ctx.beginPath();
-        ctx.arc(n.x, n.y, nearMouse ? n.radius + 1.2 : n.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${nodeAlpha})`;
+        for (let i = 0; i < nearNodes.length; i += 1) {
+          const n = nearNodes[i];
+          const r = n.radius + 1.1;
+          ctx.moveTo(n.x + r, n.y);
+          ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = `rgba(${rgb}, ${isDark ? 0.62 : 0.52})`;
         ctx.fill();
       }
 
@@ -204,10 +261,21 @@ export default function MonochromeBgCanvas() {
       }
     };
 
+    const handleVisibilityChange = () => {
+      isHidden = document.hidden;
+      if (isHidden) {
+        cancelAnimationFrame(animId);
+      } else if (!prefersReduced) {
+        animId = requestAnimationFrame(draw);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     draw();
 
     return () => {
       cancelAnimationFrame(animId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
@@ -219,6 +287,7 @@ export default function MonochromeBgCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
+      style={{ willChange: 'transform', transform: 'translateZ(0)' }}
       className="pointer-events-none fixed inset-0 z-0 h-full w-full"
     />
   );

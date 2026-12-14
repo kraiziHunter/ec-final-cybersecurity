@@ -12,7 +12,7 @@
   --bg-primary: #FFFFFF;
   --bg-secondary: #F4F4F5;
   --bg-elevated: #FAFAFA;
-  --bg-header: rgba(255, 255, 255, 0.94);
+  --bg-header: rgba(255, 255, 255, 0.98);
   --border-color: #E4E4E7;
   --border-hover: #18181B;
   --text-primary: #09090B;
@@ -32,7 +32,7 @@
   --bg-primary: #09090B;
   --bg-secondary: #121214;
   --bg-elevated: #18181B;
-  --bg-header: rgba(9, 9, 11, 0.94);
+  --bg-header: rgba(9, 9, 11, 0.98);
   --border-color: #27272A;
   --border-hover: #E4E4E7;
   --text-primary: #FAFAFA;

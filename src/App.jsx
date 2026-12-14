@@ -1,21 +1,22 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import MonochromeBgCanvas from './components/MonochromeBgCanvas';
-import AboutPage from './pages/AboutPage';
-import AuthPage from './pages/AuthPage';
-import CareerPage from './pages/CareerPage';
-import CurriculumPage from './pages/CurriculumPage';
-import CyberLabPage from './pages/CyberLabPage';
-import DashboardPage from './pages/DashboardPage';
 import HomePage from './pages/HomePage';
-import NewsDetailPage from './pages/NewsDetailPage';
-import NewsPage from './pages/NewsPage';
-import NotFoundPage from './pages/NotFoundPage';
-import ProjectsPage from './pages/ProjectsPage';
 import { getCurrentUser, subscribeToAuth, updateUserProgress } from './services/authService';
 import { getGuestSolvedCtfIds, saveGuestSolvedCtfIds } from './services/ctfService';
+
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const AuthPage = lazy(() => import('./pages/AuthPage'));
+const CareerPage = lazy(() => import('./pages/CareerPage'));
+const CurriculumPage = lazy(() => import('./pages/CurriculumPage'));
+const CyberLabPage = lazy(() => import('./pages/CyberLabPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const NewsDetailPage = lazy(() => import('./pages/NewsDetailPage'));
+const NewsPage = lazy(() => import('./pages/NewsPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -107,7 +108,14 @@ export default function App() {
         <Header user={user} />
 
         <main className="relative z-10 flex-1">
-          <Routes>
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-7xl px-4 py-16 text-center font-mono text-xs text-[var(--text-muted)]">
+                [ LOADING MODULE... ]
+              </div>
+            }
+          >
+            <Routes>
             <Route path="/" element={<HomePage />} />
             <Route
               path="/cyber-lab"
@@ -154,8 +162,9 @@ export default function App() {
                 />
               }
             />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
         </main>
 
         <Footer />

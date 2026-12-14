@@ -77,7 +77,7 @@ export default function HeroTerminal() {
     if (!isDone || !bodyRef.current) return;
 
     const now = performance.now();
-    if (now - lastTickRef.current < 55) return;
+    if (now - lastTickRef.current < 85) return;
     lastTickRef.current = now;
 
     const caret = getCaretInfo(e.clientX, e.clientY);

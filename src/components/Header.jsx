@@ -23,7 +23,7 @@ export default function Header({ user }) {
   return (
     <header
       style={{ backgroundColor: 'var(--bg-header)' }}
-      className="theme-transition sticky top-0 z-40 border-b border-[var(--border-color)] backdrop-blur-md"
+      className="theme-transition sticky top-0 z-40 border-b border-[var(--border-color)]"
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
