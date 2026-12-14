@@ -10,14 +10,17 @@ import {
   subscribeToProgress,
   updateAnonymousProgress,
 } from './services/progressService';
+import { getCurrentUser, subscribeToAuth, updateUserProgress } from './services/authService';
 import { getGuestSolvedCtfIds, saveGuestSolvedCtfIds } from './services/ctfService';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const AuthPage = lazy(() => import('./pages/AuthPage'));
 const CareerPage = lazy(() => import('./pages/CareerPage'));
 const CheatsheetsPage = lazy(() => import('./pages/CheatsheetsPage'));
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage'));
 const CyberLabPage = lazy(() => import('./pages/CyberLabPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const LearnPage = lazy(() => import('./pages/LearnPage'));
 const NewsDetailPage = lazy(() => import('./pages/NewsDetailPage'));
 const NewsPage = lazy(() => import('./pages/NewsPage'));
@@ -29,6 +32,8 @@ const preloadRoutes = () => {
   import('./pages/CheatsheetsPage');
   import('./pages/ProjectsPage');
   import('./pages/AdminPage');
+  import('./pages/AuthPage');
+  import('./pages/DashboardPage');
   import('./pages/CurriculumPage');
   import('./pages/CareerPage');
   import('./pages/AboutPage');
@@ -60,51 +65,80 @@ function PageTransition({ children }) {
 }
 
 export default function App() {
+  const [user, setUser] = useState(() => getCurrentUser());
   const [progress, setProgress] = useState(() => getProgressState());
-  const [ctfSolvedIds, setCtfSolvedIds] = useState(() => getGuestSolvedCtfIds());
+  const [guestCtfSolvedIds, setGuestCtfSolvedIds] = useState(() => getGuestSolvedCtfIds());
 
   useEffect(() => {
-    const unsubscribe = subscribeToProgress((nextProgress) => {
+    const unsubProgress = subscribeToProgress((nextProgress) => {
       setProgress(nextProgress);
+    });
+    const unsubAuth = subscribeToAuth((nextUser) => {
+      setUser(nextUser);
     });
     const timer = setTimeout(preloadRoutes, 500);
     return () => {
-      unsubscribe();
+      unsubProgress();
+      unsubAuth();
       clearTimeout(timer);
     };
   }, []);
 
-  const bookmarks = progress.bookmarks || [];
-  const studiedIds = progress.studiedHygieneIds || [];
+  const bookmarks = user ? user.progress?.bookmarks || [] : progress.bookmarks || [];
+  const studiedIds = user ? user.progress?.studiedHygieneIds || [] : progress.studiedHygieneIds || [];
+  const ctfSolvedIds = user ? user.progress?.ctfSolvedIds || [] : guestCtfSolvedIds;
 
-  const handleToggleBookmark = (item) => {
+  const handleToggleBookmark = async (item) => {
     const exists = bookmarks.some((b) => b.id === item.id);
     const nextBookmarks = exists
       ? bookmarks.filter((b) => b.id !== item.id)
       : [item, ...bookmarks];
-    updateAnonymousProgress({ bookmarks: nextBookmarks });
+    if (user) {
+      const updated = await updateUserProgress({ bookmarks: nextBookmarks });
+      if (updated) setUser(updated);
+    } else {
+      updateAnonymousProgress({ bookmarks: nextBookmarks });
+    }
   };
 
-  const handleToggleStudied = (tipId) => {
+  const handleToggleStudied = async (tipId) => {
     const exists = studiedIds.includes(tipId);
     const nextIds = exists ? studiedIds.filter((id) => id !== tipId) : [...studiedIds, tipId];
-    updateAnonymousProgress({ studiedHygieneIds: nextIds });
+    if (user) {
+      const updated = await updateUserProgress({ studiedHygieneIds: nextIds });
+      if (updated) setUser(updated);
+    } else {
+      updateAnonymousProgress({ studiedHygieneIds: nextIds });
+    }
     if (!exists) {
       recordXpActivity(10);
     }
   };
 
-  const handlePasswordChecked = (isStrong) => {
+  const handlePasswordChecked = async (isStrong) => {
+    if (user) {
+      const prev = user.progress || {};
+      const updated = await updateUserProgress({
+        passwordsChecked: (prev.passwordsChecked || 0) + 1,
+        strongPasswordsFound: (prev.strongPasswordsFound || 0) + (isStrong ? 1 : 0),
+      });
+      if (updated) setUser(updated);
+    }
     if (isStrong && (progress.strongPasswordsFound || 0) === 0) {
       updateAnonymousProgress({ strongPasswordsFound: 1 });
       recordXpActivity(15);
     }
   };
 
-  const handleCryptoUsed = () => {
-    if (progress.cryptoUsed) return;
-    updateAnonymousProgress({ cryptoUsed: true });
-    recordXpActivity(15);
+  const handleCryptoUsed = async () => {
+    if (user && !user.progress?.cryptoUsed) {
+      const updated = await updateUserProgress({ cryptoUsed: true });
+      if (updated) setUser(updated);
+    }
+    if (!progress.cryptoUsed) {
+      updateAnonymousProgress({ cryptoUsed: true });
+      recordXpActivity(15);
+    }
   };
 
   const handleQuizCompleted = () => {
@@ -114,25 +148,44 @@ export default function App() {
     recordXpActivity(30);
   };
 
-  const handleCtfSolved = (challengeId) => {
-    setCtfSolvedIds((prev) => {
-      if (prev.includes(challengeId)) return prev;
-      const nextIds = [...prev, challengeId];
-      saveGuestSolvedCtfIds(nextIds);
+  const handleCtfSolved = async (challengeId) => {
+    if (user) {
+      const prevIds = user.progress?.ctfSolvedIds || [];
+      if (prevIds.includes(challengeId)) return;
+      const nextIds = [...prevIds, challengeId];
+      const updated = await updateUserProgress({ ctfSolvedIds: nextIds });
+      if (updated) setUser(updated);
       recordXpActivity(35);
-      return nextIds;
-    });
+    } else {
+      setGuestCtfSolvedIds((prev) => {
+        if (prev.includes(challengeId)) return prev;
+        const nextIds = [...prev, challengeId];
+        saveGuestSolvedCtfIds(nextIds);
+        recordXpActivity(35);
+        return nextIds;
+      });
+    }
   };
 
-  const handleSolveAllCtf = (allIds) => {
-    saveGuestSolvedCtfIds(allIds);
-    setCtfSolvedIds(allIds);
+  const handleSolveAllCtf = async (allIds) => {
+    if (user) {
+      const updated = await updateUserProgress({ ctfSolvedIds: allIds });
+      if (updated) setUser(updated);
+    } else {
+      saveGuestSolvedCtfIds(allIds);
+      setGuestCtfSolvedIds(allIds);
+    }
     recordXpActivity(50);
   };
 
-  const handleResetAllCtf = () => {
-    saveGuestSolvedCtfIds([]);
-    setCtfSolvedIds([]);
+  const handleResetAllCtf = async () => {
+    if (user) {
+      const updated = await updateUserProgress({ ctfSolvedIds: [] });
+      if (updated) setUser(updated);
+    } else {
+      saveGuestSolvedCtfIds([]);
+      setGuestCtfSolvedIds([]);
+    }
   };
 
   return (
@@ -140,7 +193,7 @@ export default function App() {
       <ScrollToTop />
       <div className="theme-transition relative flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <MonochromeBgCanvas />
-        <Header progress={progress} />
+        <Header progress={progress} user={user} />
 
         <main className="relative z-10 flex-1">
           <Suspense
@@ -184,7 +237,7 @@ export default function App() {
                 path="/projects"
                 element={
                   <ProjectsPage
-                    user={null}
+                    user={user}
                     ctfSolvedIds={ctfSolvedIds}
                     onCtfSolved={handleCtfSolved}
                   />
@@ -200,6 +253,17 @@ export default function App() {
                 }
               />
               <Route path="/news/:id" element={<NewsDetailPage />} />
+              <Route path="/auth" element={<AuthPage user={user} onAuthChange={setUser} />} />
+              <Route
+                path="/dashboard"
+                element={
+                  <DashboardPage
+                    user={user}
+                    onAuthChange={setUser}
+                    onToggleBookmark={handleToggleBookmark}
+                  />
+                }
+              />
               <Route
                 path="/admin"
                 element={

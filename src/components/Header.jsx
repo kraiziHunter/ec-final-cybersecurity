@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { FastForward, Flame, Menu, Moon, ShieldCheck, Snowflake, Sun, X } from 'lucide-react';
+import { FastForward, Flame, LogIn, Menu, Moon, ShieldCheck, Snowflake, Sun, UserCheck, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { getWeekCalendar, simulateNextDay } from '../services/progressService';
 
@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { to: '/admin', label: 'Админ' },
 ];
 
-export default function Header({ progress }) {
+export default function Header({ progress, user }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [streakOpen, setStreakOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -98,6 +98,24 @@ export default function Header({ progress }) {
           >
             {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
+
+          {user ? (
+            <Link
+              to="/dashboard"
+              className="btn-primary hidden items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold sm:inline-flex whitespace-nowrap"
+            >
+              <UserCheck className="h-3.5 w-3.5" />
+              <span>{user.fullName.split(' ')[0]}</span>
+            </Link>
+          ) : (
+            <Link
+              to="/auth"
+              className="btn-primary hidden items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold sm:inline-flex whitespace-nowrap"
+            >
+              <LogIn className="h-3.5 w-3.5" />
+              <span>Кабинет</span>
+            </Link>
+          )}
 
           <button
             type="button"
@@ -216,7 +234,7 @@ export default function Header({ progress }) {
             ))}
           </nav>
 
-          <div className="mt-3 flex items-center gap-2 border-t border-[var(--border-color)] pt-3">
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-color)] pt-3">
             <button
               type="button"
               onClick={toggleTheme}
@@ -230,6 +248,15 @@ export default function Header({ progress }) {
             <div className="cyber-soft flex-1 rounded-md px-3 py-2 text-center font-mono text-xs font-semibold text-[var(--text-primary)]">
               🔥 {streakDays} дн. · {xp} XP
             </div>
+
+            <Link
+              to={user ? '/dashboard' : '/auth'}
+              onClick={() => setMenuOpen(false)}
+              className="btn-primary inline-flex w-full items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold"
+            >
+              {user ? <UserCheck className="h-3.5 w-3.5" /> : <LogIn className="h-3.5 w-3.5" />}
+              <span>{user ? `Кабинет (${user.fullName.split(' ')[0]})` : 'Войти в кабинет'}</span>
+            </Link>
           </div>
         </div>
       )}
