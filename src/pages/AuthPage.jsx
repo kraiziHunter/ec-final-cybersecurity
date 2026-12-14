@@ -79,8 +79,10 @@ export default function AuthPage({ user, onAuthChange }) {
     setLoading(true);
     try {
       const authedUser = await loginWithGoogle();
-      onAuthChange(authedUser);
-      navigate('/dashboard');
+      if (authedUser) {
+        onAuthChange(authedUser);
+        navigate('/dashboard');
+      }
     } catch (err) {
       setError(err.message || 'Ошибка входа через Google.');
     } finally {
@@ -93,8 +95,10 @@ export default function AuthPage({ user, onAuthChange }) {
     setLoading(true);
     try {
       const authedUser = await loginWithApple();
-      onAuthChange(authedUser);
-      navigate('/dashboard');
+      if (authedUser) {
+        onAuthChange(authedUser);
+        navigate('/dashboard');
+      }
     } catch (err) {
       setError(err.message || 'Ошибка входа через Apple ID.');
     } finally {

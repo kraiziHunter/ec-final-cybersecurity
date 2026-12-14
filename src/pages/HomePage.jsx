@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Cpu, Flag, Lock, ShieldCheck, Terminal } from 'lucide-react';
+import { ArrowRight, Calendar, Terminal } from 'lucide-react';
 import DailyChallenge from '../components/DailyChallenge';
 import HeroTerminal from '../components/HeroTerminal';
 import LiveCveFeed from '../components/LiveCveFeed';
@@ -17,35 +17,35 @@ export default function HomePage({ progress }) {
 
   return (
     <div className="cyber-grid-bg">
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-12">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-6">
-            <span className="cyber-soft inline-flex items-center gap-2 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Cyber Security Hub &amp; Lab
-            </span>
+            <div className="inline-flex items-center gap-2 border-b border-[var(--border-color)] pb-1.5 font-mono text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span>CYBERSEC HUB &amp; DEFENSE LAB</span>
+            </div>
 
-            <h1 className="font-display text-3xl font-extrabold leading-tight text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
+            <h1 className="font-display text-3xl font-extrabold leading-[1.12] text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
               Кибербезопасность: защита сетей, кода и инфраструктуры
             </h1>
 
-            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Портал направления «Кибербезопасность» и открытая учебная лаборатория{' '}
-              <span className="font-semibold text-[var(--text-primary)]">Cyber Lab</span>. Учим
-              искать уязвимости, защищать серверы Linux и реагировать на инциденты.
+            <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              Учебный портал направления «Кибербезопасность» и браузерная лаборатория{' '}
+              <span className="font-semibold text-[var(--text-primary)]">Cyber Lab</span>.
+              Практический разбор уязвимостей, Linux-администрирование и реагирование на инциденты.
             </p>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 to="/cyber-lab"
-                className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-xs font-semibold sm:text-sm"
+                className="btn-primary inline-flex items-center gap-2 rounded px-4 py-2.5 font-mono text-xs font-semibold sm:text-sm"
               >
                 <Terminal className="h-4 w-4" />
                 <span>Открыть Cyber Lab</span>
               </Link>
               <Link
                 to="/curriculum"
-                className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold sm:text-sm"
+                className="btn-secondary inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-semibold sm:text-sm"
               >
                 <span>Программа обучения</span>
                 <ArrowRight className="h-4 w-4" />
@@ -59,25 +59,24 @@ export default function HomePage({ progress }) {
         </div>
       </section>
 
-      {/* Bento-сетка */}
+      {/* Единая матрица направлений в стиле Swiss Tech */}
       <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
-        <div className="grid gap-4 md:grid-cols-12">
-          <div className="cyber-card rounded-xl p-5 md:col-span-4">
-            <div className="font-mono text-[11px] font-semibold uppercase text-[var(--text-muted)]">
-              Программа
+        <div className="grid divide-y divide-[var(--border-color)] border border-[var(--border-color)] bg-[var(--bg-elevated)] md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="p-5 sm:p-6">
+            <div className="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              01 // ПРОГРАММА
             </div>
-            <div className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)]">
+            <div className="mt-2.5 font-display text-2xl font-bold text-[var(--text-primary)]">
               3 уровня · 80% практики
             </div>
-            <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
               Пошаговый трек от основ Linux и сетей до анализа веб-уязвимостей и SOC.
             </p>
           </div>
 
-          <div className="cyber-card rounded-xl p-5 md:col-span-4">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase text-[var(--text-muted)]">
-              <Cpu className="h-3.5 w-3.5 text-[var(--text-primary)]" />
-              <span>Ключевые стеки</span>
+          <div className="p-5 sm:p-6">
+            <div className="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              02 // КЛЮЧЕВЫЕ СТЕКИ
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {STACK_TAGS.map((tag) => (
@@ -91,15 +90,14 @@ export default function HomePage({ progress }) {
             </div>
           </div>
 
-          <div className="cyber-card rounded-xl p-5 md:col-span-4">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase text-[var(--text-muted)]">
-              <Flag className="h-3.5 w-3.5 text-[var(--text-primary)]" />
-              <span>Практика и CTF</span>
+          <div className="p-5 sm:p-6">
+            <div className="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              03 // ПРАКТИКА И CTF
             </div>
-            <div className="mt-2 font-display text-lg font-bold text-[var(--text-primary)]">
+            <div className="mt-2.5 font-display text-xl font-bold text-[var(--text-primary)]">
               Лаборатории + Сборная CTF
             </div>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
               Практика в изолированных стендах, хакатоны и победы на турнирах (1 место Cyber Cup).
             </p>
           </div>
@@ -116,12 +114,11 @@ export default function HomePage({ progress }) {
             <LiveCveFeed limit={4} />
           </div>
 
-          <div className="cyber-card flex flex-col justify-between rounded-xl p-5 lg:col-span-5">
+          <div className="cyber-card flex flex-col justify-between p-5 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
-                <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
-                  <Lock className="h-4 w-4" />
-                  <span>Новости направления</span>
+                <div className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase">
+                  Лента событий и разборов
                 </div>
                 <Link
                   to="/news"
@@ -131,23 +128,23 @@ export default function HomePage({ progress }) {
                 </Link>
               </div>
 
-              <div className="mt-4 space-y-3">
+              <div className="mt-2 divide-y divide-[var(--border-color)]">
                 {latestNews.map((item) => (
                   <Link
                     key={item.id}
                     to={`/news/${item.id}`}
-                    className="cyber-card-interactive block rounded-lg p-3.5"
+                    className="group block py-3.5 transition-colors"
                   >
                     <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
                       <span className="font-semibold text-[var(--text-primary)]">
-                        {item.category}
+                        [{item.category}]
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
                         {item.date}
                       </span>
                     </div>
-                    <div className="mt-1 font-display text-sm font-semibold text-[var(--text-primary)]">
+                    <div className="mt-1 font-display text-sm font-semibold text-[var(--text-primary)] group-hover:underline">
                       {item.title}
                     </div>
                   </Link>
@@ -157,9 +154,9 @@ export default function HomePage({ progress }) {
 
             <Link
               to="/cyber-lab"
-              className="btn-secondary mt-4 flex items-center justify-between rounded-lg px-4 py-3 text-xs font-semibold"
+              className="btn-secondary mt-4 flex items-center justify-between rounded px-4 py-2.5 text-xs font-semibold"
             >
-              <span>Проверить пароль, URL или фишинг в Cyber Lab</span>
+              <span>Запустить браузерные инструменты Cyber Lab</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

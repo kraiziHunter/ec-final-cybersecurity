@@ -1,10 +1,12 @@
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   GoogleAuthProvider,
   OAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile as firebaseUpdateProfile,
 } from 'firebase/auth';
@@ -97,6 +99,12 @@ function mapFirebaseAuthError(error) {
   if (code === 'auth/popup-blocked') {
     return new Error('Браузер заблокировал всплывающее окно. Разрешите всплывающие окна для сайта.');
   }
+  if (code === 'auth/unauthorized-domain') {
+    const host = typeof window !== 'undefined' ? window.location.hostname : 'этот домен';
+    return new Error(
+      `Домен ${host} не добавлен в Firebase Console → Authentication → Settings → Authorized domains.`
+    );
+  }
   if (code === 'auth/account-exists-with-different-credential') {
     return new Error('Аккаунт с таким email уже привязан к другому способу входа.');
   }
@@ -135,11 +143,15 @@ export async function loginWithGoogle() {
     throw new Error('Вход через Google доступен только при подключённом Firebase.');
   }
 
+  const provider = new GoogleAuthProvider();
   try {
-    const provider = new GoogleAuthProvider();
     const cred = await signInWithPopup(auth, provider);
     return await ensureFirestoreUserDoc(cred.user);
   } catch (error) {
+    if (error?.code === 'auth/popup-blocked') {
+      await signInWithRedirect(auth, provider);
+      return null;
+    }
     throw mapFirebaseAuthError(error);
   }
 }
@@ -149,13 +161,17 @@ export async function loginWithApple() {
     throw new Error('Вход через Apple ID доступен только при подключённом Firebase.');
   }
 
+  const provider = new OAuthProvider('apple.com');
+  provider.addScope('email');
+  provider.addScope('name');
   try {
-    const provider = new OAuthProvider('apple.com');
-    provider.addScope('email');
-    provider.addScope('name');
     const cred = await signInWithPopup(auth, provider);
     return await ensureFirestoreUserDoc(cred.user);
   } catch (error) {
+    if (error?.code === 'auth/popup-blocked') {
+      await signInWithRedirect(auth, provider);
+      return null;
+    }
     throw mapFirebaseAuthError(error);
   }
 }
@@ -252,6 +268,7 @@ export function getCurrentUser() {
 
 export function subscribeToAuth(callback) {
   if (USE_REMOTE_DB && auth && db) {
+    getRedirectResult(auth).catch(() => null);
     return onAuthStateChanged(auth, async (fbUser) => {
       if (!fbUser) {
         callback(null);
