@@ -1,4 +1,5 @@
 import { CTF_CHALLENGES } from '../data/ctfChallenges';
+import { getAllCtfChallenges } from './adminTasksService';
 import { USE_REMOTE_DB } from './config';
 
 const GUEST_CTF_KEY = 'ec_cyber_ctf_solved_v1';
@@ -32,11 +33,11 @@ export function saveGuestSolvedCtfIds(ids) {
 
 export function calculateCtfPoints(solvedIds = []) {
   const set = new Set(solvedIds);
-  return CTF_CHALLENGES.reduce((sum, ch) => (set.has(ch.id) ? sum + ch.points : sum), 0);
+  return getAllCtfChallenges().reduce((sum, ch) => (set.has(ch.id) ? sum + ch.points : sum), 0);
 }
 
 export function getCtfRank(solvedCount) {
-  if (solvedCount >= CTF_CHALLENGES.length) return 'Мастер CTF';
+  if (solvedCount >= getAllCtfChallenges().length) return 'Мастер CTF';
   if (solvedCount >= 4) return 'Пентестер';
   if (solvedCount >= 2) return 'Аналитик';
   if (solvedCount >= 1) return 'Разведчик';
@@ -44,7 +45,7 @@ export function getCtfRank(solvedCount) {
 }
 
 export async function verifyCtfFlag(challengeId, candidateFlag) {
-  const challenge = CTF_CHALLENGES.find((c) => c.id === challengeId);
+  const challenge = getAllCtfChallenges().find((c) => c.id === challengeId);
   if (!challenge) {
     return { valid: false, status: 'not_found', message: 'Задание не найдено.' };
   }

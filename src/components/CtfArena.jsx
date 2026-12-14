@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Check,
@@ -16,11 +16,12 @@ import {
 import {
   CTF_ARENA_CATEGORIES,
   CTF_CHALLENGES,
-  CTF_TOTAL_POINTS,
 } from '../data/ctfChallenges';
+import { getAllCtfChallenges, subscribeToAdminTasks } from '../services/adminTasksService';
 import { calculateCtfPoints, getCtfRank, verifyCtfFlag } from '../services/ctfService';
 
 export default function CtfArena({ user, solvedIds = [], onSolve }) {
+  const [allChallenges, setAllChallenges] = useState(() => getAllCtfChallenges());
   const [categoryFilter, setCategoryFilter] = useState('Все');
   const [selectedId, setSelectedId] = useState(CTF_CHALLENGES[0].id);
   const [flagInput, setFlagInput] = useState('');
@@ -29,27 +30,39 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
   const [revealedHints, setRevealedHints] = useState({});
   const [copiedId, setCopiedId] = useState('');
 
-  const solvedSet = useMemo(() => new Set(solvedIds), [solvedIds]);
-  const earnedPoints = useMemo(() => calculateCtfPoints(solvedIds), [solvedIds]);
-  const solvedCount = useMemo(
-    () => CTF_CHALLENGES.filter((ch) => solvedSet.has(ch.id)).length,
-    [solvedSet]
+  useEffect(() => {
+    const unsub = subscribeToAdminTasks(() => {
+      setAllChallenges(getAllCtfChallenges());
+    });
+    return () => unsub();
+  }, []);
+
+  const totalPoints = useMemo(
+    () => allChallenges.reduce((sum, ch) => sum + (ch.points || 0), 0),
+    [allChallenges]
   );
-  const progressPct = Math.round((earnedPoints / CTF_TOTAL_POINTS) * 100);
+
+  const solvedSet = useMemo(() => new Set(solvedIds), [solvedIds]);
+  const earnedPoints = useMemo(() => calculateCtfPoints(solvedIds), [solvedIds, allChallenges]);
+  const solvedCount = useMemo(
+    () => allChallenges.filter((ch) => solvedSet.has(ch.id)).length,
+    [solvedSet, allChallenges]
+  );
+  const progressPct = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
   const rank = getCtfRank(solvedCount);
 
   const visibleChallenges = useMemo(
     () =>
       categoryFilter === 'Все'
-        ? CTF_CHALLENGES
-        : CTF_CHALLENGES.filter((ch) => ch.category === categoryFilter),
-    [categoryFilter]
+        ? allChallenges
+        : allChallenges.filter((ch) => ch.category === categoryFilter),
+    [categoryFilter, allChallenges]
   );
 
   const activeChallenge =
     visibleChallenges.find((ch) => ch.id === selectedId) ||
     visibleChallenges[0] ||
-    CTF_CHALLENGES[0];
+    allChallenges[0];
 
   const isSolved = solvedSet.has(activeChallenge.id);
   const hintsShownCount = revealedHints[activeChallenge.id] || 0;
@@ -151,7 +164,7 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
 
           <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-secondary)]">
             <span>
-              Решено: <strong className="text-[var(--text-primary)]">{solvedCount} / {CTF_CHALLENGES.length}</strong>
+              Решено: <strong className="text-[var(--text-primary)]">{solvedCount} / {allChallenges.length}</strong>
             </span>
             <span>{progressPct}%</span>
           </div>

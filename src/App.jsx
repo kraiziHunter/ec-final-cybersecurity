@@ -13,6 +13,7 @@ import {
 import { getGuestSolvedCtfIds, saveGuestSolvedCtfIds } from './services/ctfService';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 const CareerPage = lazy(() => import('./pages/CareerPage'));
 const CheatsheetsPage = lazy(() => import('./pages/CheatsheetsPage'));
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage'));
@@ -99,6 +100,17 @@ export default function App() {
     });
   };
 
+  const handleSolveAllCtf = (allIds) => {
+    saveGuestSolvedCtfIds(allIds);
+    setCtfSolvedIds(allIds);
+    recordXpActivity(50);
+  };
+
+  const handleResetAllCtf = () => {
+    saveGuestSolvedCtfIds([]);
+    setCtfSolvedIds([]);
+  };
+
   return (
     <BrowserRouter>
       <ScrollToTop />
@@ -163,6 +175,16 @@ export default function App() {
                 }
               />
               <Route path="/news/:id" element={<NewsDetailPage />} />
+              <Route
+                path="/admin"
+                element={
+                  <AdminPage
+                    progress={progress}
+                    onSolveAllCtf={handleSolveAllCtf}
+                    onResetAllCtf={handleResetAllCtf}
+                  />
+                }
+              />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

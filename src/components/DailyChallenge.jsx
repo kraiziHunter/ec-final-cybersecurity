@@ -1,11 +1,21 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Flame, Sparkles, Terminal, XCircle } from 'lucide-react';
 import { getDailyChallengeForDate } from '../data/dailyChallenges';
+import { getCustomDailyChallenges, subscribeToAdminTasks } from '../services/adminTasksService';
 import { getLogicalDate, recordXpActivity } from '../services/progressService';
 
 export default function DailyChallenge({ progress }) {
   const today = progress?.today || getLogicalDate(progress?.simulatedDayOffset || 0);
-  const challenge = getDailyChallengeForDate(today);
+  const [customList, setCustomList] = useState(() => getCustomDailyChallenges());
+
+  useEffect(() => {
+    const unsub = subscribeToAdminTasks((snap) => {
+      setCustomList(snap.customDaily || []);
+    });
+    return () => unsub();
+  }, []);
+
+  const challenge = customList[0] || getDailyChallengeForDate(today);
   const alreadyDone = (progress?.dailyCompletedDates || []).includes(today);
 
   const [selected, setSelected] = useState(null);

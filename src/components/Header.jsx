@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { to: '/career', label: 'Карьера' },
   { to: '/projects', label: 'Проекты и CTF' },
   { to: '/news', label: 'Новости' },
+  { to: '/admin', label: 'Админ' },
 ];
 
 export default function Header({ progress }) {
