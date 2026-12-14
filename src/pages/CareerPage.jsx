@@ -65,6 +65,17 @@ export default function CareerPage() {
                 </span>
               ))}
             </div>
+            {track.title === 'Network Security Engineer' && (
+              <div className="pt-2">
+                <Link
+                  to="/cyber-lab?tool=network"
+                  className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold"
+                >
+                  <span>Тренажёр CIDR и Firewall в Cyber Lab</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
           </div>
         ))}
       </div>

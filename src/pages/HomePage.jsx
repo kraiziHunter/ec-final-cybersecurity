@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Cpu, Flag, Lock, ShieldCheck, Terminal } from 'lucide-react';
+import DailyChallenge from '../components/DailyChallenge';
 import HeroTerminal from '../components/HeroTerminal';
 import LiveCveFeed from '../components/LiveCveFeed';
 import { getNews } from '../services/contentService';
 
 const STACK_TAGS = ['Linux', 'Network Security', 'AppSec', 'Cryptography', 'SOC'];
 
-export default function HomePage() {
+export default function HomePage({ progress }) {
   const [latestNews, setLatestNews] = useState([]);
 
   useEffect(() => {
@@ -104,6 +105,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Задание дня */}
+      <DailyChallenge progress={progress} />
 
       {/* CVE + Новости */}
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">

@@ -161,15 +161,8 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
       {!user && (
         <div className="cyber-soft flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-2.5 text-xs">
           <span className="text-[var(--text-secondary)]">
-            Гостевой режим: прогресс сохраняется в этом браузере. Войдите в кабинет, чтобы
-            закрепить очки за профилем и открыть CTF-бейджи.
+            Обезличенный режим: прогресс CTF, стрики и XP автоматически сохраняются в этом браузере.
           </span>
-          <Link
-            to="/auth"
-            className="btn-secondary inline-flex items-center gap-1.5 rounded-md px-3 py-1 font-mono text-[11px] font-semibold"
-          >
-            Войти в кабинет
-          </Link>
         </div>
       )}
 

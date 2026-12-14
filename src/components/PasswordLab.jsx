@@ -1,6 +1,35 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Eye, EyeOff, KeyRound, RefreshCw, ShieldCheck, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  Check,
+  Copy,
+  Eye,
+  EyeOff,
+  KeyRound,
+  RefreshCw,
+  ShieldAlert,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import { COMMON_WEAK_PASSWORDS } from '../data/securityLab';
+
+const PASSPHRASE_WORDS = [
+  'amber', 'anchor', 'argon', 'atlas', 'aurora', 'beacon', 'binary', 'bison',
+  'blizzard', 'boulder', 'bravo', 'cactus', 'canyon', 'carbon', 'cascade', 'cedar',
+  'cipher', 'cobalt', 'comet', 'compass', 'copper', 'coral', 'cosmos', 'crater',
+  'crimson', 'crystal', 'delta', 'desert', 'dragon', 'drift', 'echo', 'ember',
+  'emerald', 'enigma', 'falcon', 'fiber', 'fjord', 'flint', 'forest', 'fortress',
+  'frost', 'galaxy', 'garnet', 'geyser', 'glacier', 'granite', 'gravity', 'griffin',
+  'harbor', 'hazard', 'helium', 'horizon', 'hunter', 'hydra', 'indigo', 'iron',
+  'island', 'ivory', 'jaguar', 'jasper', 'jigsaw', 'juniper', 'kernel', 'krypton',
+  'lagoon', 'lantern', 'laser', 'lava', 'legend', 'lemon', 'leopard', 'liberty',
+  'lightning', 'lotus', 'lunar', 'lynx', 'magnet', 'mammoth', 'mantis', 'maple',
+  'marble', 'matrix', 'meadow', 'mercury', 'meteor', 'mirage', 'monarch', 'monsoon',
+  'mosaic', 'nebula', 'nectar', 'neon', 'neutron', 'nexus', 'nimbus', 'nomad',
+  'nordic', 'nova', 'obsidian', 'ocean', 'octave', 'omega', 'onyx', 'opal',
+  'orbit', 'orchid', 'orion', 'osprey', 'oxygen', 'paladin', 'panther', 'paradox',
+  'pegasus', 'pelican', 'pepper', 'phantom', 'phoenix', 'photon', 'pioneer', 'pixel',
+];
 
 function evaluatePassword(pw) {
   if (!pw) {
@@ -69,9 +98,25 @@ function evaluatePassword(pw) {
   return { label, pct, fillColor, entropy, crackTime, checks };
 }
 
-function generateCryptoPassword(length) {
-  const charset =
-    'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*_-+=';
+function generateCryptoPassword(length, options) {
+  let lower = 'abcdefghijklmnopqrstuvwxyz';
+  let upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let digits = '0123456789';
+  const symbols = '!@#$%^&*_-+=';
+
+  if (options.excludeAmbiguous) {
+    lower = lower.replace(/[lo]/g, '');
+    upper = upper.replace(/[IO]/g, '');
+    digits = digits.replace(/[01]/g, '');
+  }
+
+  let charset = '';
+  if (options.useLower) charset += lower;
+  if (options.useUpper) charset += upper;
+  if (options.useDigits) charset += digits;
+  if (options.useSymbols) charset += symbols;
+  if (!charset) charset = lower + digits;
+
   const randomValues = new Uint32Array(length);
   window.crypto.getRandomValues(randomValues);
   let out = '';
@@ -81,26 +126,79 @@ function generateCryptoPassword(length) {
   return out;
 }
 
+function generatePassphrase(wordCount, separator, capitalize, addNumber) {
+  const randomValues = new Uint32Array(wordCount + 1);
+  window.crypto.getRandomValues(randomValues);
+  const words = [];
+  for (let i = 0; i < wordCount; i += 1) {
+    let word = PASSPHRASE_WORDS[randomValues[i] % PASSPHRASE_WORDS.length];
+    if (capitalize) {
+      word = word.charAt(0).toUpperCase() + word.slice(1);
+    }
+    words.push(word);
+  }
+  let phrase = words.join(separator);
+  if (addNumber) {
+    phrase += `${separator}${(randomValues[wordCount] % 90) + 10}`;
+  }
+  return phrase;
+}
+
+async function sha1HexUpper(text) {
+  const bytes = new TextEncoder().encode(text);
+  const buffer = await window.crypto.subtle.digest('SHA-1', bytes);
+  return Array.from(new Uint8Array(buffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+}
+
 export default function PasswordLab({ onPasswordChecked }) {
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
-  const [genLength, setGenLength] = useState(16);
   const [copied, setCopied] = useState(false);
+
+  const [genMode, setGenMode] = useState('chars');
+  const [genLength, setGenLength] = useState(16);
+  const [useLower, setUseLower] = useState(true);
+  const [useUpper, setUseUpper] = useState(true);
+  const [useDigits, setUseDigits] = useState(true);
+  const [useSymbols, setUseSymbols] = useState(true);
+  const [excludeAmbiguous, setExcludeAmbiguous] = useState(true);
+
+  const [wordCount, setWordCount] = useState(4);
+  const [separator, setSeparator] = useState('-');
+  const [capitalizeWords, setCapitalizeWords] = useState(true);
+  const [addNumberSuffix, setAddNumberSuffix] = useState(true);
+
+  const [hibpState, setHibpState] = useState({ status: 'idle', count: 0, prefix: '' });
 
   const analysis = useMemo(() => evaluatePassword(password), [password]);
 
   const handlePasswordChange = (val) => {
     setPassword(val);
+    setHibpState({ status: 'idle', count: 0, prefix: '' });
     if (val.length >= 4 && onPasswordChecked) {
       onPasswordChecked(evaluatePassword(val).label === '[ НАДЁЖНЫЙ ]');
     }
   };
 
   const handleGenerate = () => {
-    const pw = generateCryptoPassword(genLength);
+    const pw =
+      genMode === 'chars'
+        ? generateCryptoPassword(genLength, {
+            useLower,
+            useUpper,
+            useDigits,
+            useSymbols,
+            excludeAmbiguous,
+          })
+        : generatePassphrase(wordCount, separator, capitalizeWords, addNumberSuffix);
+
     setPassword(pw);
     setShowPw(true);
     setCopied(false);
+    setHibpState({ status: 'idle', count: 0, prefix: '' });
     if (onPasswordChecked) {
       onPasswordChecked(evaluatePassword(pw).label === '[ НАДЁЖНЫЙ ]');
     }
@@ -111,6 +209,26 @@ export default function PasswordLab({ onPasswordChecked }) {
     await navigator.clipboard?.writeText(password);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
+  };
+
+  const handleCheckHibp = async () => {
+    if (!password) return;
+    setHibpState({ status: 'loading', count: 0, prefix: '' });
+    try {
+      const hash = await sha1HexUpper(password);
+      const prefix = hash.slice(0, 5);
+      const suffix = hash.slice(5);
+      const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`);
+      if (!res.ok) throw new Error('HIBP API unavailable');
+      const body = await res.text();
+      const match = body
+        .split(/\r?\n/)
+        .find((line) => line.split(':')[0]?.trim().toUpperCase() === suffix);
+      const count = match ? Number.parseInt(match.split(':')[1], 10) || 0 : 0;
+      setHibpState({ status: 'done', count, prefix });
+    } catch {
+      setHibpState({ status: 'error', count: 0, prefix: '' });
+    }
   };
 
   const criteriaList = [
@@ -129,13 +247,13 @@ export default function PasswordLab({ onPasswordChecked }) {
             Анализатор и генератор паролей
           </h3>
           <p className="text-xs text-[var(--text-secondary)]">
-            Оценка энтропии, времени перебора и криптостойкая генерация (CSPRNG)
+            Оценка энтропии, k-Anonymity проверка HIBP и генерация паролей/passphrase
           </p>
         </div>
 
         <span className="cyber-soft inline-flex items-center gap-1.5 rounded-md px-3 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]">
           <ShieldCheck className="h-3.5 w-3.5" />
-          Локальная проверка в браузере. Пароль никуда не отправляется
+          SHA-1 считается локально · Пароль не покидает браузер
         </span>
       </div>
 
@@ -145,8 +263,8 @@ export default function PasswordLab({ onPasswordChecked }) {
           <span className="font-mono">Длина: {password.length} симв.</span>
         </div>
 
-        <div className="relative mt-2 flex gap-2">
-          <div className="relative flex-1">
+        <div className="relative mt-2 flex flex-wrap gap-2">
+          <div className="relative min-w-[220px] flex-1">
             <input
               id="pw-lab-input"
               type={showPw ? 'text' : 'password'}
@@ -174,7 +292,45 @@ export default function PasswordLab({ onPasswordChecked }) {
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span className="hidden sm:inline">{copied ? 'Скопировано' : 'Копия'}</span>
           </button>
+
+          <button
+            type="button"
+            onClick={handleCheckHibp}
+            disabled={!password || hibpState.status === 'loading'}
+            className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-semibold disabled:opacity-40 cursor-pointer"
+          >
+            <ShieldAlert className="h-4 w-4" />
+            <span>
+              {hibpState.status === 'loading' ? 'Проверка...' : 'Проверить утечки (HIBP)'}
+            </span>
+          </button>
         </div>
+
+        {hibpState.status === 'done' && (
+          <div className="cyber-soft mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg px-3.5 py-2.5 font-mono text-xs">
+            <div className="flex items-center gap-2 text-[var(--text-primary)]">
+              {hibpState.count > 0 ? (
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+              ) : (
+                <ShieldCheck className="h-4 w-4 shrink-0" />
+              )}
+              <span>
+                {hibpState.count > 0
+                  ? `[ УТЕЧКА ] Найден в базах Have I Been Pwned: ${hibpState.count.toLocaleString('ru-RU')} раз(а)`
+                  : '[ ЧИСТО ] Совпадений в базе утечек HIBP не найдено'}
+              </span>
+            </div>
+            <span className="text-[10px] text-[var(--text-muted)]">
+              k-Anonymity префикс: {hibpState.prefix}...
+            </span>
+          </div>
+        )}
+
+        {hibpState.status === 'error' && (
+          <div className="cyber-soft mt-2.5 rounded-lg px-3.5 py-2 font-mono text-xs text-[var(--text-secondary)]">
+            Не удалось обратиться к API Have I Been Pwned (проверьте сеть или попробуйте позже).
+          </div>
+        )}
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -231,43 +387,163 @@ export default function PasswordLab({ onPasswordChecked }) {
           ))}
         </div>
 
-        <div className="cyber-soft flex flex-col justify-between rounded-lg p-4">
-          <div>
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
-              <KeyRound className="h-4 w-4" />
-              <span>Криптогенератор паролей</span>
-            </div>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Использует{' '}
-              <code className="font-semibold text-[var(--text-primary)]">
-                window.crypto.getRandomValues()
-              </code>
-            </p>
-
-            <div className="mt-4">
-              <div className="flex items-center justify-between font-mono text-xs text-[var(--text-primary)]">
-                <span>Длина пароля</span>
-                <span className="font-semibold">{genLength} символов</span>
+        <div className="cyber-soft flex flex-col justify-between rounded-lg p-4 space-y-4">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
+                <KeyRound className="h-4 w-4" />
+                <span>Криптогенератор (CSPRNG)</span>
               </div>
-              <input
-                type="range"
-                min={8}
-                max={32}
-                value={genLength}
-                onChange={(e) => setGenLength(Number(e.target.value))}
-                style={{ accentColor: 'var(--text-primary)' }}
-                className="mt-2 w-full cursor-pointer"
-              />
+
+              <div className="flex gap-1 font-mono text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setGenMode('chars')}
+                  className={`rounded px-2.5 py-1 cursor-pointer ${
+                    genMode === 'chars' ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                >
+                  Символы
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGenMode('passphrase')}
+                  className={`rounded px-2.5 py-1 cursor-pointer ${
+                    genMode === 'passphrase' ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                >
+                  Passphrase
+                </button>
+              </div>
             </div>
+
+            {genMode === 'chars' ? (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex items-center justify-between font-mono text-xs text-[var(--text-primary)]">
+                    <span>Длина пароля</span>
+                    <span className="font-semibold">{genLength} символов</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={8}
+                    max={32}
+                    value={genLength}
+                    onChange={(e) => setGenLength(Number(e.target.value))}
+                    style={{ accentColor: 'var(--text-primary)' }}
+                    className="mt-2 w-full cursor-pointer"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs text-[var(--text-secondary)]">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={useUpper}
+                      onChange={(e) => setUseUpper(e.target.checked)}
+                    />
+                    <span>Заглавные (A-Z)</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={useLower}
+                      onChange={(e) => setUseLower(e.target.checked)}
+                    />
+                    <span>Строчные (a-z)</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={useDigits}
+                      onChange={(e) => setUseDigits(e.target.checked)}
+                    />
+                    <span>Цифры (0-9)</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={useSymbols}
+                      onChange={(e) => setUseSymbols(e.target.checked)}
+                    />
+                    <span>Символы (!@#$)</span>
+                  </label>
+                </div>
+
+                <label className="flex items-center gap-2 text-xs text-[var(--text-primary)] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={excludeAmbiguous}
+                    onChange={(e) => setExcludeAmbiguous(e.target.checked)}
+                  />
+                  <span>Исключить похожие символы (0 / O / 1 / l / I)</span>
+                </label>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex items-center justify-between font-mono text-xs text-[var(--text-primary)]">
+                    <span>Количество слов</span>
+                    <span className="font-semibold">{wordCount} слова</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={3}
+                    max={8}
+                    value={wordCount}
+                    onChange={(e) => setWordCount(Number(e.target.value))}
+                    style={{ accentColor: 'var(--text-primary)' }}
+                    className="mt-2 w-full cursor-pointer"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
+                  <span>Разделитель:</span>
+                  {['-', '_', '.', ' '].map((sep) => (
+                    <button
+                      key={sep}
+                      type="button"
+                      onClick={() => setSeparator(sep)}
+                      className={`rounded px-2 py-0.5 font-mono cursor-pointer ${
+                        separator === sep ? 'btn-primary' : 'btn-secondary'
+                      }`}
+                    >
+                      {sep === ' ' ? 'пробел' : sep}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-4 text-xs text-[var(--text-secondary)]">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={capitalizeWords}
+                      onChange={(e) => setCapitalizeWords(e.target.checked)}
+                    />
+                    <span>С заглавной буквы</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={addNumberSuffix}
+                      onChange={(e) => setAddNumberSuffix(e.target.checked)}
+                    />
+                    <span>Добавить число</span>
+                  </label>
+                </div>
+              </div>
+            )}
           </div>
 
           <button
             type="button"
             onClick={handleGenerate}
-            className="btn-primary mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold cursor-pointer"
+            className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
-            <span>Сгенерировать пароль</span>
+            <span>
+              {genMode === 'chars' ? 'Сгенерировать пароль' : 'Сгенерировать passphrase'}
+            </span>
           </button>
         </div>
       </div>

@@ -60,8 +60,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/dashboard" className="hover:text-[var(--text-primary)] transition-colors">
-                  Личный кабинет
+                <Link to="/learn" className="hover:text-[var(--text-primary)] transition-colors">
+                  Учебные модули и конспекты
+                </Link>
+              </li>
+              <li>
+                <Link to="/cheatsheets" className="hover:text-[var(--text-primary)] transition-colors">
+                  Шпаргалки и справочник
                 </Link>
               </li>
             </ul>

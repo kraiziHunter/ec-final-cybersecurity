@@ -1,21 +1,31 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Moon, ShieldCheck, Sun, UserCheck, X } from 'lucide-react';
+import { FastForward, Flame, Menu, Moon, ShieldCheck, Snowflake, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { getWeekCalendar, simulateNextDay } from '../services/progressService';
 
 const NAV_LINKS = [
   { to: '/', label: 'Главная' },
+  { to: '/learn', label: 'Модули' },
+  { to: '/cheatsheets', label: 'Шпаргалки' },
   { to: '/cyber-lab', label: 'Cyber Lab' },
-  { to: '/about', label: 'О направлении' },
   { to: '/curriculum', label: 'Программа' },
   { to: '/career', label: 'Карьера' },
   { to: '/projects', label: 'Проекты и CTF' },
   { to: '/news', label: 'Новости' },
 ];
 
-export default function Header({ user }) {
+export default function Header({ progress }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [streakOpen, setStreakOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+
+  const streakDays = progress?.streakDays || 0;
+  const bestStreak = progress?.bestStreak || 0;
+  const xp = progress?.xp || 0;
+  const completedToday = Boolean(progress?.completedToday);
+  const freezeAvailable = progress?.freezeAvailable ?? 1;
+  const weekDays = getWeekCalendar(progress || {});
 
   const themeAriaLabel =
     theme === 'light' ? 'Переключить на тёмную тему' : 'Переключить на светлую тему';
@@ -63,7 +73,21 @@ export default function Header({ user }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="relative flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setStreakOpen((prev) => !prev)}
+            aria-label="Прогресс и ударный режим"
+            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
+              completedToday ? 'btn-primary' : 'btn-secondary'
+            }`}
+          >
+            <Flame className="h-3.5 w-3.5 shrink-0" />
+            <span>
+              {streakDays} дн. · {xp} XP
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -74,23 +98,6 @@ export default function Header({ user }) {
             {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
 
-          {user ? (
-            <Link
-              to="/dashboard"
-              className="btn-primary hidden items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-semibold sm:inline-flex"
-            >
-              <UserCheck className="h-3.5 w-3.5" />
-              <span className="max-w-[120px] truncate">{user.fullName.split(' ')[0]}</span>
-            </Link>
-          ) : (
-            <Link
-              to="/auth"
-              className="btn-primary hidden rounded-md px-3 py-1.5 text-xs font-semibold sm:inline-flex"
-            >
-              Войти в кабинет
-            </Link>
-          )}
-
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -100,6 +107,86 @@ export default function Header({ user }) {
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
+
+          {streakOpen && (
+            <div
+              style={{ backgroundColor: 'var(--bg-primary)' }}
+              className="cyber-card absolute top-12 right-0 z-50 w-72 rounded-xl p-4 shadow-lg space-y-3"
+            >
+              <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-2">
+                <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+                  УДАРНЫЙ РЕЖИМ (STREAK)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setStreakOpen(false)}
+                  aria-label="Закрыть виджет"
+                  className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-center font-mono">
+                <div className="cyber-soft rounded-lg p-2">
+                  <div className="text-[10px] text-[var(--text-muted)]">СТРИК</div>
+                  <div className="text-sm font-bold text-[var(--text-primary)]">{streakDays} дн.</div>
+                </div>
+                <div className="cyber-soft rounded-lg p-2">
+                  <div className="text-[10px] text-[var(--text-muted)]">РЕКОРД</div>
+                  <div className="text-sm font-bold text-[var(--text-primary)]">{bestStreak} дн.</div>
+                </div>
+                <div className="cyber-soft rounded-lg p-2">
+                  <div className="text-[10px] text-[var(--text-muted)]">ОПЫТ</div>
+                  <div className="text-sm font-bold text-[var(--text-primary)]">{xp} XP</div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
+                  <span>АКТИВНОСТЬ ЗА НЕДЕЛЮ</span>
+                  <span>{completedToday ? 'Сегодня ✓' : 'Ожидает практики'}</span>
+                </div>
+                <div className="grid grid-cols-7 gap-1 font-mono text-[10px]">
+                  {weekDays.map((day) => (
+                    <div
+                      key={day.date}
+                      style={
+                        day.completed
+                          ? { backgroundColor: 'var(--accent-bg)', color: 'var(--accent-text)' }
+                          : undefined
+                      }
+                      className={`flex flex-col items-center rounded border py-1 ${
+                        day.isToday
+                          ? 'border-[var(--text-primary)] font-bold'
+                          : 'border-[var(--border-color)] text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      <span>{day.label}</span>
+                      <span>{day.completed ? '✓' : day.frozen ? '❄' : '·'}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="cyber-soft flex items-center justify-between rounded-lg px-2.5 py-2 font-mono text-[11px]">
+                <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+                  <Snowflake className="h-3.5 w-3.5 text-[var(--text-primary)]" />
+                  <span>Заморозка стрика:</span>
+                </span>
+                <span className="font-bold text-[var(--text-primary)]">{freezeAvailable} / 1</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => simulateNextDay()}
+                className="btn-secondary inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-[11px] font-semibold cursor-pointer"
+              >
+                <FastForward className="h-3.5 w-3.5" />
+                <span>Симулировать следующий день</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -136,13 +223,9 @@ export default function Header({ user }) {
               <span>{theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}</span>
             </button>
 
-            <Link
-              to={user ? '/dashboard' : '/auth'}
-              onClick={() => setMenuOpen(false)}
-              className="btn-primary flex-1 rounded-md py-2 text-center text-xs font-semibold"
-            >
-              {user ? 'Личный кабинет' : 'Войти в кабинет'}
-            </Link>
+            <div className="cyber-soft flex-1 rounded-md px-3 py-2 text-center font-mono text-xs font-semibold text-[var(--text-primary)]">
+              🔥 {streakDays} дн. · {xp} XP
+            </div>
           </div>
         </div>
       )}
