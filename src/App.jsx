@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import MonochromeBgCanvas from './components/MonochromeBgCanvas';
+import OnboardingToast from './components/OnboardingToast';
 import HomePage from './pages/HomePage';
 import {
   getProgressState,
@@ -282,6 +283,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <OnboardingToast />
       </div>
     </BrowserRouter>
   );
