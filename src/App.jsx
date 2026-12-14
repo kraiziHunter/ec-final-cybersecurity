@@ -34,9 +34,18 @@ function ScrollToTop() {
         return;
       }
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
   return null;
+}
+
+function PageTransition({ children }) {
+  const { pathname } = useLocation();
+  return (
+    <div key={pathname} className="page-transition">
+      {children}
+    </div>
+  );
 }
 
 export default function App() {
@@ -126,7 +135,8 @@ export default function App() {
               </div>
             }
           >
-            <Routes>
+            <PageTransition>
+              <Routes>
               <Route path="/" element={<HomePage progress={progress} />} />
               <Route path="/learn" element={<LearnPage progress={progress} />} />
               <Route path="/cheatsheets" element={<CheatsheetsPage />} />
@@ -185,8 +195,9 @@ export default function App() {
                   />
                 }
               />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </PageTransition>
           </Suspense>
         </main>
 

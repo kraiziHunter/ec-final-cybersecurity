@@ -29,12 +29,11 @@ export default function MonochromeBgCanvas() {
     const ripples = [];
 
     const handleResize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = width;
+      canvas.height = height;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
     };
 
     const handleMouseMove = (e) => {
@@ -60,7 +59,7 @@ export default function MonochromeBgCanvas() {
     window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
     window.addEventListener('mousedown', handleMouseDown, { passive: true });
 
-    const nodeCount = width < 640 ? 20 : 38;
+    const nodeCount = width < 640 ? 16 : 30;
     const nodes = Array.from({ length: nodeCount }, () => {
       const baseVx = (Math.random() - 0.5) * 1.2;
       const baseVy = (Math.random() - 0.5) * 1.2;
@@ -74,9 +73,16 @@ export default function MonochromeBgCanvas() {
     });
 
     let tick = 0;
+    let lastFrameTime = 0;
+    const FRAME_INTERVAL = 28; // ~35 FPS для лёгкой и плавной работы на любых ПК
 
-    const draw = () => {
+    const draw = (now = 0) => {
       if (isHidden) return;
+      if (lastFrameTime && now - lastFrameTime < FRAME_INTERVAL) {
+        if (!prefersReduced) animId = requestAnimationFrame(draw);
+        return;
+      }
+      lastFrameTime = now;
       tick += 1;
       ctx.clearRect(0, 0, width, height);
 
