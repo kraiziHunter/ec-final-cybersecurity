@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import CommandPalette from './components/CommandPalette';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import MonochromeBgCanvas from './components/MonochromeBgCanvas';
@@ -68,6 +69,18 @@ export default function App() {
   const [user, setUser] = useState(() => getCurrentUser());
   const [progress, setProgress] = useState(() => getProgressState());
   const [guestCtfSolvedIds, setGuestCtfSolvedIds] = useState(() => getGuestSolvedCtfIds());
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const handleGlobalKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, []);
 
   useEffect(() => {
     const unsubProgress = subscribeToProgress((nextProgress) => {
@@ -193,7 +206,8 @@ export default function App() {
       <ScrollToTop />
       <div className="theme-transition relative flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <MonochromeBgCanvas />
-        <Header progress={progress} user={user} />
+        <Header progress={progress} user={user} onOpenPalette={() => setPaletteOpen(true)} />
+        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
         <main className="relative z-10 flex-1">
           <Suspense

@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { FastForward, Flame, LogIn, Menu, Moon, Snowflake, Sun, UserCheck, X } from 'lucide-react';
+import {
+  FastForward,
+  Flame,
+  LogIn,
+  Menu,
+  Moon,
+  Search,
+  Snowflake,
+  Sun,
+  UserCheck,
+  X,
+} from 'lucide-react';
 import BrandMark from './BrandMark';
 import { isLightTheme, useTheme } from '../context/ThemeContext';
 import { isAdminUser } from '../services/config';
@@ -17,7 +28,7 @@ const NAV_LINKS = [
   { to: '/news', label: 'Новости' },
 ];
 
-export default function Header({ progress, user }) {
+export default function Header({ progress, user, onOpenPalette }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [streakOpen, setStreakOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -77,11 +88,24 @@ export default function Header({ progress, user }) {
         </nav>
 
         <div className="relative flex items-center gap-2">
+          {onOpenPalette && (
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              aria-label="Быстрый поиск (Ctrl+K)"
+              title="Быстрый поиск по порталу (Ctrl+K)"
+              className="btn-secondary inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 font-mono text-xs cursor-pointer"
+            >
+              <Search className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden md:inline text-[10px] text-[var(--text-muted)]">Ctrl+K</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setStreakOpen((prev) => !prev)}
             aria-label="Прогресс и ударный режим"
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
               completedToday ? 'btn-primary' : 'btn-secondary'
             }`}
           >
