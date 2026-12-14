@@ -8,7 +8,6 @@ import {
   CheckSquare,
   Flag,
   LogOut,
-  Palette,
   Save,
   Settings,
   Square,
@@ -431,51 +430,111 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
 
           {activeTab === 'settings' && (
             <div className="space-y-6">
-              <div className="cyber-card space-y-4 rounded-xl p-6">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Palette className="h-4 w-4 text-[var(--text-primary)]" />
-                    <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                      Тема оформления
-                    </h2>
-                  </div>
-                  <span className="font-mono text-xs text-[var(--text-muted)]">
-                    Сохраняется автоматически
+              <div className="cyber-card space-y-4 p-6">
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-color)] pb-3">
+                  <h2 className="font-display text-base font-bold text-[var(--text-primary)]">
+                    Тема оформления
+                  </h2>
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    Автосохранение
                   </span>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {THEME_OPTIONS.map((opt) => {
                     const active = theme === opt.id;
+                    const p = opt.preview;
                     return (
                       <button
                         key={opt.id}
                         type="button"
                         onClick={() => setTheme(opt.id)}
-                        className={`cyber-card-interactive flex items-start justify-between gap-3 rounded-xl p-3.5 text-left cursor-pointer ${
-                          active ? 'border-[var(--text-primary)] ring-1 ring-[var(--text-primary)]' : ''
-                        }`}
+                        style={
+                          active
+                            ? {
+                                borderColor: 'var(--accent-bg)',
+                                boxShadow: '0 0 0 1px var(--accent-bg)',
+                              }
+                            : undefined
+                        }
+                        className="cyber-card-interactive flex flex-col gap-3 p-3 text-left cursor-pointer"
                       >
-                        <div className="flex items-start gap-3">
+                        {/* Мини-превью интерфейса (UI-скелетон) */}
+                        <div
+                          className="w-full overflow-hidden rounded-[3px] border"
+                          style={{
+                            backgroundColor: p.base,
+                            borderColor: p.border,
+                          }}
+                        >
                           <div
-                            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-color)]"
-                            style={{ backgroundColor: opt.previewBg }}
+                            className="flex items-center justify-between border-b px-2 py-1"
+                            style={{
+                              backgroundColor: p.surface,
+                              borderColor: p.border,
+                            }}
                           >
+                            <div className="flex items-center gap-1">
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: p.muted }}
+                              />
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: p.muted, opacity: 0.6 }}
+                              />
+                            </div>
                             <span
-                              className="h-3.5 w-3.5 rounded-full"
-                              style={{ backgroundColor: opt.previewAccent }}
+                              className="h-1.5 w-6 rounded-[1px]"
+                              style={{ backgroundColor: p.muted, opacity: 0.5 }}
                             />
                           </div>
-                          <div>
-                            <div className="text-xs font-bold text-[var(--text-primary)]">
-                              {opt.label}
-                            </div>
-                            <div className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
-                              {opt.desc}
+                          <div
+                            className="space-y-1.5 p-2"
+                            style={{ backgroundColor: p.elevated }}
+                          >
+                            <div
+                              className="h-1.5 w-3/4 rounded-[1px]"
+                              style={{ backgroundColor: p.text, opacity: 0.85 }}
+                            />
+                            <div
+                              className="h-1.5 w-1/2 rounded-[1px]"
+                              style={{ backgroundColor: p.muted, opacity: 0.7 }}
+                            />
+                            <div className="pt-0.5">
+                              <span
+                                className="inline-block h-2.5 w-9 rounded-[2px]"
+                                style={{ backgroundColor: p.accent }}
+                              />
                             </div>
                           </div>
                         </div>
-                        {active && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />}
+
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-primary)]">
+                              <span className="truncate">{opt.label}</span>
+                              <span className="shrink-0 font-mono text-[10px] font-normal text-[var(--text-muted)]">
+                                · {opt.subtitle}
+                              </span>
+                            </div>
+                            <div className="mt-0.5 truncate text-[11px] text-[var(--text-secondary)]">
+                              {opt.desc}
+                            </div>
+                          </div>
+
+                          {active && (
+                            <span
+                              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px]"
+                              style={{
+                                backgroundColor: 'var(--accent-bg)',
+                                color: 'var(--accent-text)',
+                              }}
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                            </span>
+                          )}
+                        </div>
                       </button>
                     );
                   })}

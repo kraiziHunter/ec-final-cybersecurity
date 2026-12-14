@@ -5,70 +5,139 @@ const ThemeContext = createContext(null);
 
 export const THEME_OPTIONS = [
   {
-    id: 'light',
-    label: 'Светлый монохром',
-    desc: 'Чистый белый и строгий чёрный',
+    id: 'paper',
+    label: 'Paper',
+    subtitle: 'Светлая',
+    desc: 'Чистый белый и глубокий графит',
     isDark: false,
-    previewBg: '#FFFFFF',
-    previewAccent: '#09090B',
+    preview: {
+      base: '#FFFFFF',
+      surface: '#F4F4F5',
+      elevated: '#FAFAFA',
+      border: '#E4E4E7',
+      text: '#111113',
+      muted: '#A1A1AA',
+      accent: '#18181B',
+    },
   },
   {
-    id: 'dark',
-    label: 'Тёмный монохром',
-    desc: 'Глубокий чёрный и белый акцент',
+    id: 'obsidian',
+    label: 'Obsidian',
+    subtitle: 'Тёмная',
+    desc: 'Матовый чёрный без бликов',
     isDark: true,
-    previewBg: '#09090B',
-    previewAccent: '#FAFAFA',
+    preview: {
+      base: '#0B0C0E',
+      surface: '#121316',
+      elevated: '#181A1F',
+      border: '#262930',
+      text: '#F4F4F5',
+      muted: '#52525B',
+      accent: '#F4F4F5',
+    },
   },
   {
-    id: 'emerald',
-    label: 'Изумрудный SOC',
-    desc: 'Тёмный графит и зелёный неон',
-    isDark: true,
-    previewBg: '#0A0E0D',
-    previewAccent: '#10B981',
-  },
-  {
-    id: 'cobalt',
-    label: 'Кобальт Cyber',
-    desc: 'Ночной сланец и синий акцент',
-    isDark: true,
-    previewBg: '#090D16',
-    previewAccent: '#3B82F6',
-  },
-  {
-    id: 'amber',
-    label: 'Янтарный терминал',
-    desc: 'Ретро-монитор в тёплых тонах',
-    isDark: true,
-    previewBg: '#0C0A08',
-    previewAccent: '#F59E0B',
-  },
-  {
-    id: 'sand',
-    label: 'Тёплый алебастр',
-    desc: 'Мягкий бумажный фон для чтения',
+    id: 'warm-stone',
+    label: 'Warm Stone',
+    subtitle: 'Тёплая бумага',
+    desc: 'Кремовый фон для конспектов',
     isDark: false,
-    previewBg: '#FAF8F5',
-    previewAccent: '#1E293B',
+    preview: {
+      base: '#F6F5F1',
+      surface: '#ECEAE2',
+      elevated: '#FCFBF8',
+      border: '#DEDAD0',
+      text: '#1F1E1B',
+      muted: '#8C887E',
+      accent: '#292724',
+    },
+  },
+  {
+    id: 'graphite-slate',
+    label: 'Graphite & Slate',
+    subtitle: 'Инженерный серый',
+    desc: 'Тёмно-серый со стальным акцентом',
+    isDark: true,
+    preview: {
+      base: '#141619',
+      surface: '#1A1D21',
+      elevated: '#21252B',
+      border: '#2D323A',
+      text: '#E2E8F0',
+      muted: '#64748B',
+      accent: '#94A3B8',
+    },
+  },
+  {
+    id: 'terminal-phosphor',
+    label: 'Terminal Phosphor',
+    subtitle: 'Оливково-серый',
+    desc: 'Спокойный шалфей на матовом фоне',
+    isDark: true,
+    preview: {
+      base: '#101311',
+      surface: '#151916',
+      elevated: '#1B211D',
+      border: '#27302A',
+      text: '#E6ECE8',
+      muted: '#5E6E63',
+      accent: '#4D7C5F',
+    },
+  },
+  {
+    id: 'high-contrast',
+    label: 'High Contrast',
+    subtitle: 'Максимальный контраст',
+    desc: 'Абсолютный чёрный и чистый белый',
+    isDark: true,
+    preview: {
+      base: '#000000',
+      surface: '#0A0A0A',
+      elevated: '#121212',
+      border: '#FFFFFF',
+      text: '#FFFFFF',
+      muted: '#A3A3A3',
+      accent: '#FFFFFF',
+    },
   },
 ];
+
+const LEGACY_THEME_MAP = {
+  light: 'paper',
+  dark: 'obsidian',
+  sand: 'warm-stone',
+  cobalt: 'graphite-slate',
+  emerald: 'terminal-phosphor',
+  amber: 'obsidian',
+};
 
 const VALID_THEME_IDS = new Set(THEME_OPTIONS.map((t) => t.id));
 
 export function isLightTheme(themeId) {
-  return themeId === 'light' || themeId === 'sand';
+  return themeId === 'paper' || themeId === 'warm-stone';
+}
+
+function resolveThemeId(raw) {
+  if (!raw) return 'paper';
+  if (VALID_THEME_IDS.has(raw)) return raw;
+  return LEGACY_THEME_MAP[raw] || 'paper';
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
+  const [theme, setThemeState] = useState(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      return VALID_THEME_IDS.has(saved) ? saved : 'light';
+      return resolveThemeId(localStorage.getItem(THEME_STORAGE_KEY));
     } catch {
-      return 'light';
+      return 'paper';
     }
   });
+
+  const setTheme = (next) => {
+    setThemeState((prev) => {
+      const value = typeof next === 'function' ? next(prev) : next;
+      return resolveThemeId(value);
+    });
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -80,7 +149,7 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (isLightTheme(prev) ? 'dark' : 'light'));
+    setTheme((prev) => (isLightTheme(prev) ? 'obsidian' : 'paper'));
   };
 
   return (
