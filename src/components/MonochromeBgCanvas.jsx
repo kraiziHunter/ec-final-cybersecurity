@@ -59,7 +59,7 @@ export default function MonochromeBgCanvas() {
     window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
     window.addEventListener('mousedown', handleMouseDown, { passive: true });
 
-    const nodeCount = width < 640 ? 16 : 30;
+    const nodeCount = width < 640 ? 12 : 24;
     const nodes = Array.from({ length: nodeCount }, () => {
       const baseVx = (Math.random() - 0.5) * 1.2;
       const baseVy = (Math.random() - 0.5) * 1.2;
@@ -74,16 +74,12 @@ export default function MonochromeBgCanvas() {
 
     let tick = 0;
     let lastFrameTime = 0;
-    const FRAME_INTERVAL = 28; // ~35 FPS для лёгкой и плавной работы на любых ПК
 
     const draw = (now = 0) => {
       if (isHidden) return;
-      if (lastFrameTime && now - lastFrameTime < FRAME_INTERVAL) {
-        if (!prefersReduced) animId = requestAnimationFrame(draw);
-        return;
-      }
+      const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 16.667, 2) : 1;
       lastFrameTime = now;
-      tick += 1;
+      tick += dt;
       ctx.clearRect(0, 0, width, height);
 
       const isDark = themeRef.current === 'dark';
@@ -96,8 +92,8 @@ export default function MonochromeBgCanvas() {
       if (!prefersReduced) {
         for (let i = 0; i < nodes.length; i += 1) {
           const n = nodes[i];
-          n.x += n.vx;
-          n.y += n.vy;
+          n.x += n.vx * dt;
+          n.y += n.vy * dt;
 
           if (n.x < 0) {
             n.x = 0;
@@ -177,15 +173,10 @@ export default function MonochromeBgCanvas() {
       drawEdgeBucket(highEdges, isDark ? 0.2 : 0.16);
 
       if (packets.length > 0) {
-        ctx.beginPath();
-        for (let k = 0; k < packets.length; k += 2) {
-          const px = packets[k];
-          const py = packets[k + 1];
-          ctx.moveTo(px + 1.5, py);
-          ctx.arc(px, py, 1.5, 0, Math.PI * 2);
-        }
         ctx.fillStyle = `rgba(${rgb}, ${isDark ? 0.45 : 0.38})`;
-        ctx.fill();
+        for (let k = 0; k < packets.length; k += 2) {
+          ctx.fillRect(packets[k] - 1.2, packets[k + 1] - 1.2, 2.4, 2.4);
+        }
       }
 
       // Связи от курсора к ближайшим узлам (одним stroke())

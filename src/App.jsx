@@ -24,6 +24,17 @@ const NewsPage = lazy(() => import('./pages/NewsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 
+const preloadRoutes = () => {
+  import('./pages/LearnPage');
+  import('./pages/CheatsheetsPage');
+  import('./pages/ProjectsPage');
+  import('./pages/AdminPage');
+  import('./pages/CurriculumPage');
+  import('./pages/CareerPage');
+  import('./pages/AboutPage');
+  import('./pages/NewsPage');
+};
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -56,7 +67,11 @@ export default function App() {
     const unsubscribe = subscribeToProgress((nextProgress) => {
       setProgress(nextProgress);
     });
-    return () => unsubscribe();
+    const timer = setTimeout(preloadRoutes, 500);
+    return () => {
+      unsubscribe();
+      clearTimeout(timer);
+    };
   }, []);
 
   const bookmarks = progress.bookmarks || [];
