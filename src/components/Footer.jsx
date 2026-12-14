@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
+import BrandMark from './BrandMark';
 
 export default function Footer() {
   return (
@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-3 lg:gap-8">
           <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 text-[var(--text-primary)]">
-              <ShieldCheck className="h-4 w-4" />
+              <BrandMark className="h-5 w-5 shrink-0" />
               <span className="font-display text-sm font-bold">Cyber Security Hub</span>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .bg { fill: #09090B; stroke: #27272A; }
+    .fg { stroke: #FAFAFA; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #FAFAFA; stroke: #D4D4D8; }
+      .fg { stroke: #09090B; }
+    }
+  </style>
+  <rect class="bg" x="1.5" y="1.5" width="29" height="29" rx="7" stroke-width="1" />
+  <path
+    class="fg"
+    d="M12.5 10H6.5V22H12.5M6.5 16H11.5"
+    fill="none"
+    stroke-width="2.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <line class="fg" x1="16" y1="8.5" x2="16" y2="23.5" stroke-width="2" stroke-linecap="square" />
+  <path
+    class="fg"
+    d="M25.5 10H19.5V22H25.5"
+    fill="none"
+    stroke-width="2.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>

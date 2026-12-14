@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { FastForward, Flame, LogIn, Menu, Moon, ShieldCheck, Snowflake, Sun, UserCheck, X } from 'lucide-react';
+import { FastForward, Flame, LogIn, Menu, Moon, Snowflake, Sun, UserCheck, X } from 'lucide-react';
+import BrandMark from './BrandMark';
 import { isLightTheme, useTheme } from '../context/ThemeContext';
 import { isAdminUser } from '../services/config';
 import { getWeekCalendar, simulateNextDay } from '../services/progressService';
@@ -45,9 +46,7 @@ export default function Header({ progress, user }) {
           onClick={() => setMenuOpen(false)}
           className="flex shrink-0 items-center gap-2.5 text-[var(--text-primary)]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
-            <ShieldCheck className="h-4 w-4" />
-          </span>
+          <BrandMark className="h-8 w-8 shrink-0" />
           <div className="leading-tight">
             <div className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)]">
               Cyber Security
