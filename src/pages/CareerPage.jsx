@@ -25,7 +25,7 @@ export default function CareerPage() {
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
           Шесть ключевых профессий выпускников {COLLEGE_CONFIG.institution}, интерактивный тест
-          профориентации и стажировка в 4-м семестре у компаний-партнёров.
+          профориентации и стажировка в 6-м семестре у компаний-партнёров.
         </p>
       </div>
 

@@ -68,7 +68,7 @@ export default function HomePage({ progress }) {
               01 // УЧЕБНЫЙ ПЛАН
             </div>
             <div className="mt-2.5 font-display text-2xl font-bold text-[var(--text-primary)]">
-              4 семестра · 70% практики
+              6 семестров · 70% практики
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
               Очное обучение на RU / EN с 1-го семестра: от основ сетей и Linux до пентеста, SOC и
@@ -100,7 +100,7 @@ export default function HomePage({ progress }) {
               Кейсы EPAM, APRD и CTF
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-              Аудит корпоративных сетей во 2-м семестре, внутренние CTF-турниры и стажировка в 4-м
+              Аудит корпоративных сетей в 3-м семестре, внутренние CTF-турниры и стажировка в 6-м
               семестре.
             </p>
           </div>
@@ -159,7 +159,7 @@ export default function HomePage({ progress }) {
               to="/curriculum"
               className="btn-secondary mt-4 flex items-center justify-between rounded px-4 py-2.5 text-xs font-semibold"
             >
-              <span>Открыть учебный план (4 семестра)</span>
+              <span>Открыть учебный план (6 семестров)</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

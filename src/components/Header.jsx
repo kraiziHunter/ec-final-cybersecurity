@@ -29,7 +29,7 @@ const NAV_GROUPS = [
     id: 'learning',
     label: 'Обучение',
     items: [
-      { to: '/curriculum', label: 'Программа (4 семестра)' },
+      { to: '/curriculum', label: 'Программа (6 семестров)' },
       { to: '/learn', label: 'Модули и конспекты' },
       { to: '/cheatsheets', label: 'Шпаргалки и команды' },
       { to: '/about', label: 'О направлении и FAQ' },

@@ -55,18 +55,18 @@ export default function AboutPage() {
         <div className="cyber-card flex flex-col justify-between space-y-4 p-6 lg:col-span-6">
           <div>
             <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-              4-семестровая траектория обучения
+              6-семестровая траектория обучения
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-              В 1-м семестре студенты осваивают сети TCP/IP, Linux и основы криптографии. Во 2-м
-              семестре защищают системы и выполняют проект по аудиту корпоративной сети. В 3-м
-              переходят к пентесту, SOC/SIEM, Incident Response и цифровой форензике. 4-й семестр
-              посвящён стажировке у партнёров, сертификации и финальной защите на Demo Day.
+              В 1–2 семестрах студенты осваивают сети TCP/IP, Linux, Python и криптографию. В 3–4
+              семестрах защищают системы, выполняют аудит корпоративной сети и практикуются в пентесте
+              и SOC/SIEM. В 5–6 семестрах переходят к DevSecOps, киберполигону, стажировке у
+              партнёров и финальной защите на Demo Day.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link to="/curriculum" className="btn-primary rounded px-4 py-2 text-xs font-semibold">
-              Учебный план (4 семестра)
+              Учебный план (6 семестров)
             </Link>
             <Link to="/teachers" className="btn-secondary rounded px-4 py-2 text-xs font-semibold">
               Преподаватели

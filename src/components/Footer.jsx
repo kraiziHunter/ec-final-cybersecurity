@@ -30,7 +30,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/curriculum" className="hover:text-[var(--text-primary)] transition-colors">
-                  Учебный план (4 семестра)
+                  Учебный план (6 семестров)
                 </Link>
               </li>
               <li>

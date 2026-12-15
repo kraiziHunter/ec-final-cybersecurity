@@ -20,5 +20,5 @@ export const COLLEGE_CONFIG = {
     'Очное обучение в Бишкеке (языки RU / EN), 70% практики с 1-го семестра, реальные кейсы от компаний-партнёров, диплом государственного образца.',
   practiceShare: '70% практики',
   languages: 'RU / EN',
-  semestersCount: 4,
+  semestersCount: 6,
 };
