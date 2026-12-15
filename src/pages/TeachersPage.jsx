@@ -29,9 +29,18 @@ export default function TeachersPage() {
         {teachers.map((teacher) => (
           <div key={teacher.id} className="cyber-card space-y-4 p-6">
             <div className="flex items-start gap-4">
-              <div className="cyber-soft flex h-12 w-12 shrink-0 items-center justify-center rounded-md font-mono text-sm font-bold text-[var(--text-primary)]">
-                <UserCheck className="h-5 w-5" />
-              </div>
+              {teacher.photo ? (
+                <img
+                  src={teacher.photo}
+                  alt={teacher.name}
+                  loading="lazy"
+                  className="h-14 w-14 shrink-0 rounded-md border border-[var(--border-color)] object-cover object-top"
+                />
+              ) : (
+                <div className="cyber-soft flex h-14 w-14 shrink-0 items-center justify-center rounded-md font-mono text-sm font-bold text-[var(--text-primary)]">
+                  <UserCheck className="h-5 w-5" />
+                </div>
+              )}
               <div>
                 <div className="font-mono text-[11px] font-semibold text-[var(--text-muted)]">
                   {teacher.role}

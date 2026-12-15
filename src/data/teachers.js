@@ -9,7 +9,8 @@ export const TEACHERS_DATA = [
   {
     id: 'teacher-2',
     role: 'Преподаватель сетей и операционных систем',
-    name: 'Aibek u. D.',
+    name: 'Доолос Айбек уулу (Aibek u. D.)',
+    photo: '/teachers/aibek.jpeg',
     subjects: ['Computer Networks', 'Operating Systems'],
     background: 'Преподаёт компьютерные сети и архитектуру операционных систем в группе CS-1-25.',
   },
@@ -23,7 +24,8 @@ export const TEACHERS_DATA = [
   {
     id: 'teacher-4',
     role: 'Преподаватель веб-разработки',
-    name: 'Ulanov Eldar',
+    name: 'Эльдар Уланов (Ulanov Eldar)',
+    photo: '/teachers/ulanov.jpeg',
     subjects: ['Web Programming 1'],
     background: 'Обучает основам веб-программирования и построения клиент-серверных приложений.',
   },
@@ -37,14 +39,16 @@ export const TEACHERS_DATA = [
   {
     id: 'teacher-6',
     role: 'Преподаватель английского языка и куратор',
-    name: 'Uysal Z.',
+    name: 'Зумрад Уйсал (Uysal Z.)',
+    photo: '/teachers/uysal.jpeg',
     subjects: ['English Language', 'Advisory hour'],
     background: 'Языковая подготовка (English Language) и проведение кураторских часов в группе CS-1-25.',
   },
   {
     id: 'teacher-7',
     role: 'Преподаватель английского языка',
-    name: 'Biygeldieva Zh.',
+    name: 'Жылдыз Бийгельдиева (Biygeldieva Zh.)',
+    photo: '/teachers/biygeldieva.jpeg',
     subjects: ['English Language'],
     background: 'Языковая подготовка по английскому языку (English Language) для группы CS-1-25.',
   },
