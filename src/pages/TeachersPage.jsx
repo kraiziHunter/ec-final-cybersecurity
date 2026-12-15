@@ -21,39 +21,41 @@ export default function TeachersPage() {
           Преподавательский состав направления
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-          Реальные преподаватели и дисциплины по расписанию группы CS-1-25 ({COLLEGE_CONFIG.department}).
+          Преподаватели и дисциплины направления «Кибербезопасность» (группа CS-1-25).
         </p>
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
         {teachers.map((teacher) => (
-          <div key={teacher.id} className="cyber-card space-y-4 p-6">
+          <div key={teacher.id} className="cyber-card flex flex-col justify-between gap-4 p-5 sm:p-6">
             <div className="flex items-start gap-4">
               {teacher.photo ? (
-                <img
-                  src={teacher.photo}
-                  alt={teacher.name}
-                  loading="lazy"
-                  className="h-14 w-14 shrink-0 rounded-md border border-[var(--border-color)] object-cover object-top"
-                />
+                <div className="h-24 w-20 shrink-0 overflow-hidden rounded border border-[var(--border-color)] bg-[var(--bg-secondary)] sm:h-28 sm:w-24">
+                  <img
+                    src={teacher.photo}
+                    alt={teacher.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
               ) : (
-                <div className="cyber-soft flex h-14 w-14 shrink-0 items-center justify-center rounded-md font-mono text-sm font-bold text-[var(--text-primary)]">
-                  <UserCheck className="h-5 w-5" />
+                <div className="cyber-soft flex h-24 w-20 shrink-0 items-center justify-center rounded font-mono text-sm font-bold text-[var(--text-primary)] sm:h-28 sm:w-24">
+                  <UserCheck className="h-6 w-6" />
                 </div>
               )}
-              <div>
+
+              <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="font-mono text-[11px] font-semibold text-[var(--text-muted)]">
                   {teacher.role}
                 </div>
-                <h2 className="mt-0.5 font-display text-lg font-bold text-[var(--text-primary)]">
+                <h2 className="font-display text-base font-bold leading-snug text-[var(--text-primary)] sm:text-lg">
                   {teacher.name}
                 </h2>
+                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {teacher.background}
+                </p>
               </div>
             </div>
-
-            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-              {teacher.background}
-            </p>
 
             <div className="space-y-1.5 border-t border-[var(--border-color)] pt-3">
               <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-[var(--text-muted)]">
