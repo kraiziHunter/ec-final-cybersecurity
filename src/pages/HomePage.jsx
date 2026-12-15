@@ -71,8 +71,8 @@ export default function HomePage({ progress }) {
               6 семестров · 70% практики
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-              Очное обучение на RU / EN с 1-го семестра: от основ сетей и Linux до пентеста, SOC и
-              диплома государственного образца.
+              1–2 семестры — программа 10–11 классов и базовый IT-старт; 3–6 семестры — профиль: сети,
+              Linux, аудит, пентест, SOC и диплом гос. образца.
             </p>
           </div>
 

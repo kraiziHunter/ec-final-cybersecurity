@@ -24,7 +24,7 @@ export default function CurriculumPage({ bookmarks = [], onToggleBookmark }) {
           Учебный план направления «Кибербезопасность»
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-          Официальная программа E|C Engineering College на 6 семестров: 70% практики с 1-го семестра.
+          1–2 семестры — программа 10–11 классов, 3–6 семестры — профильная кибербезопасность (70% практики).
         </p>
       </div>
 
