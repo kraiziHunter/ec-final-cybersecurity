@@ -21,7 +21,7 @@ export default function TeachersPage() {
           Преподавательский состав направления
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-          Профили специализаций преподавателей {COLLEGE_CONFIG.department}.
+          Реальные преподаватели и дисциплины по расписанию группы CS-1-25 ({COLLEGE_CONFIG.department}).
         </p>
       </div>
 
