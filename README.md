@@ -30,6 +30,13 @@
 - React, Vite, React Router
 - Tailwind CSS, Lucide Icons
 - Web Crypto API
+- Firebase (Auth + Cloud Firestore + Hosting)
+
+## Как запустить
+```bash
+npm install
+npm run dev
+```
 
 ## Про использование ИИ
 ИИ использовался для работы с React, Vite, React Router, Tailwind CSS, Lucide Icons и Web Crypto API, а также чтобы быстрее написать большой объем кода.

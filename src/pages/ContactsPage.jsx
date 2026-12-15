@@ -152,6 +152,24 @@ export default function ContactsPage() {
               >
                 <span>{COLLEGE_CONFIG.instagram}</span>
               </a>
+              <a
+                href="https://2gis.kg/bishkek/search/%D0%A1%D1%83%D1%85%D1%8D-%D0%91%D0%B0%D1%82%D0%BE%D1%80%D0%B0%2023"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary inline-flex items-center gap-1.5 rounded px-3.5 py-2 text-xs font-semibold"
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                <span>2GIS карта</span>
+              </a>
+              <a
+                href="https://maps.google.com/?q=42.8339,74.6184"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary inline-flex items-center gap-1.5 rounded px-3.5 py-2 text-xs font-semibold"
+              >
+                <span>Google Maps</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         </div>
