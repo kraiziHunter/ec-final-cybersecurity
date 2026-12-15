@@ -19,6 +19,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'));
 const AuthPage = lazy(() => import('./pages/AuthPage'));
 const CareerPage = lazy(() => import('./pages/CareerPage'));
 const CheatsheetsPage = lazy(() => import('./pages/CheatsheetsPage'));
+const ContactsPage = lazy(() => import('./pages/ContactsPage'));
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage'));
 const CyberLabPage = lazy(() => import('./pages/CyberLabPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
@@ -27,6 +28,7 @@ const NewsDetailPage = lazy(() => import('./pages/NewsDetailPage'));
 const NewsPage = lazy(() => import('./pages/NewsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const TeachersPage = lazy(() => import('./pages/TeachersPage'));
 
 const preloadRoutes = () => {
   import('./pages/LearnPage');
@@ -39,6 +41,8 @@ const preloadRoutes = () => {
   import('./pages/CareerPage');
   import('./pages/AboutPage');
   import('./pages/NewsPage');
+  import('./pages/TeachersPage');
+  import('./pages/ContactsPage');
 };
 
 function ScrollToTop() {
@@ -267,6 +271,8 @@ export default function App() {
                 }
               />
               <Route path="/news/:id" element={<NewsDetailPage />} />
+              <Route path="/teachers" element={<TeachersPage />} />
+              <Route path="/contacts" element={<ContactsPage />} />
               <Route path="/auth" element={<AuthPage user={user} onAuthChange={setUser} />} />
               <Route
                 path="/dashboard"

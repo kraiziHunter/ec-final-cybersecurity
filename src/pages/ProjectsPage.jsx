@@ -4,7 +4,13 @@ import { Code2, Flag, Trophy } from 'lucide-react';
 import CtfArena from '../components/CtfArena';
 import { getCtfData, getProjects } from '../services/contentService';
 
-const PROJECT_FILTERS = ['Все', 'Сетевая безопасность', 'Web Security', 'Криптография', 'Инструменты'];
+const PROJECT_FILTERS = [
+  'Все',
+  'Сетевая безопасность',
+  'SOC и Форензика',
+  'Веб-безопасность',
+  'CTF и Инструменты',
+];
 
 export default function ProjectsPage({ user, ctfSolvedIds = [], onCtfSolved }) {
   const { hash } = useLocation();

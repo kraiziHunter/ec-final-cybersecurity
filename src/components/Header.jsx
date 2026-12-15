@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import BrandMark from './BrandMark';
 import { isLightTheme, useTheme } from '../context/ThemeContext';
+import { COLLEGE_CONFIG } from '../data/collegeConfig';
 import { isAdminUser } from '../services/config';
 import { getWeekCalendar, simulateNextDay } from '../services/progressService';
 
@@ -26,6 +27,7 @@ const NAV_LINKS = [
   { to: '/career', label: 'Карьера' },
   { to: '/projects', label: 'Проекты и CTF' },
   { to: '/news', label: 'Новости' },
+  { to: '/contacts', label: 'Контакты' },
 ];
 
 export default function Header({ progress, user, onOpenPalette }) {
@@ -60,10 +62,10 @@ export default function Header({ progress, user, onOpenPalette }) {
           <BrandMark className="h-8 w-8 shrink-0" />
           <div className="leading-tight">
             <div className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)]">
-              Cyber Security
+              {COLLEGE_CONFIG.departmentShort}
             </div>
             <div className="font-mono text-[10px] text-[var(--text-muted)]">
-              Hub &amp; Defense Lab
+              {COLLEGE_CONFIG.institution}
             </div>
           </div>
         </Link>

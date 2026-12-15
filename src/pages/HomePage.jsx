@@ -4,9 +4,10 @@ import { ArrowRight, Calendar, Terminal } from 'lucide-react';
 import DailyChallenge from '../components/DailyChallenge';
 import HeroTerminal from '../components/HeroTerminal';
 import LiveCveFeed from '../components/LiveCveFeed';
+import { COLLEGE_CONFIG } from '../data/collegeConfig';
 import { getNews } from '../services/contentService';
 
-const STACK_TAGS = ['Linux', 'Network Security', 'AppSec', 'Cryptography', 'SOC'];
+const STACK_TAGS = ['TCP/IP & OSI', 'Kali Linux', 'OWASP Top 10', 'SIEM / SOC', 'Forensics'];
 
 export default function HomePage({ progress }) {
   const [latestNews, setLatestNews] = useState([]);
@@ -22,17 +23,17 @@ export default function HomePage({ progress }) {
           <div className="space-y-5 lg:col-span-6">
             <div className="inline-flex items-center gap-2 border-b border-[var(--border-color)] pb-1.5 font-mono text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <span>CYBERSEC HUB &amp; DEFENSE LAB</span>
+              <span>
+                {COLLEGE_CONFIG.institution} · Бишкек · {COLLEGE_CONFIG.languages}
+              </span>
             </div>
 
             <h1 className="font-display text-3xl font-extrabold leading-[1.12] text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
-              Кибербезопасность: защита сетей, кода и инфраструктуры
+              {COLLEGE_CONFIG.department}
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Учебный портал направления «Кибербезопасность» и браузерная лаборатория{' '}
-              <span className="font-semibold text-[var(--text-primary)]">Cyber Lab</span>.
-              Практический разбор уязвимостей, Linux-администрирование и реагирование на инциденты.
+              {COLLEGE_CONFIG.highlights}
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
@@ -44,10 +45,10 @@ export default function HomePage({ progress }) {
                 <span>Открыть Cyber Lab</span>
               </Link>
               <Link
-                to="/curriculum"
+                to="/contacts#apply"
                 className="btn-secondary inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-semibold sm:text-sm"
               >
-                <span>Программа обучения</span>
+                <span>Поступить на направление</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -64,13 +65,14 @@ export default function HomePage({ progress }) {
         <div className="grid divide-y divide-[var(--border-color)] border border-[var(--border-color)] bg-[var(--bg-elevated)] md:grid-cols-3 md:divide-x md:divide-y-0">
           <div className="p-5 sm:p-6">
             <div className="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-              01 // ПРОГРАММА
+              01 // УЧЕБНЫЙ ПЛАН
             </div>
             <div className="mt-2.5 font-display text-2xl font-bold text-[var(--text-primary)]">
-              3 уровня · 80% практики
+              4 семестра · 70% практики
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-              Пошаговый трек от основ Linux и сетей до анализа веб-уязвимостей и SOC.
+              Очное обучение на RU / EN с 1-го семестра: от основ сетей и Linux до пентеста, SOC и
+              диплома государственного образца.
             </p>
           </div>
 
@@ -92,13 +94,14 @@ export default function HomePage({ progress }) {
 
           <div className="p-5 sm:p-6">
             <div className="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-              03 // ПРАКТИКА И CTF
+              03 // СТАЖИРОВКИ И DEMO DAY
             </div>
             <div className="mt-2.5 font-display text-xl font-bold text-[var(--text-primary)]">
-              Лаборатории + Сборная CTF
+              Кейсы EPAM, APRD и CTF
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-              Практика в изолированных стендах, хакатоны и победы на турнирах (1 место Cyber Cup).
+              Аудит корпоративных сетей во 2-м семестре, внутренние CTF-турниры и стажировка в 4-м
+              семестре.
             </p>
           </div>
         </div>
@@ -118,7 +121,7 @@ export default function HomePage({ progress }) {
             <div>
               <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
                 <div className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase">
-                  Лента событий и разборов
+                  Новости направления
                 </div>
                 <Link
                   to="/news"
@@ -153,10 +156,10 @@ export default function HomePage({ progress }) {
             </div>
 
             <Link
-              to="/cyber-lab"
+              to="/curriculum"
               className="btn-secondary mt-4 flex items-center justify-between rounded px-4 py-2.5 text-xs font-semibold"
             >
-              <span>Запустить браузерные инструменты Cyber Lab</span>
+              <span>Открыть учебный план (4 семестра)</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

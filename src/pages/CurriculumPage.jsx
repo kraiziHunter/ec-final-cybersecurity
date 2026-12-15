@@ -18,13 +18,13 @@ export default function CurriculumPage({ bookmarks = [], onToggleBookmark }) {
       <div className="max-w-3xl">
         <span className="cyber-soft inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
           <BookOpen className="h-3.5 w-3.5" />
-          ПРОГРАММА ОБУЧЕНИЯ
+          ПРОГРАММА ОБУЧЕНИЯ · 4 СЕМЕСТРА
         </span>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
-          Интерактивная программа по уровням
+          Учебный план направления «Кибербезопасность»
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-          Переключайте уровни, чтобы изучить модули, темы и используемые инструменты.
+          Официальная программа E|C Engineering College на 4 семестра: 70% практики с 1-го семестра.
         </p>
       </div>
 

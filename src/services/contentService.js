@@ -1,9 +1,11 @@
+import { CONFIRMED_PARTNERS, GRADUATE_ROLES } from '../data/career';
 import { CURRICULUM_DATA } from '../data/curriculum';
 import { CVE_FALLBACK } from '../data/cveFallback';
 import { FAQ_DATA } from '../data/faq';
 import { NEWS_DATA } from '../data/news';
 import { CTF_ACHIEVEMENTS, CTF_CATEGORIES, PROJECTS_DATA } from '../data/projects';
 import { HYGIENE_TIPS, PHISHING_CASES } from '../data/securityLab';
+import { TEACHERS_DATA } from '../data/teachers';
 import { USE_REMOTE_DB } from './config';
 
 export async function getNews() {
@@ -34,6 +36,17 @@ export async function getCtfData() {
 
 export async function getCurriculum() {
   return CURRICULUM_DATA;
+}
+
+export async function getCareerData() {
+  return {
+    roles: GRADUATE_ROLES,
+    partners: CONFIRMED_PARTNERS,
+  };
+}
+
+export async function getTeachers() {
+  return TEACHERS_DATA;
 }
 
 export async function getFaq() {

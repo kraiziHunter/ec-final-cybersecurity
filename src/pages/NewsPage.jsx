@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark, Calendar, Newspaper } from 'lucide-react';
 import { getNews } from '../services/contentService';
 
-const NEWS_FILTERS = ['Все', 'Разборы', 'События', 'Достижения', 'Анонсы'];
+const NEWS_FILTERS = ['Все', 'Анонсы', 'События', 'Достижения'];
 
 export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
   const [news, setNews] = useState([]);
@@ -24,10 +24,10 @@ export default function NewsPage({ bookmarks = [], onToggleBookmark }) {
           НОВОСТИ И СОБЫТИЯ
         </span>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
-          Лента событий направления
+          Новости E|C · Кибербезопасность
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-          Хакатоны, воркшопы, победы на олимпиадах и открытые мероприятия.
+          Набор абитуриентов, грантовые конкурсы, внутренние CTF-турниры, Demo Day и дни открытых дверей.
         </p>
       </div>
 
