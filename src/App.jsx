@@ -225,9 +225,24 @@ export default function App() {
               <Routes>
               <Route path="/" element={<HomePage progress={progress} />} />
               <Route path="/learn" element={<LearnPage progress={progress} />} />
+              <Route path="/modules" element={<LearnPage progress={progress} />} />
               <Route path="/cheatsheets" element={<CheatsheetsPage />} />
               <Route
                 path="/cyber-lab"
+                element={
+                  <CyberLabPage
+                    studiedIds={studiedIds}
+                    onToggleStudied={handleToggleStudied}
+                    onPasswordChecked={handlePasswordChecked}
+                    onCryptoUsed={handleCryptoUsed}
+                    onQuizCompleted={handleQuizCompleted}
+                    bookmarks={bookmarks}
+                    onToggleBookmark={handleToggleBookmark}
+                  />
+                }
+              />
+              <Route
+                path="/lab"
                 element={
                   <CyberLabPage
                     studiedIds={studiedIds}

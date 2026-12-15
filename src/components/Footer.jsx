@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import BrandMark from './BrandMark';
+import BrandLogo from './BrandLogo';
 import { COLLEGE_CONFIG } from '../data/collegeConfig';
 
 export default function Footer() {
@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-3 lg:gap-8">
           <div className="col-span-2 lg:col-span-1 space-y-2.5">
             <div className="flex items-center gap-2 text-[var(--text-primary)]">
-              <BrandMark className="h-5 w-5 shrink-0" />
+              <BrandLogo className="h-6 w-6 shrink-0" />
               <span className="font-display text-sm font-bold">{COLLEGE_CONFIG.institution}</span>
             </div>
             <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -69,6 +69,11 @@ export default function Footer() {
               <li>
                 <Link to="/contacts" className="hover:text-[var(--text-primary)] transition-colors">
                   Контакты и заявка
+                </Link>
+              </li>
+              <li>
+                <Link to="/admin" className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">
+                  Для преподавателей / Админ
                 </Link>
               </li>
             </ul>
