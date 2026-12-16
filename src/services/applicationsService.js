@@ -1,4 +1,6 @@
+import { doc, setDoc } from 'firebase/firestore';
 import { USE_REMOTE_DB } from './config';
+import { db } from './firebase';
 
 const APPLICATIONS_STORAGE_KEY = 'ec_cyber_applications_v1';
 
@@ -13,8 +15,8 @@ export async function submitApplication(data) {
     createdAt: new Date().toISOString(),
   };
 
-  if (USE_REMOTE_DB) {
-    // Точка интеграции с Firestore/Supabase при необходимости
+  if (USE_REMOTE_DB && db) {
+    await setDoc(doc(db, 'applications', entry.id), entry);
   }
 
   try {
