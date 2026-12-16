@@ -144,7 +144,7 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
           </p>
         </div>
 
-        <div className="cyber-soft min-w-[230px] flex-1 space-y-2 rounded-xl p-4 sm:flex-none">
+        <div className="cyber-soft min-w-0 sm:min-w-[230px] flex-1 space-y-2 rounded-xl p-4 sm:flex-none">
           <div className="flex items-center justify-between font-mono text-xs">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
               <Trophy className="h-3.5 w-3.5" />

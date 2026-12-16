@@ -276,7 +276,7 @@ export default function UrlInspector() {
               setCleanedCopied(false);
             }}
             placeholder="https://example.com/path?utm_source=..."
-            className="cyber-input min-w-[240px] flex-1 rounded-lg px-3.5 py-2.5 font-mono text-xs"
+            className="cyber-input min-w-0 sm:min-w-[240px] flex-1 rounded-lg px-3.5 py-2.5 font-mono text-xs"
           />
 
           <button

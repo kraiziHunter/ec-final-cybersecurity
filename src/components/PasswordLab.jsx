@@ -264,7 +264,7 @@ export default function PasswordLab({ onPasswordChecked }) {
         </div>
 
         <div className="relative mt-2 flex flex-wrap gap-2">
-          <div className="relative min-w-[220px] flex-1">
+          <div className="relative min-w-0 sm:min-w-[220px] flex-1">
             <input
               id="pw-lab-input"
               type={showPw ? 'text' : 'password'}

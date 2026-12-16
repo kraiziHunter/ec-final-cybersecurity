@@ -289,7 +289,7 @@ export default function Header({ progress, user, onOpenPalette }) {
           {streakOpen && (
             <div
               style={{ backgroundColor: 'var(--bg-primary)' }}
-              className="cyber-card absolute top-12 right-0 z-50 w-72 space-y-3 p-4 shadow-lg"
+              className="cyber-card absolute top-12 right-0 z-50 w-72 max-w-[calc(100vw-2rem)] space-y-3 p-4 shadow-lg"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-2">
                 <span className="font-mono text-xs font-bold text-[var(--text-primary)]">

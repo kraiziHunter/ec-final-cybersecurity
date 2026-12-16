@@ -287,7 +287,7 @@ export default function NetworkLab() {
       {subTab === 'cidr' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="min-w-[240px] flex-1">
+            <div className="min-w-0 sm:min-w-[240px] flex-1">
               <label htmlFor="cidr-input" className="block text-xs text-[var(--text-secondary)]">
                 Введите IPv4 адрес и префикс CIDR
               </label>
