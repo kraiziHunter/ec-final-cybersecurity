@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Globe, KeyRound, Lock, MailWarning, Network, ShieldAlert, Terminal } from 'lucide-react';
+import { FileCode2, Globe, KeyRound, Lock, MailWarning, Network, ShieldAlert, Terminal } from 'lucide-react';
 import CryptoToolkit from '../components/CryptoToolkit';
+import HeadersInspector from '../components/HeadersInspector';
 import HygieneCards from '../components/HygieneCards';
 import LiveCveFeed from '../components/LiveCveFeed';
 import NetworkLab from '../components/NetworkLab';
@@ -16,6 +17,7 @@ const LAB_TABS = [
   { id: 'crypto', label: '4. Крипто-песочница', icon: Lock },
   { id: 'cve', label: '5. Радар CVE', icon: ShieldAlert },
   { id: 'network', label: '6. Сеть и Firewall', icon: Network },
+  { id: 'headers', label: '7. HTTP-заголовки', icon: FileCode2 },
 ];
 
 export default function CyberLabPage({
@@ -50,7 +52,7 @@ export default function CyberLabPage({
       <div className="border-b border-[var(--border-color)] pb-5">
         <div className="cyber-soft inline-flex items-center gap-2 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
           <Terminal className="h-3.5 w-3.5" />
-          <span>CYBER SECURITY HUB &amp; LAB // 6 ИНСТРУМЕНТОВ</span>
+          <span>CYBER SECURITY HUB &amp; LAB // 7 ИНСТРУМЕНТОВ</span>
         </div>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
           Открытая лаборатория безопасности и «Безопасность для всех»
@@ -96,6 +98,7 @@ export default function CyberLabPage({
           />
         )}
         {activeTool === 'network' && <NetworkLab />}
+        {activeTool === 'headers' && <HeadersInspector />}
       </div>
 
       <section className="border-t border-[var(--border-color)] pt-8">
