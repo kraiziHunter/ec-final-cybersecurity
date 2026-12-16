@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Flame, Sparkles, Terminal, XCircle } from 'lucide-react';
+import { CheckCircle2, Sparkles, Terminal, XCircle } from 'lucide-react';
 import { getDailyChallengeForDate } from '../data/dailyChallenges';
 import { getCustomDailyChallenges, subscribeToAdminTasks } from '../services/adminTasksService';
 import { getLogicalDate, recordXpActivity } from '../services/progressService';
@@ -52,16 +52,6 @@ export default function DailyChallenge({ progress }) {
           </div>
 
           <div className="flex items-center gap-2 font-mono text-xs">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-semibold ${
-                alreadyDone
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500'
-                  : 'border-red-500/40 bg-red-500/10 text-red-500'
-              }`}
-            >
-              <Flame className="h-3.5 w-3.5 text-orange-500 fill-orange-500/25" />
-              <span>{alreadyDone ? 'Выполнено сегодня ✓' : `+${challenge.xp} XP`}</span>
-            </span>
           </div>
         </div>
 
