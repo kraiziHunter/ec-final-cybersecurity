@@ -114,19 +114,19 @@ export default function Header({ progress, user, onOpenPalette }) {
       style={{ backgroundColor: 'var(--bg-header)' }}
       className="theme-transition sticky top-0 z-40 border-b border-[var(--border-color)]"
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
         {/* Бренд */}
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="flex shrink-0 items-center gap-2.5 text-[var(--text-primary)]"
+          className="flex min-w-0 items-center gap-2 text-[var(--text-primary)] sm:shrink-0 sm:gap-2.5"
         >
-          <BrandLogo className="h-8 w-8 shrink-0" />
-          <div className="leading-tight">
-            <div className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)]">
+          <BrandLogo className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
+          <div className="min-w-0 leading-tight">
+            <div className="truncate font-display text-xs font-bold tracking-tight text-[var(--text-primary)] sm:text-sm">
               {COLLEGE_CONFIG.departmentShort}
             </div>
-            <div className="font-mono text-[10px] text-[var(--text-muted)]">
+            <div className="hidden truncate font-mono text-[10px] text-[var(--text-muted)] sm:block">
               {COLLEGE_CONFIG.institution}
             </div>
           </div>
@@ -215,14 +215,14 @@ export default function Header({ progress, user, onOpenPalette }) {
         </nav>
 
         {/* Правый блок утилит */}
-        <div className="relative flex items-center gap-1.5 sm:gap-2">
+        <div className="relative flex shrink-0 items-center gap-1.5 sm:gap-2">
           {onOpenPalette && (
             <button
               type="button"
               onClick={onOpenPalette}
               title="Поиск по сайту (Ctrl+K)"
               aria-label="Поиск по сайту (Ctrl+K)"
-              className="btn-secondary flex h-9 w-9 items-center justify-center rounded cursor-pointer"
+              className="btn-secondary flex h-8 w-8 items-center justify-center rounded cursor-pointer sm:h-9 sm:w-9"
             >
               <Search strokeWidth={1.75} className="h-4 w-4" />
             </button>
@@ -232,11 +232,11 @@ export default function Header({ progress, user, onOpenPalette }) {
             type="button"
             onClick={() => setStreakOpen((prev) => !prev)}
             aria-label="Прогресс и ударный режим"
-            className={`inline-flex h-9 items-center gap-1.5 rounded px-2.5 font-mono text-xs font-semibold cursor-pointer ${
+            className={`inline-flex h-8 shrink-0 items-center gap-1 rounded px-2 font-mono text-[11px] font-semibold whitespace-nowrap cursor-pointer sm:h-9 sm:gap-1.5 sm:px-2.5 sm:text-xs ${
               completedToday ? 'btn-primary' : 'btn-secondary'
             }`}
           >
-            <Flame strokeWidth={1.75} className="h-4 w-4 shrink-0 text-orange-500" />
+            <Flame strokeWidth={1.75} className="h-3.5 w-3.5 shrink-0 text-orange-500 sm:h-4 sm:w-4" />
             <span>{streakDays} дн.</span>
           </button>
 
@@ -245,7 +245,7 @@ export default function Header({ progress, user, onOpenPalette }) {
             onClick={toggleTheme}
             aria-label={themeAriaLabel}
             title={themeAriaLabel}
-            className="btn-secondary flex h-9 w-9 items-center justify-center rounded cursor-pointer"
+            className="btn-secondary flex h-8 w-8 items-center justify-center rounded cursor-pointer sm:h-9 sm:w-9"
           >
             {isLight ? (
               <Moon strokeWidth={1.75} className="h-4 w-4" />
@@ -277,7 +277,7 @@ export default function Header({ progress, user, onOpenPalette }) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={menuOpen}
-            className="btn-secondary flex h-9 w-9 items-center justify-center rounded lg:hidden cursor-pointer"
+            className="btn-secondary flex h-8 w-8 items-center justify-center rounded lg:hidden cursor-pointer sm:h-9 sm:w-9"
           >
             {menuOpen ? (
               <X strokeWidth={1.75} className="h-4 w-4" />
