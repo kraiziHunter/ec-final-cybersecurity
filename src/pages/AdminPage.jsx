@@ -234,7 +234,7 @@ export default function AdminPage({ user, progress, onSolveAllCtf, onResetAllCtf
   const handleResetAll = () => {
     resetAnonymousProgress();
     if (onResetAllCtf) onResetAllCtf();
-    showStatus(false, 'Прогресс модулей, стрика и CTF сброшен.');
+    showStatus(false, 'Прогресс модулей и CTF сброшен.');
   };
 
   const ctfCustomPresets = (snapshot.customPresets || []).filter((p) => p.type === 'ctf');
@@ -297,7 +297,7 @@ export default function AdminPage({ user, progress, onSolveAllCtf, onResetAllCtf
             Быстрые кнопки заполнения прогресса (для проверки и демо)
           </h2>
           <span className="font-mono text-[11px] text-[var(--text-muted)]">
-            XP: {progress?.xp || 0} · Стрик: {progress?.streakDays || 0} дн.
+            Опыт: {progress?.xp || 0} XP
           </span>
         </div>
         <div className="flex flex-wrap gap-2">

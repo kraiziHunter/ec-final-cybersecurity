@@ -174,7 +174,7 @@ export default function CtfArena({ user, solvedIds = [], onSolve }) {
       {!user && (
         <div className="cyber-soft flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-2.5 text-xs">
           <span className="text-[var(--text-secondary)]">
-            Обезличенный режим: прогресс CTF, стрики и XP автоматически сохраняются в этом браузере.
+            Обезличенный режим: прогресс CTF и XP автоматически сохраняются в этом браузере.
           </span>
         </div>
       )}

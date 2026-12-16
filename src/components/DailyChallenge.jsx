@@ -60,7 +60,7 @@ export default function DailyChallenge({ progress }) {
               }`}
             >
               <Flame className="h-3.5 w-3.5 text-orange-500 fill-orange-500/25" />
-              <span>{alreadyDone ? 'Выполнено сегодня ✓' : `+${challenge.xp} XP и стрик`}</span>
+              <span>{alreadyDone ? 'Выполнено сегодня ✓' : `+${challenge.xp} XP`}</span>
             </span>
           </div>
         </div>

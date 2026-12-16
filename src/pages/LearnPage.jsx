@@ -56,7 +56,7 @@ export default function LearnPage({ progress }) {
         </h1>
         <p className="mt-1.5 max-w-3xl text-sm text-[var(--text-secondary)]">
           Изучите структурированные конспекты с примерами команд и пройдите мини-тест в конце модуля,
-          чтобы получить XP и продлить ежедневный стрик.
+          чтобы получить XP и закрепить материал.
         </p>
       </div>
 
