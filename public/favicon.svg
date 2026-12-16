@@ -1,23 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <style>
-    .bg { fill: #09090B; stroke: #27272A; }
-    .fg { stroke: #FAFAFA; }
-    .node { fill: #FAFAFA; }
+    .mark { fill: #FFFFFF; }
     @media (prefers-color-scheme: light) {
-      .bg { fill: #FAFAFA; stroke: #D4D4D8; }
-      .fg { stroke: #09090B; }
-      .node { fill: #09090B; }
+      .mark { fill: #111113; }
     }
   </style>
-  <rect class="bg" x="1.5" y="1.5" width="29" height="29" rx="7" stroke-width="1" />
-  <path
-    class="fg"
-    d="M8.5 11L13.5 16L8.5 21"
-    fill="none"
-    stroke-width="2.2"
-    stroke-linecap="square"
-    stroke-linejoin="miter"
-  />
-  <line class="fg" x1="15.5" y1="21" x2="22.5" y2="21" stroke-width="2.2" stroke-linecap="square" />
-  <rect class="node" x="19" y="10" width="4" height="4" rx="1" />
+  <rect class="mark" x="4" y="7" width="10.5" height="3.5" />
+  <rect class="mark" x="4" y="14.25" width="10.5" height="3.5" />
+  <rect class="mark" x="4" y="21.5" width="10.5" height="3.5" />
+  <path class="mark" d="M17.5 7H28V10.5H21V21.5H28V25H17.5V7Z" />
 </svg>
