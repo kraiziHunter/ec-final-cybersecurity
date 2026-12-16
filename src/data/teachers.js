@@ -37,7 +37,8 @@ export const TEACHERS_DATA = [
   {
     id: 'teacher-5',
     role: 'Преподаватель математики и AI-инструментов',
-    name: 'Zhumataeva Diana',
+    name: 'Жибек Алыкулова (Jibek Alykulova)',
+    photo: '/teachers/alykulova.jpg',
     subjects: ['Professional Mathematics', 'AI Tools'],
     background:
       'Преподаёт профессиональную математику для IT и прикладное использование современных AI-инструментов в работе.',
