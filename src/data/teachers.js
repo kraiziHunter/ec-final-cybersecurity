@@ -3,7 +3,7 @@ export const TEACHERS_DATA = [
   {
     id: 'teacher-1',
     role: 'Преподаватель информационной безопасности',
-    name: 'Mazhitov D.',
+    name: 'Дастан Мажитов (Mazhitov Dastan)',
     subjects: ['Fundamentals of Information Security'],
     background:
       'Ведёт профильный курс «Основы информационной безопасности»: модели угроз, базовая криптография и защита корпоративных систем.',
@@ -20,7 +20,7 @@ export const TEACHERS_DATA = [
   {
     id: 'teacher-3',
     role: 'Преподаватель программирования на Python',
-    name: 'Berdibekova Aizada',
+    name: 'Айзада Бердибекова (Berdibekova Aizada)',
     subjects: ['Python Programming'],
     background:
       'Обучает программированию на Python, работе со структурами данных, скриптами автоматизации и обработке логов.',
@@ -64,7 +64,7 @@ export const TEACHERS_DATA = [
   {
     id: 'teacher-8',
     role: 'Преподаватель английского языка',
-    name: 'Tentiev Zh.',
+    name: 'Жайкар Тентиев (Tentiev Zhaikar)',
     subjects: ['English Language'],
     background:
       'Ведёт занятия по английскому языку для студентов направления «Кибербезопасность» в группе CS-1-25.',
