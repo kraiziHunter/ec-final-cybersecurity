@@ -36,12 +36,12 @@ export const TEACHERS_DATA = [
   },
   {
     id: 'teacher-5',
-    role: 'Преподаватель математики и AI-инструментов',
+    role: 'Преподаватель менеджмента и проектного управления',
     name: 'Жибек Алыкулова (Jibek Alykulova)',
     photo: '/teachers/alykulova.jpg',
-    subjects: ['Professional Mathematics', 'AI Tools'],
+    subjects: ['IT Management', 'Project Management'],
     background:
-      'Преподаёт профессиональную математику для IT и прикладное использование современных AI-инструментов в работе.',
+      'Преподаёт менеджмент, управление IT-проектами, командную работу и организацию бизнес-процессов.',
   },
   {
     id: 'teacher-6',
