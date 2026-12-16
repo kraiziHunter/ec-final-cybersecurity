@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   CheckSquare,
   Flag,
+  Languages,
   LogOut,
   Save,
   Settings,
@@ -15,6 +16,7 @@ import {
   Trophy,
   User,
 } from 'lucide-react';
+import { LANGUAGES, useLanguage } from '../context/LanguageContext';
 import { CTF_CHALLENGES, CTF_TOTAL_POINTS } from '../data/ctfChallenges';
 import {
   getUserDashboardData,
@@ -32,14 +34,15 @@ const CHECKLIST_MODULES = [
 ];
 
 const DASHBOARD_TABS = [
-  { id: 'overview', label: 'Профиль и трек', icon: User },
-  { id: 'progress', label: 'Cyber Lab & CTF', icon: Trophy },
-  { id: 'saved', label: 'Закладки и заметки', icon: Bookmark },
-  { id: 'settings', label: 'Настройки', icon: Settings },
+  { id: 'overview', labelKey: 'dash.overview', icon: User },
+  { id: 'progress', labelKey: 'dash.progress', icon: Trophy },
+  { id: 'saved', labelKey: 'dash.saved', icon: Bookmark },
+  { id: 'settings', labelKey: 'dash.settings', icon: Settings },
 ];
 
 export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) {
   const navigate = useNavigate();
+  const { lang, setLang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState('overview');
   const [bestQuiz, setBestQuiz] = useState(null);
   const [notes, setNotes] = useState(user?.progress?.notes || '');
@@ -172,7 +175,7 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
-                    <span>{tab.label}</span>
+                    <span>{t(tab.labelKey)}</span>
                   </button>
                 );
               })}
@@ -427,43 +430,92 @@ export default function DashboardPage({ user, onAuthChange, onToggleBookmark }) 
           )}
 
           {activeTab === 'settings' && (
-            <div className="cyber-card space-y-6 rounded-xl p-6">
-              <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                Настройки аккаунта
-              </h2>
-
-              <form onSubmit={handleSaveProfile} className="max-w-md space-y-4">
-                <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
-                    Никнейм / Имя профиля
-                  </label>
-                  <input
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="cyber-input mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm"
-                  />
+            <div className="space-y-6">
+              <div className="cyber-card space-y-4 rounded-xl p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Languages className="h-4 w-4 text-[var(--text-primary)]" />
+                    <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                      {t('dash.languageTitle')}
+                    </h2>
+                  </div>
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    {t('dash.languageHint')}
+                  </span>
                 </div>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  {t('dash.languageDesc')}
+                </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <button
-                    type="submit"
-                    className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
-                  >
-                    <CheckCircle2 className="h-4 w-4" />
-                    <span>{profileSaved ? 'Изменения сохранены' : 'Сохранить профиль'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span>Выйти из аккаунта</span>
-                  </button>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {LANGUAGES.map((item) => {
+                    const active = lang === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setLang(item.id)}
+                        className={`flex items-center justify-between rounded-lg border px-4 py-3 text-left transition-colors cursor-pointer ${
+                          active
+                            ? 'btn-primary border-transparent'
+                            : 'cyber-soft hover:border-[var(--text-primary)]'
+                        }`}
+                      >
+                        <div>
+                          <div className="text-sm font-semibold">{item.label}</div>
+                          <div
+                            className={`text-[11px] ${
+                              active ? 'opacity-80' : 'text-[var(--text-muted)]'
+                            }`}
+                          >
+                            {item.native}
+                          </div>
+                        </div>
+                        <span className="font-mono text-xs font-bold">{item.short}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-              </form>
+              </div>
+
+              <div className="cyber-card space-y-6 rounded-xl p-6">
+                <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                  {t('dash.settingsTitle')}
+                </h2>
+
+                <form onSubmit={handleSaveProfile} className="max-w-md space-y-4">
+                  <div>
+                    <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                      {t('dash.profileName')}
+                    </label>
+                    <input
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className="cyber-input mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <button
+                      type="submit"
+                      className="btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      <span>{profileSaved ? t('dash.savedOk') : t('dash.saveProfile')}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      <span>{t('dash.logout')}</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           )}
         </div>

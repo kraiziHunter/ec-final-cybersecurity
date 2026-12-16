@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import { useLanguage } from '../context/LanguageContext';
 import { isLightTheme, useTheme } from '../context/ThemeContext';
 import { COLLEGE_CONFIG } from '../data/collegeConfig';
 import { isAdminUser } from '../services/config';
@@ -22,39 +23,39 @@ import { getWeekCalendar, simulateNextDay } from '../services/progressService';
 const NAV_GROUPS = [
   {
     id: 'home',
-    label: 'Главная',
+    labelKey: 'nav.home',
     to: '/',
   },
   {
     id: 'learning',
-    label: 'Обучение',
+    labelKey: 'nav.learning',
     items: [
-      { to: '/curriculum', label: 'Программа (6 семестров)' },
-      { to: '/learn', label: 'Модули и конспекты' },
-      { to: '/cheatsheets', label: 'Шпаргалки и команды' },
-      { to: '/about', label: 'О направлении и FAQ' },
-      { to: '/teachers', label: 'Преподаватели' },
+      { to: '/curriculum', labelKey: 'nav.curriculum' },
+      { to: '/learn', labelKey: 'nav.learn' },
+      { to: '/cheatsheets', labelKey: 'nav.cheatsheets' },
+      { to: '/about', labelKey: 'nav.about' },
+      { to: '/teachers', labelKey: 'nav.teachers' },
     ],
   },
   {
     id: 'practice',
-    label: 'Практика',
+    labelKey: 'nav.practice',
     items: [
-      { to: '/cyber-lab', label: 'Cyber Lab (инструменты)' },
-      { to: '/projects', label: 'Проекты и CTF-арена' },
+      { to: '/cyber-lab', labelKey: 'nav.cyberLab' },
+      { to: '/projects', labelKey: 'nav.projects' },
     ],
   },
   {
     id: 'career-news',
-    label: 'Карьера и новости',
+    labelKey: 'nav.careerNews',
     items: [
-      { to: '/career', label: 'Карьера и партнёры' },
-      { to: '/news', label: 'Новости и события' },
+      { to: '/career', labelKey: 'nav.career' },
+      { to: '/news', labelKey: 'nav.news' },
     ],
   },
   {
     id: 'contacts',
-    label: 'Контакты',
+    labelKey: 'nav.contacts',
     to: '/contacts',
   },
 ];
@@ -67,6 +68,7 @@ export default function Header({ progress, user, onOpenPalette }) {
   const [streakOpen, setStreakOpen] = useState(false);
   const navRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   const isAdmin = isAdminUser(user);
 
   const streakDays = progress?.streakDays || 0;
@@ -152,7 +154,7 @@ export default function Header({ progress, user, onOpenPalette }) {
                   }
                   className="rounded px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap"
                 >
-                  {group.label}
+                  {t(group.labelKey)}
                 </NavLink>
               );
             }
@@ -178,7 +180,7 @@ export default function Header({ progress, user, onOpenPalette }) {
                   }
                   className="inline-flex items-center gap-1 rounded px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <span>{group.label}</span>
+                  <span>{t(group.labelKey)}</span>
                   <ChevronDown
                     strokeWidth={1.75}
                     className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
@@ -203,7 +205,7 @@ export default function Header({ progress, user, onOpenPalette }) {
                           }
                           className="block rounded px-2.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] transition-colors"
                         >
-                          {sub.label}
+                          {t(sub.labelKey)}
                         </NavLink>
                       ))}
                     </div>
@@ -220,8 +222,8 @@ export default function Header({ progress, user, onOpenPalette }) {
             <button
               type="button"
               onClick={onOpenPalette}
-              title="Поиск по сайту (Ctrl+K)"
-              aria-label="Поиск по сайту (Ctrl+K)"
+              title={t('header.search')}
+              aria-label={t('header.search')}
               className="btn-secondary flex h-8 w-8 items-center justify-center rounded cursor-pointer sm:h-9 sm:w-9"
             >
               <Search strokeWidth={1.75} className="h-4 w-4" />
@@ -237,7 +239,7 @@ export default function Header({ progress, user, onOpenPalette }) {
             }`}
           >
             <Flame strokeWidth={1.75} className="h-3.5 w-3.5 shrink-0 text-orange-500 sm:h-4 sm:w-4" />
-            <span>{streakDays} дн.</span>
+            <span>{streakDays} {t('header.days')}</span>
           </button>
 
           <button
@@ -268,7 +270,7 @@ export default function Header({ progress, user, onOpenPalette }) {
               className="btn-primary hidden h-9 items-center gap-1.5 rounded px-3 text-xs font-semibold sm:inline-flex whitespace-nowrap"
             >
               <LogIn strokeWidth={1.75} className="h-4 w-4" />
-              <span>Кабинет</span>
+              <span>{t('header.account')}</span>
             </Link>
           )}
 
@@ -402,7 +404,7 @@ export default function Header({ progress, user, onOpenPalette }) {
                     }
                     className="block rounded px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]"
                   >
-                    {group.label}
+                    {t(group.labelKey)}
                   </NavLink>
                 );
               }
@@ -415,7 +417,7 @@ export default function Header({ progress, user, onOpenPalette }) {
                     onClick={() => setMobileGroup(expanded ? null : group.id)}
                     className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-[var(--text-primary)] cursor-pointer"
                   >
-                    <span>{group.label}</span>
+                    <span>{t(group.labelKey)}</span>
                     <ChevronDown
                       strokeWidth={1.75}
                       className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`}
@@ -430,7 +432,7 @@ export default function Header({ progress, user, onOpenPalette }) {
                           onClick={() => setMenuOpen(false)}
                           className="block rounded px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                         >
-                          {sub.label}
+                          {t(sub.labelKey)}
                         </NavLink>
                       ))}
                     </div>
@@ -444,7 +446,7 @@ export default function Header({ progress, user, onOpenPalette }) {
             <div className="cyber-soft inline-flex flex-1 items-center justify-center gap-1.5 rounded px-3 py-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
               <Flame strokeWidth={1.75} className="h-4 w-4 text-orange-500" />
               <span>
-                {streakDays} дн. · {xp} XP
+                {streakDays} {t('header.days')} · {xp} XP
               </span>
             </div>
 
