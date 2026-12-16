@@ -2,13 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   ChevronDown,
-  FastForward,
-  Flame,
   LogIn,
   Menu,
   Moon,
   Search,
-  Snowflake,
   Sun,
   UserCheck,
   X,
@@ -17,8 +14,6 @@ import BrandLogo from './BrandLogo';
 import { useLanguage } from '../context/LanguageContext';
 import { isLightTheme, useTheme } from '../context/ThemeContext';
 import { COLLEGE_CONFIG } from '../data/collegeConfig';
-import { isAdminUser } from '../services/config';
-import { getWeekCalendar, simulateNextDay } from '../services/progressService';
 
 const NAV_GROUPS = [
   {
@@ -60,23 +55,14 @@ const NAV_GROUPS = [
   },
 ];
 
-export default function Header({ progress, user, onOpenPalette }) {
+export default function Header({ user, onOpenPalette }) {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileGroup, setMobileGroup] = useState('learning');
-  const [streakOpen, setStreakOpen] = useState(false);
   const navRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
-  const isAdmin = isAdminUser(user);
-
-  const streakDays = progress?.streakDays || 0;
-  const bestStreak = progress?.bestStreak || 0;
-  const xp = progress?.xp || 0;
-  const completedToday = Boolean(progress?.completedToday);
-  const freezeAvailable = progress?.freezeAvailable ?? 1;
-  const weekDays = getWeekCalendar(progress || {});
 
   const isLight = isLightTheme(theme);
   const themeAriaLabel = isLight ? 'Переключить на тёмную тему' : 'Переключить на светлую тему';
@@ -95,7 +81,6 @@ export default function Header({ progress, user, onOpenPalette }) {
     const handleEsc = (e) => {
       if (e.key === 'Escape') {
         setOpenDropdown(null);
-        setStreakOpen(false);
       }
     };
     document.addEventListener('mousedown', handleOutside);
@@ -232,18 +217,6 @@ export default function Header({ progress, user, onOpenPalette }) {
 
           <button
             type="button"
-            onClick={() => setStreakOpen((prev) => !prev)}
-            aria-label="Прогресс и ударный режим"
-            className={`inline-flex h-8 shrink-0 items-center gap-1 rounded px-2 font-mono text-[11px] font-semibold whitespace-nowrap cursor-pointer sm:h-9 sm:gap-1.5 sm:px-2.5 sm:text-xs ${
-              completedToday ? 'btn-primary' : 'btn-secondary'
-            }`}
-          >
-            <Flame strokeWidth={1.75} className="h-3.5 w-3.5 shrink-0 text-orange-500 sm:h-4 sm:w-4" />
-            <span>{streakDays} {t('header.days')}</span>
-          </button>
-
-          <button
-            type="button"
             onClick={toggleTheme}
             aria-label={themeAriaLabel}
             title={themeAriaLabel}
@@ -287,101 +260,6 @@ export default function Header({ progress, user, onOpenPalette }) {
               <Menu strokeWidth={1.75} className="h-4 w-4" />
             )}
           </button>
-
-          {streakOpen && (
-            <div
-              style={{ backgroundColor: 'var(--bg-primary)' }}
-              className="cyber-card absolute top-12 right-0 z-50 w-72 max-w-[calc(100vw-2rem)] space-y-3 p-4 shadow-lg"
-            >
-              <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-2">
-                <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
-                  УДАРНЫЙ РЕЖИМ (STREAK)
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setStreakOpen(false)}
-                  aria-label="Закрыть виджет"
-                  className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-                >
-                  <X strokeWidth={1.75} className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2 text-center font-mono">
-                <div className="cyber-soft rounded p-2">
-                  <div className="text-[10px] text-[var(--text-muted)]">СТРИК</div>
-                  <div className="text-sm font-bold text-[var(--text-primary)]">{streakDays} дн.</div>
-                </div>
-                <div className="cyber-soft rounded p-2">
-                  <div className="text-[10px] text-[var(--text-muted)]">РЕКОРД</div>
-                  <div className="text-sm font-bold text-[var(--text-primary)]">{bestStreak} дн.</div>
-                </div>
-                <div className="cyber-soft rounded p-2">
-                  <div className="text-[10px] text-[var(--text-muted)]">ОПЫТ</div>
-                  <div className="text-sm font-bold text-[var(--text-primary)]">{xp} XP</div>
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
-                  <span>АКТИВНОСТЬ ЗА НЕДЕЛЮ</span>
-                  <span
-                    className={
-                      completedToday ? 'font-semibold text-emerald-500' : 'font-semibold text-red-500'
-                    }
-                  >
-                    {completedToday ? 'Сегодня ✓' : 'Ожидает практики'}
-                  </span>
-                </div>
-                <div className="grid grid-cols-7 gap-1 font-mono text-[10px]">
-                  {weekDays.map((day) => (
-                    <div
-                      key={day.date}
-                      className={`flex flex-col items-center rounded border py-1 ${
-                        day.completed
-                          ? 'border-emerald-500/50 bg-emerald-500/10 font-bold text-emerald-500'
-                          : day.frozen
-                            ? 'border-sky-400/50 bg-sky-400/10 text-sky-400'
-                            : day.isToday
-                              ? 'border-red-500/60 bg-red-500/10 font-bold text-red-500'
-                              : 'border-[var(--border-color)] text-[var(--text-secondary)]'
-                      }`}
-                    >
-                      <span>{day.label}</span>
-                      <span>
-                        {day.completed ? (
-                          '✓'
-                        ) : day.frozen ? (
-                          <Snowflake strokeWidth={1.75} className="mt-0.5 h-3 w-3 text-sky-400" />
-                        ) : (
-                          '·'
-                        )}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="cyber-soft flex items-center justify-between rounded px-2.5 py-2 font-mono text-[11px]">
-                <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                  <Snowflake strokeWidth={1.75} className="h-3.5 w-3.5 text-sky-400" />
-                  <span>Заморозка стрика:</span>
-                </span>
-                <span className="font-bold text-[var(--text-primary)]">{freezeAvailable} / 1</span>
-              </div>
-
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => simulateNextDay()}
-                  className="btn-secondary inline-flex w-full items-center justify-center gap-1.5 rounded px-3 py-2 font-mono text-[11px] font-semibold cursor-pointer"
-                >
-                  <FastForward strokeWidth={1.75} className="h-3.5 w-3.5" />
-                  <span>Симулировать следующий день</span>
-                </button>
-              )}
-            </div>
-          )}
         </div>
       </div>
 
@@ -443,13 +321,6 @@ export default function Header({ progress, user, onOpenPalette }) {
           </nav>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-color)] pt-3">
-            <div className="cyber-soft inline-flex flex-1 items-center justify-center gap-1.5 rounded px-3 py-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
-              <Flame strokeWidth={1.75} className="h-4 w-4 text-orange-500" />
-              <span>
-                {streakDays} {t('header.days')} · {xp} XP
-              </span>
-            </div>
-
             <Link
               to={user ? '/dashboard' : '/auth'}
               onClick={() => setMenuOpen(false)}
